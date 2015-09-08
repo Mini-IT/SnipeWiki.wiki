@@ -6,6 +6,22 @@ There is no way to edit editor users through the editor, you will have to do it 
 
 If you wish to replace the authentication completely, you need to override the `EditServer.checkUserAuth()` method call. This method is called on every client request and should return editor user structure (with permissions string set) if the authentication was successful, or null otherwise.
 
+## User creation and editing
+
+The editor does not have a way to edit the editor users and their permissions. The default authentication mechanism uses the `EditorUsers` database table to store user information. It has the following fields:
+  * "ID" - User ID.
+  * "Language" - Two-symbol user language ID.
+  * "Name" - User login.
+  * "Password" - MD5 hash of user password.
+  * "Permissions" - User permissions string.
+
+The PostgreSQL database has a built-in function to calculate MD5 hash of the string. You can use it to change passwords or when you add new users.
+
+Usage example:
+```
+INSERT INTO EditorUsers (Name, Password, Permissions, Language) VALUES ('admin', md5('123'), '*', 'en');
+```
+
 ## User permissions
 
 The "permissions" column is a comma-separated string that holds editor action execution permissions. The simplest value is "*". That means that this user can execute every editor action. An empty string means this user cannot execute any actions. You can use the module names or specific request names to limit the user to. Permissions string example:
