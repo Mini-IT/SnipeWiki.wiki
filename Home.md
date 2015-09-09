@@ -36,6 +36,7 @@ Library
   * [[Logger|Logger]] - Logging facility.
   * [[Real-time Stats|RealtimeStats]] - Real-time statistics.
   * [[Server List|ServerListLibrary]] - Automatic server list.
+  * [[Stats|StatsLibrary]] - Describes the statistics gathering tool and access to the statistics in the editor. 
   * [[Temp Directory|TempLibrary]] - API to work with the temp directory.
   * [[Thread Names|Threadname]] - Library for naming threads.
   * [[Worker|WorkerLibrary]] - Slave server asynchronous worker.
@@ -66,5 +67,4 @@ Editor
   * [[Subscriptions|SubscriptionsEditor]] - Shows how the editor modules can subscribe to events produced by the core modules.
   * [[Localization|LocalizationEditor]] - Shows the editor localization mechanism. 
   * [[Profiler|ProfilerEditor]] - Describes the internal server profiler and what information it can provide.
-  * [[Stats|StatsEditor]] - Describes the statistics gathering tool and access to the statistics in the editor. 
 
