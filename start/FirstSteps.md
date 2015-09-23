@@ -238,6 +238,10 @@ And we will create the methods that handle the request:
 ```
   public function turn(c: TestClient, params: Params): Dynamic
     {
+      var type = params.getInt('type');
+      if (type != 0 && type != 1)
+        type = 0;
+
       // user not in battle 
       if (c.state != 'battle')
         return { errorCode: 'notInBattle' };
@@ -245,7 +249,7 @@ And we will create the methods that handle the request:
       var battleFinished = false;
       
       // player hits
-      var playerDamage = 3;
+      var playerDamage = (type == 0 ? 2 : 4);
       c.battle.monster.life -= playerDamage;
 
       if (c.battle.monster.life <= 0)
@@ -294,7 +298,7 @@ And we will create the methods that handle the request:
         });
     }
 ```
-Everything is straightforward here except that we return `null` in the handler making the `responce()` call manually. This is done so that when the battle ends, the message about the end will be sent to the client after the new turn responce.
+Everything is straightforward here except that we return `null` in the handler making the `responce()` call manually. This is done so that when the battle ends, the message about the end will be sent to the client after the new turn responce. Also note that the "battle.turn" method accepts "type" parameter that determines attack type - basic or strong.
 
 Now the battle is working, the only problem is that if tricky player disconnects the client from the game during the battle, he will not receive any money (we decided not to punish the player for defeat). That means that we need to call battle defeat method automatically on player disconnect. Here is how it's done. We subscribe the module to player logout event with this line in the module constructor:
 ```
@@ -467,18 +471,22 @@ errorCode = ok
 errorCode = notIdle
 
 @send.game battle.turn 
+type = 0
 @recv.game
 errorCode = ok 
 
 @send.game battle.turn 
+type = 0
 @recv.game
 errorCode = ok 
 
 @send.game battle.turn 
+type = 1
 @recv.game
 errorCode = ok 
 
 @send.game battle.turn 
+type = 1
 @recv.game
 errorCode = ok 
 
