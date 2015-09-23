@@ -298,7 +298,7 @@ The trigger hook sets the special quest variable to 1. The completion check hook
 ### Results
 
 The quest results are rewards given to the player on completion and other actions performed on his or her record. The core defines the following result types:
- * "Give item" - puts an item into user inventory.
+ * "Give item" - puts an item into user inventory. You will have to mark some shop item groups as containing inventory items in the item groups editor or the list of available items will be empty.
  * "Increase user attribute/variable" - increases user attribute or variable.
  * "Give quest" - makes the user receive a new quest.
  * "Make quest available" - sets the current quest of the chain containing this quest to it. When the server calls `UserChainsCore.receiveNext()` for this chain, the user will try to receive this quest. This and the previous result types are used to move the user progress along the quest chain.
