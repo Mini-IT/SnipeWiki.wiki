@@ -11,6 +11,8 @@ Once the tool is compiled and ready to run, you can add it to server cron table 
 0 0 * * * $HOME/scripts/stats/run.sh
 ```
 
+Note that statistics collection tool will insert new rows into "Stats" database table using yesterday as a date at the beginning of the day. If you intend to add records to this database table through some other means (for example, shop item stats are saved directly from the cache server), do not forget to use the correct date.
+
 ## Configuration file
 
 The stats collector configuration file is called "stats.cfg" and should be located in the same directory with the application.
