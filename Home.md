@@ -23,7 +23,8 @@ Server
   * [[Cache Server Modules|CacheServerModules]] - Describes the cache server modules functionality, how to make a module, what it can do and how to call its methods from slave servers.
   * [[Slave Server Modules|SlaveServerModules]] - Describes the slave server modules, how to make a module and what it can do. 
   * [[Notifications|NotificationsServer]] - Describes the various server notification mechanisms.
-  * [[Subscriptions|SubscriptionsServer]] - Describes the module subscriptions mechanism. 
+  * [[Module Subscriptions|SubscriptionsServer]] - Describes the module subscriptions mechanism. 
+  * [[Method Subscriptions|MethodSubscriptionsServer]] - Describes the method subscriptions mechanism. 
   * [[Stopping the Server|StoppingServer]] - Shows how to properly stop the server. 
   * [[Logging|Logging]] - Describes the logging mechanisms. 
 
