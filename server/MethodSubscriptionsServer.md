@@ -14,15 +14,18 @@ Example:
       server.subscribeMethod("user.logoutPost",
         function (c: ClientGame)
           {
-            // logic 
+            // logic
           });
     }
 ```
 
-There are two slave server hooks that are available in the core:
+These slave server hooks are available in the core:
 
-* `user.loginPost` is called after the user successfully logs in to game server.
-* `user.logoutPost` is called after the user logs out.
+* `user.loginPost` is called after the user successfully logs in to game server. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#loginPost).
+* `user.logoutPost` is called after the user logs out. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#logoutPost).
+* `user.dailyLoginPost` is called for each user after first successful login of the day. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.modules._HookUserDailyLoginPost](http://api.snipeserver.com/snipe/slave/modules/_HookUserDailyLoginPost.html).
+* `quest.requires` is called when the server checks if the user meets the requirements for receiving a quest. Accepts user and full requirement object record. Returns 1 if the user meets this requirement, 0 if he does not, -1 if this hook does not handle this requirement.
+
 
 Slave server hook arguments and return types are the same as in the case of module subscriptions.
 

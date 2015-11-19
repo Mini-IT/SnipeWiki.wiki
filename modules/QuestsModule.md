@@ -68,13 +68,13 @@ When the slave server selects the quest chain ID for this user on his first logi
 
 ## Quests
 
-Each quest has a number of parameters that are grouped into four blocks titled requires, vars, checks and results. The first group lists the quest requirements - what conditions need to be met before player can receive that quest. It can be a specific user attribute or user variable value. The second group called vars lists local quest variables. They are initialized with a specified value and can be modified with quest triggers. The third group is called checks and contains a list of things that need to checked for successful quest completion, such as quest variable values, user attributes, etc. The fourth group contains the quest completion results - different rewards, user changes and opening new quests up. 
+Each quest has a number of parameters that are grouped into four blocks titled requires, vars, checks and results. The first group lists the quest requirements - what conditions need to be met before player can receive that quest. It can be a specific user attribute, user variable value or an item in user inventory. The second group called vars lists local quest variables. They are initialized with a specified value and can be modified with quest triggers. The third group is called checks and contains a list of things that need to checked for successful quest completion, such as quest variable values, user attributes, etc. The fourth group contains the quest completion results - different rewards, user changes and opening new quests up. 
 
 The sub-sections for parameter groups show how they can be customized with new parameter types through the editor and slave server API.
 
 ### Requirements
 
-The core quest requirements contain two items - user attributes and user variables. This can be extended using the `snipe.edit.modules.QuestsEditCore` method `registerParam()`. This method will be used for all four groups of quest parameters. Let's take a look at the example:
+The core quest requirements contain three items - user attributes, user variables and user inventory items. This can be extended using the `snipe.edit.modules.QuestsEditCore` method `registerParam()`. This method will be used for all four groups of quest parameters. Let's take a look at the example:
 ```
 server.coreQuestsModule.registerParam({
   group: "requires",
