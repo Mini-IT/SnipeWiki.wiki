@@ -80,21 +80,21 @@ server.coreQuestsModule.registerParam({
   group: "requires",
   type: "daysSinceLastLogin",
   name: "days since last login",
-  printRow: function(row: { operand: String, value: Int }) {
-    p("Days since last login " + row.operand + " " + row.value);
+  printRow: function(row: { operator: String, value: Int }) {
+    p("Days since last login " + row.operator + " " + row.value);
     },
   addInputs: [
-    server.coreQuestsModule.operands(),
+    server.coreQuestsModule.operators(),
     { title: "Value", name: "value" },
     ],
   editInputs: function(p: Dynamic) {
     return [
-      server.coreQuestsModule.operands(p.operand),
+      server.coreQuestsModule.operators(p.operator),
       { title: "Value", name: "value", value: p.value },
       ];
     },
   params: function(vars: Vars, p: Dynamic) {
-    p.operand = vars.getString("operand");
+    p.operator = vars.getString("operator");
     p.value = vars.getInt("value");
     }
   });
@@ -112,13 +112,13 @@ class UserQuestsTest extends UserQuestsCore
       super(srv, u, b);
     }
 
-  override function requiresHook(r: { type: String, operand: String, value: Int }): Bool
+  override function requiresHook(r: { type: String, operator: String, value: Int }): Bool
     {
       if (r.type == "daysSinceLastLogin")
         {
           var val = user.client.getInt("daysSinceLastLogin");
-          if ((r.operand == ">=" && val < r.value) ||
-              (r.operand == "<=" && val > r.value))
+          if ((r.operator == ">=" && val < r.value) ||
+              (r.operator == "<=" && val > r.value))
             return false;
 
           return true;

@@ -215,7 +215,7 @@ SQL query usage example:
 
 Array of name-value pairs usage example:
 ```
-{ title: "Operand", name: "operand", type: INPUT_SELECT, 
+{ title: "Operator", name: "operator", type: INPUT_SELECT, 
   values: [
     { name: "=", value: "=" },
     { name: ">=", value: ">=" },
