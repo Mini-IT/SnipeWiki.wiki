@@ -316,3 +316,13 @@ Usage example:
   file: "client/items/[id].swf"
 }
 ```
+
+### Hidden value
+
+The `INPUT_HIDDEN` input type adds the value it is given into the HTML code but does not show it in the form.
+
+Usage example:
+```
+{ name: "secretID", value: 20, type: INPUT_HIDDEN }
+```
+
