@@ -112,19 +112,19 @@ class UserQuestsTest extends UserQuestsCore
       super(srv, u, b);
     }
 
-  override function requiresHook(r: { type: String, operator: String, value: Int }): Bool
+  override function requiresHook(r: { type: String, operator: String, value: Int }): Int
     {
       if (r.type == "daysSinceLastLogin")
         {
           var val = user.client.getInt("daysSinceLastLogin");
           if ((r.operator == ">=" && val < r.value) ||
               (r.operator == "<=" && val > r.value))
-            return false;
+            return 0;
 
-          return true;
+          return 1;
         }
 
-      return false;
+      return -1;
     }
 }
 ```
@@ -257,7 +257,7 @@ class UserQuestsTest extends UserQuestsCore
     }
 
   override function triggerHook(uq: UserQuestCore, type: String,
-      params: _QuestTriggerParams): Bool
+      params: _QuestTriggerParams): Int
     {
       if (type == "clanJoined")
         {
@@ -270,27 +270,27 @@ class UserQuestsTest extends UserQuestsCore
               }
 
           if (!ok)
-            return false;
+            return 0;
 
           uq.setVar("$clanJoined", 1);
-          return true;
+          return 1;
         }
 
-      return false;
+      return -1;
     }
 
-  override function checkHook(uq: UserQuestCore, r: Dynamic): Bool 
+  override function checkHook(uq: UserQuestCore, r: Dynamic): Int
     {
       if (r.type == "joinClan")
         {
           var val = uq.getInt("$clanJoined");
           if (val < 1)
-            return false;
+            return 0;
 
-          return true;
+          return 1;
         }
 
-      return false; 
+      return -1;
     }
 ```
 The trigger hook sets the special quest variable to 1. The completion check hook checks for the value of this variable and returns true if it equals 1.
@@ -339,12 +339,15 @@ class UserQuestsTest extends UserQuestsCore
       super(srv, u, b);
     }
 
-  override function resultHook(r: Dynamic)
+  override function resultHook(r: Dynamic): Int
     {
       if (r.type == "premiumTime")
         {
           server.premiumModule.addTime(user.client, r.amount);
+          return 1;
         }
+
+      return -1;
     }
 }
 ```
@@ -362,11 +365,14 @@ These two methods are the main ways to start or advance the quest chain progress
 
 #### snipe.slave.data.UserQuestsCore
 
+ * `checkHook()` - used to handle additional quest completion requirements. As an alternative you can use `quest.check` method subscription.
  * `complete()` - forces quest completion without any checks.
  * `completePost()` - post-completion hook. Can be used to notify the client that the quest was completed.
  * `dump()` - dumps user quests state into an object to send to client.
  * `dumpCheckHook()`, `dumpRequiresHook()`, `dumpResultHook()` - hooks that are called by `dump()` for every project-specific quest parameter type.
  * `receive()` - makes the user receive a given quest without any checks.
+ * `requiresHook()` - used to handle additional project-specific quest requirements. As an alternative you can use `quest.requires` method subscription.
+ * `resultHook()` - used to handle additional quest completion results. As an alternative you can use `quest.result` method subscription.
  * `trigger()` - sends a trigger to all quests. Checks if the trigger does something and completes quests that accept it.
- * `triggerHook()` - trigger handler.
+ * `triggerHook()` - trigger handler. As an alternative you can use `quest.trigger` method subscription.
 
