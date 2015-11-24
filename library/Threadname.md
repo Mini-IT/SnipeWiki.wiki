@@ -18,8 +18,8 @@ cache init | Cache | Initialization thread (uniserver mode).
 cache read | Slave | Cache server connection reading thread.
 cache write | Slave | Cache server connection reading thread.
 database write | Cache | Data blocks cache writer thread.
-demon cache | Cache | Demon thread. Described in [[Demons|Demons]] article.
-demon \<server type\> | Slave | Demon thread. Described in [[Demons|Demons]] article.
+timer cache | Cache | Timer thread. Described in [[Timers|Timers]] article.
+timer \<server type\> | Slave | Timer thread. Described in [[Timers|Timers]] article.
 logger: cache | Cache | Logger thread. Described in [[Logger|Logger]] article.
 logger: \<server type\> | Slave | Logger thread. Described in [[Logger|Logger]] article.
 logger: \<name\> | Cache or slave | Custom logger thread. Described in [[Logger|Logger]] article.

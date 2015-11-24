@@ -1,6 +1,6 @@
 # Autosave Manager
 
-The cache server has a feature for autosaving some data periodically. The check whether it's time to save data will be made when notification arrives, this class does not use any threads. In fact, you can use it to run tasks periodically instead of through the cache server demon if you feel like it. Demon tasks are running periodically in different thread and count time more predictably. On the contrary, autosave manager does everything in the same slave server thread that triggered the execution.
+The cache server has a feature for autosaving some data periodically. The check whether it's time to save data will be made when notification arrives, this class does not use any threads. In fact, you can use it to run tasks periodically instead of through the cache server timer if you feel like it. Timer tasks are running periodically in different thread and count time more predictably. On the contrary, autosave manager does everything in the same slave server thread that triggered the execution.
 
 The autosave manager itself resides in `AutosaveManager` class. The autosave controls are instances of `Autosave` class. When the `Autosave.updated()` notification is called, the manager checks if enough time has passed since last save and if it did calls the method that was given in the constructor. Let's take a look at complete example:
 ```

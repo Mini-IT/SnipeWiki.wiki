@@ -32,13 +32,13 @@ Library
 
   * [[Asynchronous Worker|AsyncWorker]] - Cache server asynchronous worker thread.
   * [[Autosave Manager|Autosave]] - Cache server data autosaving.
-  * [[Demons|Demons]] - Various demons for running tasks on cache or slave servers.
   * [[FODS Parser|FODSParser]] - .FODS OpenOffice format parser.
   * [[Logger|Logger]] - Logging facility.
   * [[Real-time Stats|RealtimeStats]] - Real-time statistics.
   * [[Server List|ServerListLibrary]] - Automatic server list.
   * [[Stats|StatsLibrary]] - Describes the statistics gathering tool and access to the statistics in the editor.
   * [[Temp Directory|TempLibrary]] - API to work with the temp directory.
+  * [[Timers|Timers]] - Various timers for running tasks on cache or slave servers.
   * [[Thread Names|Threadname]] - Library for naming threads.
   * [[Worker|WorkerLibrary]] - Slave server asynchronous worker.
 
