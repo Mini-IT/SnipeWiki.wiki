@@ -189,10 +189,10 @@ Usage example:
 ```
   public override function call(client: Client, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
       if (type == "quest.incVar")
-        responce = incVar(client, params);
-      return responce;
+        response = incVar(client, params);
+      return response;
     }
 
   public function incVar(c: Client, params: Params)

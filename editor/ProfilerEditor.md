@@ -22,12 +22,12 @@ Note the last field in all of the tables: "--- the rest ---". Each potential tab
 When you click a link to the specific slave server on the main page, you will go to a page that has statistics collected on that server. That information includes:
 
  * Table of network threads for receiving client messages with the amount of open sockets on each of them. Below is the amount of these threads and total amount of sockets.
- * Client responce sender information. That includes number of messages to send in the queue, total amount of messages added to the queue, amount of unsent messages (due to client disconnecting or network problems), amount of attempts to send messages.
+ * Client response sender information. That includes number of messages to send in the queue, total amount of messages added to the queue, amount of unsent messages (due to client disconnecting or network problems), amount of attempts to send messages.
  * Server configuration file contents.
  * Main thread profiler information. Each row in the table corresponds to a client message handled in the main thread. That also includes server notifications handling (with "onCacheNotify" prefix).
  * Time spent sending and receiving cache server requests. Since all of these are synchronized and ran in main thread, the time spent will be a subset of previous table.
  * Network traffic information. That includes only the traffic sent from this slave server to the clients. There are two parts of that table. The first one calculates the uncompressed traffic, the second one is for compressed.
- * Message serializer information. That includes a row for every serializer thread that shows how much time was spent serializing and compressing client responces.
+ * Message serializer information. That includes a row for every serializer thread that shows how much time was spent serializing and compressing client responses.
  * Detailed information for sending and receiving data through the cache connection.
 
 ## Data blocks cache page

@@ -26,7 +26,7 @@ Cache server code ("test" module):
 
 ## Cache server -> slave server notification
 
-To send notification from cache server to one of the slave servers, use the `SlaveClient.notify()` call. While the message will be sent immediately, its actual handling on the slave server end will be different from the usual `SlaveClient.responce()` call. The notification will be passed to a special notification handler that can call a module method directly.
+To send notification from cache server to one of the slave servers, use the `SlaveClient.notify()` call. While the message will be sent immediately, its actual handling on the slave server end will be different from the usual `SlaveClient.response()` call. The notification will be passed to a special notification handler that can call a module method directly.
 
 Usage example (cache server):
 ```
@@ -144,7 +144,7 @@ Usage example (full implementation of giving money from one user to another):
         fromNetworkID: c.user.networkid,
         amount: amount });
 
-      // do not give any responce to user 1 yet
+      // do not give any response to user 1 yet
       return null;
     }
 
@@ -169,7 +169,7 @@ Usage example (full implementation of giving money from one user to another):
     {
       c2.money += msg.amount;
       c2.moneyReceived++;
-      c2.responce('user.receiveMoney',
+      c2.response('user.receiveMoney',
         { amount: msg.amount, networkid: msg.fromNetworkID  });
 
       return { moneyReceived: c2.moneyReceived };
@@ -181,7 +181,7 @@ Usage example (full implementation of giving money from one user to another):
     { from: Int, fromNetworkID: String, amount: Int, errorCode: String })
     {
       c.money += msg.amount;
-      c.responce('user.giveMoney', { errorCode: msg.errorCode });
+      c.response('user.giveMoney', { errorCode: msg.errorCode });
     }
 
 
@@ -189,13 +189,13 @@ Usage example (full implementation of giving money from one user to another):
   function giveMoney3(c: Client, msg: 
     { from: Int, fromNetworkID: String, amount: Int, moneyReceived: Int })
     {
-      c.responce('user.giveMoney', { errorCode: 'ok' });
+      c.response('user.giveMoney', { errorCode: 'ok' });
     }
 ```
 
 ## Slave server -> client 
 
-If you need to send a notification from a slave server to a client but do not want to make a full responce out of it, there is a mechanism available for that in `ClientInfo.notify()` method. When calling it with message parameters object as an argument, the message will be added to a queue. The next time this server sends a responce to a client request, the notifications in the queue will be added to it in `serverNotify` parameter. If the server does not send any responces to the client for 3 seconds, it will make a responce with `server.notify` type automatically.
+If you need to send a notification from a slave server to a client but do not want to make a full response out of it, there is a mechanism available for that in `ClientInfo.notify()` method. When calling it with message parameters object as an argument, the message will be added to a queue. The next time this server sends a response to a client request, the notifications in the queue will be added to it in `serverNotify` parameter. If the server does not send any responses to the client for 3 seconds, it will make a response with `server.notify` type automatically.
 
 ## Slave server -> client on a different game server
 

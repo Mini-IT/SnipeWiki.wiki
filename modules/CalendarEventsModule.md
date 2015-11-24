@@ -47,10 +47,10 @@ Continuing with the example from the previous section, let's take a look at the 
 ```
   public override function call(client: Client, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
       if (type == "battle.buyMore")
-        responce = buyMore(client, params);
-      return responce;
+        response = buyMore(client, params);
+      return response;
     }
 
   function buyMore(c: Client, params: Params): Dynamic

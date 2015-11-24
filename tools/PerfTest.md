@@ -38,7 +38,7 @@ server.port\<id\> | One of game server ports. Used when `server.multipleServers`
 server.printMessages | If enabled, will print each message sent and received to stdout.
 server.printTime | If enabled, will print the time to send and receive each message to stdout.
 server.runTime | Time to run the test in seconds.
-server.skipSecondResponce | If enabled, will skip second responce message after each message in the script.
+server.skipSecondResponse | If enabled, will skip second response message after each message in the script.
 server.testMessage | Test message type.
 server.threads | Number of threads to use.
 user.prefix | User name prefix. The resulting user name will be `<prefix>.<user ID>`
@@ -46,7 +46,7 @@ user.startID | Starting user ID.
 
 ### Script file contents
 
-The "test.txt" script file contains lines with JSON-encoded messages. If script is enabled, these messages will be converted to server message format and sent to server. The script will receive a single responce after each message and ignore it. There is a special configuration variable called `server.skipSecondResponce` that allows skipping a second responce after each message if you need it.
+The "test.txt" script file contains lines with JSON-encoded messages. If script is enabled, these messages will be converted to server message format and sent to server. The script will receive a single response after each message and ignore it. There is a special configuration variable called `server.skipSecondResponse` that allows skipping a second response after each message if you need it.
 
 Script example:
 ```

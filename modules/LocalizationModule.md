@@ -95,10 +95,10 @@ So when you need to send monster info to the player, here's what you write:
 ```
   public override function call(client: Client, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
       if (type == "monster.get")
-        responce = get(client, params);
-      return responce;
+        response = get(client, params);
+      return response;
     }
 
   function get(c: Client, params: Params)

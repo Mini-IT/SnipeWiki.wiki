@@ -2,7 +2,7 @@
 
 The Snipe server platform is a collection of source code and utilities for making MMO game server. It is written in [Haxe](http://www.haxe.org/) programming language and requires Linux operating system and [PostgreSQL](http://www.postgresql.org/) database to run. The web editor component will require a configured web server such as [Apache](http://httpd.apache.org/) with [Neko](http://nekovm.org/) VM support enabled.
 
-The platform consists of the logical subdivisions called servers and the web editor. There is a single cache server that acts as a master server and has a connection to database. And there is at least one slave server of game type plus optionally there can be more slave servers of different types. All clients connect to slave servers, send game logic requests and receive responces. There should always be at least one game server. This server type holds the core game logic - users, shops, items, inventory, etc.
+The platform consists of the logical subdivisions called servers and the web editor. There is a single cache server that acts as a master server and has a connection to database. And there is at least one slave server of game type plus optionally there can be more slave servers of different types. All clients connect to slave servers, send game logic requests and receive responses. There should always be at least one game server. This server type holds the core game logic - users, shops, items, inventory, etc.
 
 The web editor is ran on a webserver. It can make database and cache server requests to read and modify the data and it can output webpages with this data and controls to change it.
 

@@ -14,7 +14,7 @@ Example:
       server.subscribeModule("user.loginPost", this);
     }
 
-  override function loginPost(c: TestSlaveClient, params: Params, responce: { errorCode: String })
+  override function loginPost(c: TestSlaveClient, params: Params, response: { errorCode: String })
     {
       // logic
     }

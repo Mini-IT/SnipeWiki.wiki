@@ -6,7 +6,7 @@ The editor can send notifications and requests to cache server. This article des
 
 ## Cache server requests
 
-All of the requests in this article are based on one of two low-level methods: `EditServer.request()` and `EditServer.notify()`. The `notify()` call is also based on `request()` but closes the connection immediately without waiting for responce. If you wish you can use low-level calls instead.
+All of the requests in this article are based on one of two low-level methods: `EditServer.request()` and `EditServer.notify()`. The `notify()` call is also based on `request()` but closes the connection immediately without waiting for response. If you wish you can use low-level calls instead.
 
 Usage examples:
 ```
@@ -34,30 +34,30 @@ Cache server side ("shop" module):
 ```
   public override function editGet(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
-      var responce: Dynamic = { errorCode: 'ok' };
+      var response: Dynamic = { errorCode: 'ok' };
 
       if (type == 'shop.item')
         {
           var id = params.getInt('id');
           var item = get(id);
-          responce = { 
+          response = { 
             id: id,
             amount: item.amount, 
             };
         }
 
-      return responce;
+      return response;
     }
 ```
 
 
 ### Adding data
 
-Adding data to cache server is done with `EditServer.add()` call. On the cache server side the `ModuleCache.editAdd()` handler will be called. The editor will receive the responce it returns.
+Adding data to cache server is done with `EditServer.add()` call. On the cache server side the `ModuleCache.editAdd()` handler will be called. The editor will receive the response it returns.
 
 This notification will be propagated to all slave servers. If they have the module with such name, its `Module.editChangedEvent()` will be called. By default it calls `Module.loadTables()`. If the cache server handler is not used, the notification will still be propagated to slave servers.
 
-If you do not want to propagate the notification to slave servers, set the `noSlaves` field of cache server handler responce to `true`.
+If you do not want to propagate the notification to slave servers, set the `noSlaves` field of cache server handler response to `true`.
 
 Usage example (editor side):
 ```
@@ -69,7 +69,7 @@ Cache server side ("shop" module):
 ```
   public override function editAdd(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
-      var responce: Dynamic = { errorCode: 'ok' };
+      var response: Dynamic = { errorCode: 'ok' };
 
       _acquire();
 
@@ -80,7 +80,7 @@ Cache server side ("shop" module):
 
       _release();
 
-      return responce;
+      return response;
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
@@ -101,11 +101,11 @@ Note that the "type" variable on slave server does not have module name in front
 
 ### Updating data
 
-In general, updating data is not much different from adding data. Updating data on cache server is done with `EditServer.update()` call. On the cache server side the `ModuleCache.editUpdate()` handler will be called. The editor will receive the responce it returns.
+In general, updating data is not much different from adding data. Updating data on cache server is done with `EditServer.update()` call. On the cache server side the `ModuleCache.editUpdate()` handler will be called. The editor will receive the response it returns.
 
 This notification will be propagated to all slave servers. If they have the module with such name, its `Module.editChangedEvent()` will be called. By default it calls `Module.loadTables()`. If the cache server handler is not used, the notification will still be propagated to slave servers.
 
-If you do not want to propagate the notification to slave servers, set the `noSlaves` field of cache server handler responce to `true`.
+If you do not want to propagate the notification to slave servers, set the `noSlaves` field of cache server handler response to `true`.
 
 Usage example (editor side):
 ```
@@ -117,7 +117,7 @@ Cache server side ("shop" module):
 ```
   public override function editUpdate(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
-      var responce: Dynamic = { errorCode: 'ok' };
+      var response: Dynamic = { errorCode: 'ok' };
 
       _acquire();
 
@@ -128,7 +128,7 @@ Cache server side ("shop" module):
 
       _release();
 
-      return responce;
+      return response;
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
@@ -149,11 +149,11 @@ Note that the "type" variable on slave server does not have module name in front
 
 ### Deleting data
 
-Just like adding and updating, deleting data will generate the same flow. Deleting data on cache server is done with `EditServer.del()` call. On the cache server side the `ModuleCache.editDel()` handler will be called. The editor will receive the responce it returns.
+Just like adding and updating, deleting data will generate the same flow. Deleting data on cache server is done with `EditServer.del()` call. On the cache server side the `ModuleCache.editDel()` handler will be called. The editor will receive the response it returns.
 
 This notification will be propagated to all slave servers. If they have the module with such name, its `Module.editChangedEvent()` will be called. By default it calls `Module.loadTables()`. If the cache server handler is not used, the notification will still be propagated to slave servers.
 
-If you do not want to propagate the notification to slave servers, set the `noSlaves` field of cache server handler responce to `true`.
+If you do not want to propagate the notification to slave servers, set the `noSlaves` field of cache server handler response to `true`.
 
 Usage example (editor side):
 ```
@@ -165,7 +165,7 @@ Cache server side ("shop" module):
 ```
   public override function editDel(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
-      var responce: Dynamic = { errorCode: 'ok' };
+      var response: Dynamic = { errorCode: 'ok' };
 
       _acquire();
 
@@ -176,7 +176,7 @@ Cache server side ("shop" module):
 
       _release();
 
-      return responce;
+      return response;
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
@@ -198,11 +198,11 @@ Note that the "type" variable on slave server does not have module name in front
 
 ### Reloading data
 
-Same thing here. Reloading data on cache server is done with `EditServer.reload()` call. On the cache server side the `ModuleCache.editReload()` handler will be called. The editor will receive the responce it returns.
+Same thing here. Reloading data on cache server is done with `EditServer.reload()` call. On the cache server side the `ModuleCache.editReload()` handler will be called. The editor will receive the response it returns.
 
 This notification will be propagated to all slave servers. If they have the module with such name, its `Module.editChangedEvent()` will be called. By default it calls `Module.loadTables()`. If the cache server handler is not used, the notification will still be propagated to slave servers.
 
-If you do not want to propagate the notification to slave servers, set the `noSlaves` field of cache server handler responce to `true`.
+If you do not want to propagate the notification to slave servers, set the `noSlaves` field of cache server handler response to `true`.
 
 You can also add "reload" field to any module export, that will do the same thing after export handling.
 
@@ -215,7 +215,7 @@ Cache server side ("shop" module):
 ```
   public override function editReload(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
-      var responce: Dynamic = { errorCode: 'ok' };
+      var response: Dynamic = { errorCode: 'ok' };
 
       _acquire();
 
@@ -226,7 +226,7 @@ Cache server side ("shop" module):
 
       _release();
 
-      return responce;
+      return response;
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.

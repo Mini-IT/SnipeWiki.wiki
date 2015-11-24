@@ -27,16 +27,16 @@ class ShopModule extends snipe.slave.Module<Client, ServerTest>
 
   public override function call(client: Client, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
 
       if (type == "shop.get")
-        responce = get(client, params);
+        response = get(client, params);
       else if (type == "shop.buy")
-        responce = buy(client, params);
+        response = buy(client, params);
       else if (type == "shop.sell")
-        responce = sell(client, params);
+        response = sell(client, params);
 
-      return responce;
+      return response;
     }
 
   function get(c: Client, params: Params)

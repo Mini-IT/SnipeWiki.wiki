@@ -88,11 +88,11 @@ Example slave server code to handle requests:
 ```
   public override function call(client: ClientTest, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
       if (type == "test.call1")
-        responce = call1(client, params);
+        response = call1(client, params);
 
-      return responce;
+      return response;
     }
 
   public function call1(c: ClientTest, params: Params)

@@ -47,7 +47,7 @@ class InviteModule extends snipe.slave.Module<ClientGame, ServerGame>
       server.subscribeModule("user.loginPost", this);
     }
 
-  public override function loginPost(c: ClientGame, params: Params, ret: Dynamic, responce: Dynamic)
+  public override function loginPost(c: ClientGame, params: Params, ret: Dynamic, response: Dynamic)
     {
       // checks for user eligibility
 

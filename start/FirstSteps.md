@@ -171,9 +171,9 @@ class BattleModule extends Module<TestClient, ServerTest>
 
   public override function call(c: TestClient, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
 
-      return responce;
+      return response;
     }
 }
 ```
@@ -183,12 +183,12 @@ The next thing we need is to make a handler for battle start (message type "batt
 ```
   public override function call(c: TestClient, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
 
       if (type == "battle.start")
-        responce = start(c, params);
+        response = start(c, params);
 
-      return responce;
+      return response;
     }
 ```
 
@@ -216,21 +216,21 @@ And we make the `start()` method:
         };
     }
 ```
-Whatever the method returns will be sent to the client as a responce. This responce will have the same type as the request ("battle.start" in this case). We use it to return an error in case when player is already in a battle and to notify the client that the battle has started. We also send the battle and player state in the notification.
+Whatever the method returns will be sent to the client as a response. This response will have the same type as the request ("battle.start" in this case). We use it to return an error in case when player is already in a battle and to notify the client that the battle has started. We also send the battle and player state in the notification.
 
 The next thing we need is a handler for client request to go to next turn in a battle. We'll modify the `call()` method:
 ```
   public override function call(c: TestClient, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
 
       if (type == "battle.start")
-        responce = start(c, params);
+        response = start(c, params);
 
       else if (type == "battle.turn")
-        responce = turn(c, params);
+        response = turn(c, params);
 
-      return responce;
+      return response;
     }
 ```
 
@@ -262,9 +262,9 @@ And we will create the methods that handle the request:
       if (c.life <= 0)
         battleFinished = true;
    
-      // send responce by hand so in case of finished battle 
+      // send response by hand so in case of finished battle 
       // the client would receive it before the battle finish
-      c.responce('battle.turn', {
+      c.response('battle.turn', {
         errorCode: 'ok',
         playerDamage: playerDamage,
         monsterDamage: c.battle.monster.damage
@@ -288,7 +288,7 @@ And we will create the methods that handle the request:
         c.battlesWon++;
       else c.battlesLost++;
 
-      c.responce('battle.finish', {
+      c.response('battle.finish', {
         errorCode: 'ok',
         type: (result == 'win' ? 'winBattle' : 'loseBattle'),
         moneyWon: money,
@@ -298,7 +298,7 @@ And we will create the methods that handle the request:
         });
     }
 ```
-Everything is straightforward here except that we return `null` in the handler making the `responce()` call manually. This is done so that when the battle ends, the message about the end will be sent to the client after the new turn responce. Also note that the "battle.turn" method accepts "type" parameter that determines attack type - basic or strong.
+Everything is straightforward here except that we return `null` in the handler making the `response()` call manually. This is done so that when the battle ends, the message about the end will be sent to the client after the new turn response. Also note that the "battle.turn" method accepts "type" parameter that determines attack type - basic or strong.
 
 Now the battle is working, the only problem is that if tricky player disconnects the client from the game during the battle, he will not receive any money (we decided not to punish the player for defeat). That means that we need to call battle defeat method automatically on player disconnect. Here is how it's done. We subscribe the module to player logout event with this line in the module constructor:
 ```
@@ -455,7 +455,7 @@ Now that the server is up and running with game logic done, the last thing remai
 
 After you've finished implementing the game logic for battles, you need to test if it works properly. Unfortunately, at this point in the development process, the client functionality may not be ready yet. Instead of waiting until the client will be ready, you can use the script-based testing tool provided in Snipe server package. The main article that describes it is [[Script-based Testing|ScriptTest]] but we can show the short version here.
 
-The tool can connect to the game server and act as a game client (it can do more but that is the only thing we currently need). Using the script written a special scripting language the tool can send messages to the server and check the responces for validity. 
+The tool can connect to the game server and act as a game client (it can do more but that is the only thing we currently need). Using the script written a special scripting language the tool can send messages to the server and check the responses for validity. 
 
 The basic script that we need should register a new user, login into the game server, start a new battle, do some turns until the user wins then receive the message about battle finish. Here's the script that does that:
 ```

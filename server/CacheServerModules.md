@@ -94,13 +94,13 @@ Example cache server code to handle requests:
 ```
   public override function call(client: TestSlaveClient, type: String, params: Params): Dynamic
     {
-      var responce = null;
+      var response = null;
       if (type == "test.call1")
-        responce = call1(client, params);
+        response = call1(client, params);
       else if (type == "test.call2")
-        responce = call2(client, params);
+        response = call2(client, params);
 
-      return responce;
+      return response;
     }
 
 
@@ -166,14 +166,14 @@ Example usage:
   public override function call(client: TestSlaveClient, type: String, params: Params): Dynamic
     {
       _acquire();
-      var responce = null;
+      var response = null;
       if (type == "test.call1")
-        responce = call1(client, params);
+        response = call1(client, params);
       else if (type == "test.call2")
-        responce = call2(client, params);
+        response = call2(client, params);
 
       _release();
-      return responce;
+      return response;
     }
 ```
 

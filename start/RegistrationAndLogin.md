@@ -15,7 +15,7 @@ password | 40 | User password. Used for logging into the game server in case whe
 networkid | 100 | SNS ID. Can be empty.
 networktype | 2 | SNS type. Can be empty.
 
-The responce will always have a string field "errorCode" that contains the operation result. User registration request can return the following error codes:
+The response will always have a string field "errorCode" that contains the operation result. User registration request can return the following error codes:
 
  * "ok" - Operation successful.
  * "stringTooLong" - One of the parameter strings is too long.
@@ -32,7 +32,7 @@ In another example the login request sends name "Joe" and password "123", Since 
 
 Keep in mind, that you should always calculate a hash of password entered by user before sending it to the server (if the user is even allowed to enter password and it is not stored in SNS variables).
 
-The responce will always have a string field "errorCode" that contains the operation result. User login client request must have a type "user.login" and have the following fields:
+The response will always have a string field "errorCode" that contains the operation result. User login client request must have a type "user.login" and have the following fields:
 
 Parameter name | Description
 ---|---
@@ -47,7 +47,7 @@ User login request can return the following error codes:
  * "userBanned" - User banned.
  * "userDisconnecting" - User is already logged in to another game server and will be disconnected. If the client receives this error code, it should wait for a small amount of time (3-5 seconds) and try to login again.
 
-After the user logs in successfully and receives "user.login" responce with error code "ok", by default, the server will also send "user.join" responce to all clients including this one notifying them that a new client was logged in. This responce will have a field "name" containing the name of new client. You can disable that behavior by overriding the `Server.onJoinNotify()` method.
+After the user logs in successfully and receives "user.login" response with error code "ok", by default, the server will also send "user.join" response to all clients including this one notifying them that a new client was logged in. This response will have a field "name" containing the name of new client. You can disable that behavior by overriding the `Server.onJoinNotify()` method.
 
 By default, when user tries to login to one of the other slave servers, the operation will always be a success if no "user.loginPre" event hooks are subscribed to by the project that can modify that behavior. You can read about module subscriptions in [[Module Subscriptions|SubscriptionsServer]] article.
 
