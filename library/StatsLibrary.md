@@ -4,7 +4,7 @@
 
 This article describes the system for collecting and viewing statistics outside of running Snipe server. The collection is based on compiling the tool and running it once per day at the start. The tool goes through modules each containing SQL queries that result in key-value pairs of statistics information. These pairs are then inserted into database table for later viewing through the editor.
 
-The core statistics modules include user registrations count and user retention. User retention module uses "TempUserLogins" table and deletes all old records from it. This table has one record per user for each day that user logged in to server. If you do not use this module or do not collect statistics at all using this method, you will need to clear this table periodically. 
+The core statistics modules include user registrations count and user retention. User retention module uses "TempUserLogins" table and deletes all old records from it. This table has one record per user for each day that user logged in to server. If you do not use this module or do not collect statistics at all using this method, you will need to clear this table periodically.
 
 Once the tool is compiled and ready to run, you can add it to server cron table like this ("run.sh" script calls Neko interpreter):
 ```
@@ -124,3 +124,19 @@ If you need more advanced stats display, you can add function link to the parame
     }
 ```
 In this example the function draws a list of statistics values.
+
+## Database table
+
+This is the `Stats` database table definition used for storing stats records.
+
+```
+create table Stats
+(
+  ID serial PRIMARY KEY, -- ID
+  Key text DEFAULT '' NOT NULL, -- stats type
+  Date timestamp with time zone DEFAULT now() NOT NULL, -- date of collection
+  Value real DEFAULT 0 NOT NULL -- stats value
+);
+
+create index Stats_Key_Date ON Stats(Key, Date);
+```

@@ -82,13 +82,13 @@ This API call will insert a new record into database with a given block type and
 
 Will try to get the data block from memory cache and lock it. If the data block is not currently in cache, will load it from database and put into cache. If the data block is currently locked, this method will fail. Only one server can lock the block for modifying at the same time. 
 
-Each request to data block will mark it as used. If the block is not used for some time and is not currently locked it will be removed from memory. The time period before removing the block from cache is controlled by the `cache.remove` configuration variable.
+Each successful `get()` request to data block will mark it as used. If the block is not used for some time and is not currently locked it will be removed from memory. The time period before removing the block from cache is controlled by the `cache.remove` configuration variable.
 
 This method takes current block version as an argument. In case when the block version is the same as the block stored currently in memory cache, this operation will return `sameVersion` error code.
 
 ### `CacheManager.getUnlocked()`
 
-This call should be used when you want to receive the block contents without locking it.Note that this will not get you the most recent block version, only the latest that the cache server has. So if the block is currently locked by some slave server and has unsaved changes, this call will not be able to see them.
+This call should be used when you want to receive the block contents without locking it. Note that this will not get you the most recent block version, only the latest that the cache server has. So if the block is currently locked by some slave server and has unsaved changes, this call will not be able to see them.
 
 ### `CacheManager.update()`
 

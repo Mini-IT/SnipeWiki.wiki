@@ -6,6 +6,8 @@ Using the editor is straightforward, the link to the shop is located in the top 
 
 On the slave server side it is recommended to make `snipe.slave.modules.ShopModuleCore.getDiff()` calls before sending the shop contents to the client to update the local cache.
 
+The cache server shop module contains a stats-gathering mechanism in it. The item buying stats are gathered in a `snipe.lib.LocalStats` instance. The key is item ID and the value is the amount of items bought since the server start. At the start of each new day the stats are reset. By default, at the start of new day the stats are also automatically saved into the `Stats` database table in the format that is compatible with the stats-gathering tool. This statistics is available in the stats section of the editor accessed through the top menu. You can disable this behavior through the `CacheServer.coreModuleParams.shop.saveStats` variable. You can also read about statistics collection in detail [[here|StatsLibrary]].
+
 Here is the full API list of `snipe.slave.modules.ShopModuleCore`:
  * `buy()` - Sends request to cache server to buy item from shop. If the item has a limited amount, this method will check if it is still available and modify its amount.
  * `getDiff()` - Updates local shop contents copy from cache server. This can be called each time the client sends the request to get shop contents.
@@ -61,8 +63,8 @@ class ShopModule extends snipe.slave.Module<Client, ServerTest>
   function buy(c: Client, params: Params): Dynamic
     {
       var itemID = params.getInt("itemID");
-    
-      var shopItem = server.coreShopModule.getItem(itemID); 
+
+      var shopItem = server.coreShopModule.getItem(itemID);
       if (shopItem == null)
         throw "shop.buy(): item not in shop";
 
@@ -87,7 +89,7 @@ class ShopModule extends snipe.slave.Module<Client, ServerTest>
       var ret = c.user.inventory.put(item, 1);
       if (ret != "ok")
         return { errorCode : ret };
-      
+
       // remove money
       c.money -= price;
 
