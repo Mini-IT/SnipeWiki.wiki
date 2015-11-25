@@ -216,6 +216,13 @@ This is the list of core condition types:
  * Conditional counter value checks for the value of conditional quest counter.
  * Client variable checks for the value of client variable.
 
+Note that there are no automatic triggers in the core for user attribute and variable changes for performance reasons. That means that if you make a quest only with completion checks of this type the client will not be able to complete it automatically. As a workaround you can put `UserQuestsCore.trigger()` call for a specific attribute in your server code. Keep in mind that each trigger call will loop through all user quests each time it is called.
+
+For example:
+```
+  client.user.quests.trigger('attr', { name: 'reputation' });
+```
+
 #### Implementing project-specific completion checks 
 
 The first part of implementing additional completion checks consists of using the same editor API as in other cases - the method `registerParam()` of the class `snipe.edit.modules.QuestsEditCore`. Let's take a look at the example:
