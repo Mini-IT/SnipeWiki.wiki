@@ -342,9 +342,6 @@ class ServerTest extends ServerGame
   static function main()
     {
       var meta = new MetaServer('game', ServerTest, TestClient);
-      meta.print("ServerTest " + 
-        snipe.lib.MacroBuild.getBuildBranch() + "-" +
-        snipe.lib.MacroBuild.getBuildDate());
       meta.initServer();
       meta.start();
     }
@@ -408,6 +405,12 @@ class UniServerTest extends UniServer
   static function main()
     {
       u = new UniServerTest();
+      u.print("UniServerTest " + 
+        snipe.lib.MacroBuild.getBuildBranch() + "-" +
+        snipe.lib.MacroBuild.getBuildDate());
+      u.print("Snipe Core " +
+        snipe.lib.MacroBuild.getCoreBranch('../..') + "-" +
+        snipe.lib.MacroBuild.getCoreDate('../..'));
       u.cacheClass = CacheServerTest;
       u.slaveInfos = [
         {
@@ -421,7 +424,9 @@ class UniServerTest extends UniServer
     }
 }
 ```
-The only thing that is of interest here is the `cacheClass` and `slaveInfos` assignment. The first one gives the uniserver the class that should be used as a cache server class. The second one defines all slave servers that this uniserver should load and get running. You can only have one game server and specifically one class that extends the base `ServerGame` class. All the other slave servers should extend the `Server` class.
+The first thing that is of interest here is the `cacheClass` and `slaveInfos` assignment. The first one gives the uniserver the class that should be used as a cache server class. The second one defines all slave servers that this uniserver should load and get running. You can only have one game server and specifically one class that extends the base `ServerGame` class. All the other slave servers should extend the `Server` class.
+
+Also note the use of macros. There are a couple of useful build macros defined in `snipe.lib.MacroBuild`. They give you the build branch, build date and also Snipe core build branch and date of last commit (you will have to give the Snipe core directory as an argument in the last two). These lines are not necessary and you can safely delete them if you don't want this information.
 
 Compiling the uniserver is done with this command:
 ```
