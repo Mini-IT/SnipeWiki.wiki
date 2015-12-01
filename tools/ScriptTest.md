@@ -23,6 +23,7 @@ server.host.game | Game server host.
 server.port.game | Game server port.
 server.host.\<type\> | Host for slave server of this type.
 server.port.\<type\> | Port for slave server of this type.
+test.showScript | Output compiled Haxe script to stdout before execution.
 
 The tool accepts a single command-line parameter with either a file name or a directory name. If the parameter is a directory, all files will be read and executed from it.
 
@@ -241,3 +242,110 @@ Usage example:
 ```
 
 This is usually needed when dealing with pending SQL queries.
+
+### Embedding Haxe code
+
+There comes a time when you need to use some conditional expressions, control flow statements or some other things you would expect from a modern programming language. For this the scripting language has implemented Haxe code embedding. Putting the "\`" symbol at the line start will tell the script interpreter that the following lines need to be treated as Haxe script code. Since the tool will compile the script into Haxe script before execution these lines will go into it as is. Which means you can input any Haxe code with the usual Haxe script limitations (described [here](https://github.com/HaxeFoundation/hscript#limitations)).
+
+Let's take a look at the example:
+
+```
+// user 1 registration + login
+$name = { 'Auto ' + Std.random(100000000) + ' [$scriptName]'; }
+$type = FB
+
+@send.game user.register
+name = $name
+gender = 1
+networkid = $name
+networktype = $type
+
+@recv.game
+errorCode = ok
+
+@send.game user.login
+name = $name
+networkid = $name
+password =
+lang = en
+
+@recv.game user.login
+errorCode = ok
+id = @save id
+
+`
+var a = 10;
+var b = 'test15';
+var c = "test15";
+var d = 51.6;
+var e = Std.random(100);
+
+_script.setVar('a', a);
+_script.setVar('b', b);
+_script.setVar('c', c);
+_script.setVar('d', d);
+_script.setVar('e', e);
+
+trace('a:' + _script.getVar('a'));
+trace('b:' + _script.getVar('b'));
+trace('c:' + _script.getVar('c'));
+trace('d:' + _script.getVar('d'));
+trace('e:' + _script.getVar('e'));
+
+if (e > 50)
+  trace('e > 50!');
+else trace('e &lt;= 50!');
+`
+
+@pause 5
+
+`
+trace(a);
+trace(b);
+trace(c);
+trace(d);
+trace(e);
+`
+```
+
+Note the usage of `Std` class. At the moment the following standard Haxe classes are available in the scripts: `Std`, `Reflect`, `Md5` and `Math`.
+
+Also note the usage of "_script" variable. This is one of a few global script variables available for usage. It is a link to the script interpreter itself. You can use the following methods from it (technically you can use any other methods but this is unintentional and may not work as intended):
+
+ * `_script.getVar(String)` - returns the script variable value. Returns null if the variable is not found.
+ * `_script.setVar(String, Dynamic)` - sets the script variable to a given value.
+
+
+If you want to take a look at the compiled script for any reason, you can do that by setting the "test.showScript" configuration variable to 1.
+
+Here's another usage example:
+
+```
+@include include/login.txt
+
+`
+for (i in 1...25)
+{
+  _script.setVar('i', i);
+`
+
+// start level
+@send.game level.start
+id = $i
+@recv.game
+errorCode = ok
+
+// finish level
+@send.game level.finish
+id = $i
+points = 25000
+@recv.game
+errorCode = ok
+
+`
+}
+`
+```
+
+In this example we wrap the message sending and responce in Haxe "for" loop. Since we need the loop variable "i" in a message we set the script variable on each loop iteration.
+
