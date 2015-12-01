@@ -70,7 +70,7 @@ When your data block class is ready, put that line into `initModules()` method f
 ```
 It will load the data block module into the cache server enabling it for API access.
 
-## Cache server API
+## Cache API server
 
 Sometimes you need to read and modify data blocks directly on the cache server. For example, the core uses this during user registration. This section describes the API available and discusses what happens under the hood in some detail. All of the slave server data blocks API are based on these calls. Refer to API documentation for arguments description. 
 
@@ -96,7 +96,7 @@ This call will update the block with the given changes, mark it for saving and u
 
 If you use the manual control for some types of blocks, don't forget to call `update()` with the unlock flag set to true for each block when you finish working with it, or it will become a zombie block that is locked indefinitely.
 
-## Slave server API
+## Slave API server
 
 In general, the slave API server closely resembles the cache API server. You get the same `CacheManager` class with the same `create()`, `get()`, `getUnlocked()` and `update()` functionality with small changes. There is a slight difference in workflow, though. All the blocks that the current slave server received and has locked are put into a local list.  You don't need to call `update()` after each operation, it will be called automatically if any block attributes were changed or marked as updated. Note that the automatic `update()` does not unlock the block.
 
