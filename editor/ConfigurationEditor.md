@@ -2,9 +2,9 @@
 
 ## Overview
 
-This page describes editor configuration variables loaded from configuration file. The configuration file for the editor is located in "cfg/hweb.cfg"
+This page describes the editor configuration variables loaded from the configuration file. The configuration file for the editor is located in "cfg/hweb.cfg"
 
-Note that configuration file access should be disabled from outside.
+Note that the configuration file access should be disabled from the outside.
 
 ## Configuration file
 
@@ -19,7 +19,7 @@ database.user | Database user.
 files.location | Location of static web files, images, etc. All `snipe.edit.HTML` class methods will use that to generate web page.
 project | Project name. Will be displayed on top of the web page.
 server.host | Cache server host.
-server.isProduction | If enabled, editor will be marked as being on the production server, disabling parts of functionality. Server status is displayed on top of the web page.
+server.isProduction | If enabled, the editor will be marked as being on the production server, disabling parts of functionality. Server status is displayed on top of the web page.
 server.port | Cache server port.
 
 The `database.lang` configuration variable is described fully in [[Editor Localization |LocalizationEditor]] article.
