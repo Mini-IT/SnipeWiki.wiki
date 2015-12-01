@@ -2,7 +2,7 @@
 
 ## Overview
 
-This module allows making and modifying ingame events that are activated and deactivated automatically on the given date and time. The events can have multiple stages with different parameters. The editor provides the means to create and edit the events and event stage parameters, the server API gives the ability to check if the event is currently active or the list of events by given type. 
+This module allows the creation of, and modifying ingame events that are activated and deactivated automatically on the given date and time. The events can have multiple stages with different parameters. The editor provides the means to create and edit the events and event stage parameters, the API server grants the ability to check whether the event is currently active or the list of events by given type. 
 
 ## Editor
 
@@ -40,7 +40,7 @@ That will be enough for the editor, the server code will come in the next sectio
 
 ## Slave server
 
-The slave server calendar events module is `snipe.slave.modules.CalendarModuleCore`. It provides the API calls to get event structure, get current event stage number, get event stage parameters, get event list by type, check if the calendar event is active and full events iterator. 
+The slave server calendar events module is `snipe.slave.modules.CalendarModuleCore`. It provides the API calls to get event structure, get the current event stage number, get the event stage parameters, get the event list by type, check if the calendar event is active and full events iterator. 
 
 Continuing with the example from the previous section, let's take a look at the battle module. The player makes the call to buy access to more battles. 
 
