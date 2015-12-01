@@ -2,11 +2,11 @@
 
 ## Overview
 
-This page describes server configuration variables that are loaded from configuration files. All of the slave server types have their own configuration files (named "hserver.\<type\>.cfg"). There is a separate configuration file for cache server ("cacheserver.cfg") and there is another one for uniserver mode ("uniserver.cfg"). 
+This page describes server configuration variables that are loaded from the configuration files. All of the slave server types have their own configuration files (named "hserver.\<type\>.cfg"). There is a separate configuration file for the cache server ("cacheserver.cfg") and there is another one for the uniserver mode ("uniserver.cfg"). 
 
 ## Slave server configuration file
 
-The Snipe server uses separate configuration file for each defined type of slave servers available. There should always be a game server with type "game" and its configuration will be stored in "hserver.game.cfg" file in the server runtime folder. 
+The Snipe server uses a separate configuration file for each defined type of slave servers available. There should always be a game server with type "game" and its configuration will be stored in the "hserver.game.cfg" file in the server runtime folder. 
 
 Note that the default values are set for development purposes. The production server will need to use at least the recommended value to handle the load but the values will change depending on the amount of available resources.
 
@@ -39,7 +39,7 @@ sns.KGapiKey | | | Kongregate API key. Needed only if you intend to login to Kon
 
 The cache server uses a separate configuration file named "cacheserver.cfg".
 
-Note that you should never open cache server to external connections!
+Note that you should never open a cache server to external connections!
 
 Configuration variable | Default value | Recommended Value | Description
 ---|---|---|---
