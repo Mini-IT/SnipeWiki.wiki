@@ -294,7 +294,7 @@ trace('e:' + _script.getVar('e'));
 
 if (e > 50)
   trace('e > 50!');
-else trace('e &lt;= 50!');
+else trace('e <= 50!');
 `
 
 @pause 5
