@@ -12,7 +12,7 @@ Let's suppose you have the following file contents:
 4 | 2 | Money x100 | 100
 5 | 3 | Money x200 | 200
 
-The parser will look for "TABLE" keyword on the page and will treat that as the start of table. It will return the following object:
+The parser will look for the "TABLE" keyword on the page, and will treat that keyword as the start of the table. It will return the following object:
 ```
 [{
   name: "Prizes",
