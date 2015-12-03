@@ -2,7 +2,7 @@
 
 ## Overview
 
-This article assumes that you have already compiled and have a running Snipe server. Since compiling the editor will also produce Neko interpreter file, you will need a configured Apache webserver with Neko support enabled either through mod_neko or mod_tora.
+This article assumes that you have already compiled and have a running Snipe server. Since compiling the editor will also produce a Neko interpreter file, you will need a configured the Apache webserver with Neko support enabled either through mod_neko or mod_tora.
 
 ## Compiling the editor
 
@@ -11,17 +11,17 @@ We will use the test project editor as an example of an actual project editor. T
 ```
 haxe index.hxml
 ```
-Running this command will compile the project editor and produce the "index.n" file. Take a look inside of "index.hxml". You will need to change paths for core templates in your case or the compilation will fail.
+Running this command will compile the project editor and produce the "index.n" file. Take a look inside of "index.hxml". You will need to change paths for the core templates in your case or the compilation will fail.
 
 ## Running the editor
 
 The "index.n" file needs to go into the directory accessible by webserver. You will also need the configuration file in "cfg/hweb.cfg" (don't forget to configure the webserver to disallow access to it from outside!) and all directories located in "snipe/edit/www/" except "tpl/" ("css/", "font/", "img/", "js/"). If your editor runs but instead of the usual Snipe editor design you see black text on gray background, it means that the webserver cannot find the images and Javascript files.
 
-This is how a working default installation of the editor should look like:
+This is how a working default installation of the editor should look:
 
 ![Editor screenshot](img/editor_shot.png)
 
-There is a second option if you do not want to set up Apache webserver. Neko comes with a webserver included and the editor can run through that. This option can be useful during the development but won't do in production. You can run the webserver with this command:
+There is a second option if you do not want to set up the Apache webserver. Neko comes with a webserver included and the editor can run through that. This option can be useful during the development but won't do in production. You can run the webserver with this command:
 ```
 nekotools server -p 3000
 ```
