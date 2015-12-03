@@ -11,4 +11,4 @@ The "editUpdateStrings" tool is located in "tools/editUpdateStrings/" and accept
 
 If you want to localize core editor strings into an unsupported language, you can do it. The core editor strings will be in the localization strings file that you download through the editor.
 
-The SQL file containing the latest editor localization strings is distributed in Snipe package.
+The SQL file containing the latest editor localization strings is distributed in the Snipe package.
