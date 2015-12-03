@@ -12,7 +12,7 @@ Through the editor you can create and edit the item types, item groups, item slo
 
 The first one concerns the item image. You can upload a file for it using the upload form on the edit item page. The uploaded file will be put into the "client/items/" directory of the editor (it needs to be created and have proper permissions set) and named "\<item ID\>.swf".
 
-The second one allows displaying the item attributes as strings on the edit item page and editing them with the use of dropdown lists. For example, if you have an item attribute that contains effect ID, you can have the item attribute on a page showing the effect name string instead of the default ID number. If you click on the edit attribute link, you will see a form with the dropdown list of effects instead of default text field with effect ID. This is done through editor subscriptions and described in detail at the [[Editor Subscriptions|SubscriptionsEditor]] page.
+The second one allows displaying the item attributes as strings on the edit item page and editing them with the use of dropdown lists. For example, if you have an item attribute that contains an effect ID, you can have the item attribute on a page showing the effect name string instead of the default ID number. If you click on the edit attribute link, you will see a form with the dropdown list of effects instead of a default text field with effect ID. This is done through editor subscriptions and described in detail at the [[Editor Subscriptions|SubscriptionsEditor]] page.
 
 The third one is that changing or creating any items, items slots, etc will trigger a reload on the game servers. It is not advisable to delete the items on a running server since this will break all containers that point to it.
 
