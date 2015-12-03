@@ -8,7 +8,7 @@ In both cases of slave servers and cache server, logging is done exactly the sam
 
 ## Internal logging
 
-Logging is done with `CacheServer.log()` or `Server.log()` method. This method forwards the call to the instance of `Logger` class. It accepts three arguments - message type, message contents and an optional flag for logging exception stack. The message type is a string that can be either custom or one of two special cases - "trace" and "stats". "trace" log messages will be copied into separate trace logs for convenience, same with "stats" messages. There is also a simplified `CacheServer.stats()`/`Server.stats()` method for that purpose described in [[Real-time Stats|RealtimeStats]] article.
+Logging is done with the `CacheServer.log()` or the `Server.log()` method. This method forwards the call to the instance of `Logger` class. It accepts three arguments - message type, message contents and an optional flag for logging exception stack. The message type is a string that can be either custom or one of two special cases - "trace" and "stats". "trace" log messages will be copied into separate trace logs for convenience, same with "stats" messages. There is also a simplified `CacheServer.stats()`/`Server.stats()` method for that purpose described in [[Real-time Stats|RealtimeStats]] article.
 
 Each of the common, trace and stats logs go into a separate directory. When server runs in normal mode, these directories are "logs/", "trace/" and "stats/". In case of uniserver mode, these directories have a server type attached. For example, game server logs will be in "logs.game/", "trace.game/" and "stats.game/" directories, respectively. Cache server logs are treated as a "cache" type ("logs.cache/", etc).
 
