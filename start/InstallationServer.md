@@ -2,29 +2,29 @@
 
 ## Overview
 
-After unpacking the archive with the latest version of Snipe server you will see the directories containing source code and various utilities. This article is designed to show you how to compile the server in uniserver mode using test project as an example, how to initialize the database and how to run the server.
+After unpacking the archive with the latest version of the Snipe server, you will see the directories containing the source code and various utilities. This article is designed to show you how to compile the server in the uniserver mode using the test project as an example, how to initialize the database and how to run the server.
 
 ## Compiling the project
 
-The test project is located in "examples/testProject/" directory. We can use it as an example of an actual project. The game server source code is located in "game/" directory, the cache server source code in "cache/" directory. The uniserver class is in the top-level directory of the project. You don't have to it that way but compiling the uniserver will require classes from both the slave and cache servers of the project.
+The test project is located in the "examples/testProject/" directory. We can use it as an example of an actual project. The game server source code is located in "game/" directory, the cache server source code in "cache/" directory. The uniserver class is in the top-level directory of the project. You don't have to (??? This can't be finished by me) it that way but compiling the uniserver will require classes from both the slave and cache servers of the project.
 
 ```
 haxe uniserver.hxml
 ```
-This command will compile the project uniserver. Take a look inside the "uniserver.hxml" to check if the paths are right. If everything is fine, the "uniserver.n" file will be produced. Before running the server you will need to initialize the database.
+This command will compile the project uniserver. Take a look inside the "uniserver.hxml" to check to see if the paths are right. If everything is fine, the "uniserver.n" file will be produced. Before running the server you will need to initialize the database.
 
 ## Initializing database
 
-Creating the database is done with internal Postgresql command "createdb". If your database user has sufficient permissions, you can create the database with this command:
+Creating the database is done with an internal Postgresql command "createdb". If your database user has sufficient permissions, you can create the database with this command:
 ```
 createdb test
 ```
 
-After the database is created you will need to populate it with core database tables and data. All SQL queries for that are located in "sql/" directory. There is also a bash script provided that will populate the database. It's name is "initdb.sh" and it accepts a single parameter - database name. Usage example:
+After the database is created you will need to populate it with core database tables and data. All SQL queries for that are located in the "sql/" directory. There is also a bash script provided that will populate the database. It's name is "initdb.sh" and it accepts a single parameter - database name. Usage example:
 ```
 initdb.sh test
 ```
-After the database was populated everything is ready to run the server.
+After the database is populated everything is ready to run the server.
 
 ## Running the server
 
