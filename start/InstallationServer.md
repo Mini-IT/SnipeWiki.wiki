@@ -6,7 +6,7 @@ After unpacking the archive with the latest version of the Snipe server, you wil
 
 ## Compiling the project
 
-The test project is located in the "examples/testProject/" directory. We can use it as an example of an actual project. The game server source code is located in "game/" directory, the cache server source code in "cache/" directory. The uniserver class is in the top-level directory of the project. You don't have to (??? This can't be finished by me) it that way but compiling the uniserver will require classes from both the slave and cache servers of the project.
+The test project is located in the "examples/testProject/" directory. We can use it as an example of an actual project. The game server source code is located in "game/" directory, the cache server source code in "cache/" directory. The uniserver class is in the top-level directory of the project. You don't have to do it that way but compiling the uniserver will require classes from both the slave and cache servers of the project.
 
 ```
 haxe uniserver.hxml
