@@ -319,7 +319,7 @@ The game logic is ready, now we need to create game server class and set up some
 
 ## Creating game server class
 
-The game server class is not much more than a skeleton here. The only thing it does is load the battle game module. Take a look:
+The game server class is not much more than a skeleton here. The only thing it does, is load the battle game module. Take a look:
 ```
 import snipe.slave.MetaServer;
 import snipe.slave.ServerGame;
@@ -354,13 +354,13 @@ Now on to setting up the core. This is done through three classes: `ServerClass`
 ```
 typedef ServerClass = ServerTest;
 ```
-This type definition is used by the core in all core types that require the game server type as a parameter. It allows using the project server class in all these places so when you extend these classes, the "server" property will have the class that you give here. That helps immensely when you have some properties in your game server class, for example, game module links. You can simply write something like `server.myModule.apiCall()` without having to cast the type directly or use `untyped` keyword.
+This type definition is used by the core in all core types that require the game server type as a parameter. It permits the ability to use the project server class in all these places, so when you extend these classes, the "server" property will have the class that you create here. This helps immensely when you have some properties in your game server class, for example, the game module links. You can simply write something like `server.myModule.apiCall()` without having to cast the type directly or use the `untyped` keyword.
 
 `ItemProtoClass.hx` contains the following line:
 ```
 typedef ItemProtoClass = snipe.slave.data.ItemProtoCore;
 ```
-As you might have guessed, it does the same thing as `ServerClass` but for the item prototype class that is used in items and inventory.
+As you might have guessed, it does the same thing as `ServerClass` but for the item prototype class it is used in items and inventory.
 
 The third file, `UserClass.hx`, contains this:
 ```
@@ -374,21 +374,21 @@ typedef UserClass = UserCore<UserAttributesCore,
   EffectsCore,
   BadgesCore>
 ```
-It does exactly the same thing for user subclasses: quests, inventory, effects, etc. If you decide to extend the core user functionality, you will need to change not only the user class definition but also the contents of this file, supplying the names of new classes that your project uses. A bit of a hassle, but in return you will receive the great benefit of core module methods and properties using your project classes. It simplifies the code while retaining all type correctness checks. 
+It does exactly the same thing for user sub-classes: quests, inventory, effects, etc. If you decide to extend the core user functionality, you will need to change not only the user class definition but also the contents of this file, supplying the names of new classes that your project uses. It's bit of a hassle, but in return you will receive some beneficial core module methods and properties in using your project classes. It simplifies the code while retaining all the type correctness checks. 
 
 Compiling the game server is done with this command:
 ```
 haxe hserver.hxml
 ```
-Note that you will have to provide correct paths inside.
+Note that you will have to provide the correct paths inside.
 
 The last thing that remains is to make a uniserver class for your project. The next section discusses that.
 
 ## Creating a uniserver class
 
-While you can compile game server and cache server as separate applications using the compilation commands shown earlier and run them separately, chances are you won't need this until much later in your project life. The better way is to glue them together into a single application through the uniserver.
+While you can compile the game server and cache server as separate applications using the compilation commands shown earlier and run them separately, chances are you won't need this until much later in your project life. The better way is to glue them together into a single application through the uniserver.
 
-To compile properly the uniserver must have access to the code of both the cache server and game server. In the case of this example we create the `UniServerTest` class right in the "examples/firstSteps/" directory and put the paths for game and cache server code into "uniserver.hxml". You might do it in some other way. The contents of uniserver class are also pretty skeletal:
+To compile the uniserver properly must have access to the code of both the cache server and game server. In the case of this example we create the `UniServerTest` class right in the "examples/firstSteps/" directory and put the paths for game and cache server code into the "uniserver.hxml". You might do it in some other way. The contents of uniserver class are also pretty skeletal:
 ```
 import snipe.cache.UniServer;
 
@@ -426,7 +426,7 @@ class UniServerTest extends UniServer
 ```
 The first thing that is of interest here is the `cacheClass` and `slaveInfos` assignment. The first one gives the uniserver the class that should be used as a cache server class. The second one defines all slave servers that this uniserver should load and get running. You can only have one game server and specifically one class that extends the base `ServerGame` class. All the other slave servers should extend the `Server` class.
 
-Also note the use of macros. There are a couple of useful build macros defined in `snipe.lib.MacroBuild`. They give you the build branch, build date and also Snipe core build branch and date of last commit (you will have to give the Snipe core directory as an argument in the last two). These lines are not necessary and you can safely delete them if you don't want this information.
+Also note the use of macros. There are a couple of useful build macros defined in `snipe.lib.MacroBuild`. They give you the build branch, and build date, and also the Snipe core build branch, and date of last commit (you will have to give the Snipe core directory as an argument in the last two). These lines are not necessary and you can safely delete them if you don't want this information.
 
 Compiling the uniserver is done with this command:
 ```
@@ -442,7 +442,7 @@ Running the server is done with this command:
 ```
 neko uniserver.n
 ```
-You should have the configuration files for uniserver, cache server and game server in the same directory as the "uniserver.n" file. Their names are: "uniserver.cfg", "cacheserver.cfg" and "hserver.game.cfg". By default the game server will be up on localhost port 2010. You can change the configuration files to your liking. The configuration files for the server are described in detail in [[Server Configuration|ConfigurationServer]] article.
+You should have the configuration files for the uniserver, cache server and game server in the same directory as the "uniserver.n" file. Their names are: "uniserver.cfg", "cacheserver.cfg" and "hserver.game.cfg". By default the game server will be up on localhost port 2010. You can change the configuration files to your liking. The configuration files for the server are described in detail in the [[Server Configuration|ConfigurationServer]] article.
 
 After you start the server you will see a lot of log messages given by the server initialization. By default the log messages are both written to logfiles and printed to stdout. You can change this in the configuration files.
 
@@ -452,17 +452,17 @@ When you first start the server, the following directories and files will be cre
   * "trace.cache/", "trace.game/" - these are directories for important logs. Whenever you log something with "trace" type, it will be copied into the trace log. All module exceptions and low-level errors are also copied there.
   * "stats.cache/", "stats.game/" - these directories contain real-time statistics logs. You can read about it in [[Realtime Stats|RealtimeStats]] article.
   * "tmp/" - this is the directory for `Temp` subsystem. You can read about it in [[Temp|TempLibrary]] article.
-  * "_serverlist.txt" - this file contains a serialized JSON of all active slave servers connect information. You can open it to the external clients and use it to select which slave server to connect to. Its contents are described in [[Server List|ServerListLibrary]] article.
+  * "_serverlist.txt" - this file contains a serialized JSON of all active slave servers connect information. You can open it to external clients and use it to select which slave server to connect to. Its contents are described in [[Server List|ServerListLibrary]] article.
 
-Now that the server is up and running with game logic done, the last thing remains. Strictly speaking it's optional but it will be useful to you during the development or bug-fixing. This thing is discussed in the next section.
+Now that the server is up and running with game logic done, one last thing remains. Strictly speaking it's optional but it will be useful to you during the development or bug-fixing. This thing is discussed in the next section.
 
 ## Creating script for testing
 
-After you've finished implementing the game logic for battles, you need to test if it works properly. Unfortunately, at this point in the development process, the client functionality may not be ready yet. Instead of waiting until the client will be ready, you can use the script-based testing tool provided in Snipe server package. The main article that describes it is [[Script-based Testing|ScriptTest]] but we can show the short version here.
+After you've finished implementing the game logic for battles, you need to test it to see if it works properly. Unfortunately, at this point in the development process, the client functionality may not be ready yet. Instead of waiting until the client is ready, you can use the script-based testing tool provided in the Snipe server package. The main article that describes it is [[Script-based Testing|ScriptTest]] but we can show the short version here.
 
-The tool can connect to the game server and act as a game client (it can do more but that is the only thing we currently need). Using the script written a special scripting language the tool can send messages to the server and check the responses for validity. 
+The tool can connect to the game server and act as a game client (it can do more but that is the only thing we currently need). Using the script written in a special scripting language, the tool can send messages to the server and check the responses for validity. 
 
-The basic script that we need should register a new user, login into the game server, start a new battle, do some turns until the user wins then receive the message about battle finish. Here's the script that does that:
+The basic script that we need should register a new user, login into the game server, start a new battle, do some turns until the user wins then receives a message about battle finish. Here's the script that does that:
 ```
 @include include/login.txt
 
@@ -501,5 +501,5 @@ battlesWon = 1
 ```
 The first line of the script includes the basic script for registering a new user and logging in. It is a copy of script located in "tools/scriptTest/include/". After that we send some "battle.turn" messages until the battle should finish and check for correctness receiving "battle.finish".
 
-This tutorial should be enough to get you going in developing your project based on Snipe server. The only thing that is missing from the usual workflow is the editor. The editor skeleton is provided in the "edit/" directory. You can read about creating the editor modules in [[Editor Modules|ModulesEditor]] article.
+This tutorial should be enough to get you going in developing your project based on the Snipe server. The only thing that is missing from the usual workflow is the editor. The editor skeleton is provided in the "edit/" directory. You can read about creating the editor modules in the [[Editor Modules|ModulesEditor]] article.
 
