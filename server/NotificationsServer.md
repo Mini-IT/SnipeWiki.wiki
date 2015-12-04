@@ -2,11 +2,11 @@
 
 ## Overview
 
-This page describes various mechanisms for asynchronous server and client notification calls. Since slave server notification handling side is the same no matter how the notification was sent, it is in the separate section.
+This page describes various mechanisms for asynchronous server and client notification calls. Since the slave server notification handling side is the same no matter how the notification was sent, it is in the separate section.
 
 ## Slave server -> cache server notification
 
-To send notification from one of the slave servers to cache server, use the `Server.cacheNotify()` call. The notification message will be added to a queue and sent to cache server with the next request. The cache server will handle that request and all received notifications in a loop after that. Using the `_type` parameter of each notification the cache server will call the module methods directly.
+To send notification from one of the slave servers to cache server, use the `Server.cacheNotify()` call. The notification message will be added to a queue and sent to the cache server with the next request. The cache server will handle that request and all received notifications in a loop after that. Using the `_type` parameter of each notification the cache server will call the module methods directly.
 
 Usage example (slave server code):
 ```
@@ -45,7 +45,7 @@ Slave server "test" module contents:
     }
 ```
 
-Notification handler is described below in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
+The notification handler is described below in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
 
 ## Cache server -> all slave servers of given type
 
@@ -63,7 +63,7 @@ Notification handler is described below in [[Notification handling|Notifications
 
 ## Slave server -> game server with specific client
 
-In most multiplayer games you will need to implement some interaction between two clients. There is a big chance they will be logged in on different game servers. Real-time interaction is usually handled through additional service servers that both clients need to log in to. But something like, for example, sending money to another user or sending a challenge for a duel requires a different mechanism. You can implement interaction of that type using `Server.notify()` method. The first argument it accepts is client ID and the second is message type and parameters. The client ID will be used to route the notification to appropriate game server. 
+In most multiplayer games you will need to implement some interaction between two clients. There is a big chance they will be logged in on different game servers. Real-time interaction is usually handled through additional service servers that both clients need to log in to. But something like, for example, sending money to another user or sending a challenge for a duel requires a different mechanism. You can implement interaction of that type using the `Server.notify()` method. The first argument it accepts is the client ID, and the second is message type and parameters. The client ID will be used to route the notification to appropriate game server. 
 
 Note that if the receiving client is offline (this is determined on the cache server), the notification will be sent to first game server in list.
 
