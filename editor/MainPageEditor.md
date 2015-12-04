@@ -54,7 +54,7 @@ Example usage:
 
 ## Setting block titles
 
-Setting block title is done with `MainEditCore.setTitle()` method call. Only center blocks 1-3 have separate editable titles.
+Setting the block title is done with `MainEditCore.setTitle()` method call. Only center blocks 1-3 have separate editable titles.
 
 Example usage:
 ```
