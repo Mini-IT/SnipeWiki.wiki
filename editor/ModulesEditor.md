@@ -4,7 +4,7 @@
 
 Most of the code written for the editor (like for the server) is inside of the editor modules. Modules have access to all of the editor low-level functionality like sending notifications to server or making SQL queries into database.
 
-The module functionality description lies in its exports. Exports are structures describing handlers for client requests based on the request type (called editor action). An export is a structure that can either hold some webpage blocks to render, has a link to an SQL-based query like INSERT or UPDATE or contains a link to a method handler.
+The module functionality description lies in its exports. Exports, are structures describing handlers for client requests based on the request type (called editor action). An export, is a structure that can either hold some webpage blocks to render, has a link to an SQL-based query like INSERT or UPDATE or contains a link to a method handler.
 
 ## Creating a module
 
@@ -67,9 +67,9 @@ Field | Description
 ---|---
 action | Editor action ID in "\<module\>.\<action\>" format.
 back | Sets the back link. The behavior changes whether the export contains page blocks. If it does, setting this will output a "Back" link at the end of the page (`HTML.back()`). If it does not, it will redirect the browser to the given link (`HTML.goBack()`).
-isDisabledInProduction | If enabled, this export is disabled in production. Production status is controlled by `server.isProduction` configuration variable.
-noHeaders | If enabled, disables page headers and footers for this export.
-reload | If set, will send reload notification to cache server after handling the request. If the export also has UPDATE or INSERT query, the reload notification will be sent with last row ID as parameter. Notifications are described in detail in [[Notifications|NotificationsEditor]] article.
+isDisabledInProduction | If enabled, this export is disabled in production. The production status is controlled by `server.isProduction` configuration variable.
+noHeaders | If enabled, it disables page headers and footers for this export.
+reload | If set, it will send reload the notification to the cache server after handling the request. If the export also has UPDATE or INSERT query, the reload notification will be sent with last row ID as parameter. Notifications are described in detail in [[Notifications|NotificationsEditor]] article.
 title | Page title.
 
 ### Page display mode
@@ -77,7 +77,7 @@ title | Page title.
 Field | Description
 ---|---
 blocks | Page blocks list.
-simpleForms | If enabled, all forms in this export are simplified (no jQuery usage). This can be needed when the forms contain drop-down lists with hundreds of items. 
+simpleForms | If enabled, all forms in this export are simplified (no jQuery usage). This can be needed when the forms that contain drop-down lists with hundreds of items. 
 
 The page blocks are described in the [[Page Blocks|PageBlocksEditor]] article.
 
@@ -86,11 +86,11 @@ The page blocks are described in the [[Page Blocks|PageBlocksEditor]] article.
 Field | Description
 ---|---
 table | Database table name. Used with INSERT, UPDATE or DELETE actions.
-insert | If set, the editor will execute INSERT SQL query with given parameters.  Parameter values are taken from request variables.
-insertParams | If set, the editor will execute INSERT SQL query with "params" field set to JSON encoded string of the anonymous object with given parameters. Parameter values are taken from request variables.
-update | If set, the editor will execute UPDATE SQL query with given parameters. Parameter values are taken from request variables.
-updateParams | If set, the editor will execute UPDATE SQL query with "params" field set to JSON encoded string of the anonymous object with given parameters. Parameter values are taken from request variables.
-delete | If enabled, the editor will execute DELETE SQL query with row ID taken from `id` request variable.
+insert | If set, the editor will execute the INSERT SQL query with given parameters.  Parameter values are taken from the request variables.
+insertParams | If set, the editor will execute the INSERT SQL query with "params" field set to JSON encoded string of the anonymous object with given parameters. Parameter values are taken from request variables.
+update | If set, the editor will execute the UPDATE SQL query with given parameters. Parameter values are taken from the request variables.
+updateParams | If set, the editor will execute the UPDATE SQL query with "params" field set to JSON encoded string of the anonymous object with given parameters. Parameter values are taken from the request variables.
+delete | If enabled, the editor will execute the DELETE SQL query with row ID taken from `id` request variable.
 
 INSERT SQL query usage example (taken from quest chains module and modified):
 ```
@@ -125,7 +125,7 @@ DELETE SQL query usage example (taken from quest chains module and modified):
 }
 ```
 
-Both UPDATE and DELETE SQL queries take table row ID from "id" request parameter automatically and show an error if it's not found.
+Both UPDATE and DELETE SQL queries take table row ID from "id" request parameter automatically, and show an error if it's not found.
 
 ### Uploading files 
 
@@ -147,7 +147,7 @@ Note the `[id]` usage in strings. Parsing the strings is described below but the
 
 Field | Description
 ---|---
-isMethod | If enabled, this export will call module method specified in `action`.
+isMethod | If enabled, this export will call the module method specified in `action`.
 
 Usage example:
 ```
@@ -165,7 +165,7 @@ Usage example:
 
 ## Parsing strings
 
-Some of the string fields in module exports support adding HTTP request parameters into them. For that you can use the `[<parameter name>]` tag. Page blocks string fields also use this feature extensively. If you want to manually parse a string, you can do it with `ModuleManager.parse()` method.
+Some of the string fields in module exports support adding HTTP request parameters into them. For that you can use the `[<parameter name>]` tag. Page blocks string fields also use this feature extensively. If you want to manually parse a string, you can do it with the `ModuleManager.parse()` method.
 
 Usage example:
 ```
@@ -177,7 +177,7 @@ Usage example:
 
 ## Parsing request parameters
 
-Any HTTP request handler will need to get the request parameters. Since they are strings by default, you will need to convert them to appropriate classes. `Vars` class has everything you might need and a couple of useful methods that might require some explanation.
+Any HTTP request handler will need to attain the request parameters. Since they are strings by default, you will need to convert them to appropriate classes. The `Vars` class has everything you might need, and a couple of useful methods that might require some explanation.
 
 The first of these useful methods is `Vars.getTyped()`. It accepts a single parameter: a string declaring the parameter type and name in `<parameter type>:<parameter name>` format. It returns an object that contains both the name and value of the parameter.
 
@@ -222,7 +222,7 @@ Sometimes you need to modify the contents of core modules. The core API provides
 
 ### Registering function to run after module export execution
 
-The first method is `ModuleManager.registerActionPost()`. It allows executing a function after the handling of module export. The function will be passed the same HTTP request parameters object that the export received. The method should be called in module constructor.
+The first method is `ModuleManager.registerActionPost()`. It allows executing of a function after the handling of module export. The function will be passed as the same HTTP request parameters object that the export received. The method should be called in module constructor.
 
 Usage example:
 ```
@@ -239,11 +239,11 @@ Usage example:
       // logic
     }
 ```
-This example will register the function to call after any user attribute was updated in the user editor.
+This example will register the function to call after any user attribute that was updated in the user editor.
 
 ### Adding new blocks to export
 
-The next method is `ModuleManager.registerBlocks()`. It allows adding page blocks to module export. If you want to add these blocks to specific positions in page layout, you can set the `position` property of each block to the needed value. The page blocks that are contained in the module export `blocks` field are numbered from 0 forward by default. Set the block position to 0, if you want to add it to the top.
+The next method is `ModuleManager.registerBlocks()`. It allows adding page blocks to module export. If you want to add these blocks to specific positions in page layout, you can set the `position` property of each block to the needed value. The page blocks that are contained in the module export `blocks` field, are numbered from 0 forward by default. Set the block position to 0, if you want to add it to the top.
 
 You can, of course, always do this manually using the `ModuleManager.getModuleExport()` and directly changing the structure instead but that is not recommended.
 
@@ -279,7 +279,7 @@ This example will add a form to add a pet and a list of pets to the end of user 
 
 ### Replacing a block in module export
 
-The third method is `ModuleManager.replaceBlockByAction()`. As you've probably guessed, it replaces the page block in module export using its action ID.
+The third method is `ModuleManager.replaceBlockByAction()`. As you've probably guessed, it replaces the page block in the module export using its action ID.
 
 Usage example:
 ```
@@ -302,4 +302,4 @@ Usage example:
         });
       }
 ```
-This example replaces the form for adding items to user inventory with a more limited one that only allows items from a specific group to be added.
+This example replaces the form for adding items to user inventory with a more limited form that only allows items from a specific group to be added.
