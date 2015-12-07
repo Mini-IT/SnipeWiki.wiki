@@ -59,7 +59,7 @@ Usage example:
     });
 ```
 
-Notification handler is described below in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
+The notification handler is described below in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
 
 ## Slave server -> game server with specific client
 
