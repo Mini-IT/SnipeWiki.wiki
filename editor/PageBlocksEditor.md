@@ -2,7 +2,7 @@
 
 ## Overview
 
-When the module export has the `blocks` field defined, the structures in that array will be used to output a web page. Each block can be a form, list, link, SWF object or function. It can also have raw HTML code around it if needed. The form and list can use SQL queries to get the fields from database. This article describes the available page block functionality.
+When the module export has the `blocks` field defined, the structures in that array will be used to output a web page. Each block can be a form, list, link, SWF object or function. It can also have raw HTML code around it if needed. The form and list can use SQL queries to get the fields from the database. This article describes the available page block functionality.
 
 Note that you can add the blocks manually with specific `ModuleManager` method calls. They are described in the appropriate sections. Or you can use the `ModuleManager.addBlock()` instead.
 
@@ -36,7 +36,7 @@ pageCount | List page count query.
 query | List or form SQL query.
 queryTrace | If enabled, displays query string before the list.
 
-Extended list columns allow doing one of two things: output the "params" row field parameter or output the list field text with a given function.
+The extended list of columns allows the possibility to do one of two things: output the "params" row field parameter or output the list field text with a given function.
 
 Basic usage example:
 ```
@@ -100,9 +100,9 @@ Extended fields usage example:
       else p(_('' + row.ischecked));
     }
 ```
-This example is taken from core quest chains module. It outputs a list of quests in a chain with extended columns "isdaily" and "ischecked". The "isdaily" column will contain the value of "params.isDaily" field (for example, if "params" is `{"isDaily":true}`, then it holds `true`). The "ischecked" field contains a link to toggle checked status for a quest if the current editor user has permission for it. In the other case only the value will be displayed.
+This example is taken from core quest chains module. It outputs a list of quests in a chain with extended columns "isdaily" and "ischecked". The "isdaily" column will contain the value of "params.isDaily" field (for example, if "params" is `{"isDaily":true}`, then it holds `true`). The "ischecked" field contains a link to toggle checked status for a quest if the current editor user has permission for it. In the other case, only the value will be displayed.
 
-Note that you must also have "isdaily" and "ischecked" strings in the "fields" array.
+Note that you also need have "isdaily" and "ischecked" strings in the "fields" array.
 
 ## Form
 
@@ -242,7 +242,7 @@ The INPUT_DATETIME input type outputs the date/time picker. The textfield for it
 
 ### JSON
 
-The INPUT_JSON input type is specific to the case when "isParam" flag is set. It will take the field from parsed "params" object and stringify it back into JSON. This may be needed for quick access to some dynamic structure that you don't want to make a complicated editor for.
+The INPUT_JSON input type is specific to the case when the "isParam" flag is set. It will take the field from the parsed "params" object and string it back into JSON. This may be needed for quick access to some dynamic structure that you don't want to make a complicated editor for.
 
 Usage example:
 ```
