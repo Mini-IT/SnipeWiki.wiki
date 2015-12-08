@@ -2,11 +2,11 @@
 
 ## Overview
 
-This article describes the tool for performance and stress testing. It is located in "tools/perfTest/" directory. The tool creates a given number of threads with each one establishing connection to the game server and sending messages until the time runs out or indefinitely. After the tool finishes work, it prints some useful statistics.
+This article describes the tool for performance and stress testing. It is located in the "tools/perfTest/" directory. The tool creates a given number of threads with each one establishing connection to the game server and sending messages until the time runs out or sending indefinitely. After the tool finishes its work, it prints some useful statistics.
 
 ### Populating database
 
-Before starting the testing you will need to create test users en masse. This is done with tool located in "tools/userCreate/" directory. This tool inserts the needed user records into database.
+Before starting the testing you will need to create test users en masse. This is done with a tool located in "tools/userCreate/" directory. This tool inserts the needed user records into database.
 
 The configuration file ("script.cfg") is simple enough:
 
@@ -23,7 +23,7 @@ user.startID | Starting user ID.
 
 ### Configuration file 
 
-The configuration file for perfTest tool is called "test.cfg" and can contain the following variables:
+The configuration file for the perfTest tool is called "test.cfg" and can contain the following variables:
 
 Configuration variable | Description
 ---|---
@@ -46,11 +46,11 @@ user.startID | Starting user ID.
 
 ### Script file contents
 
-The "test.txt" script file contains lines with JSON-encoded messages. If script is enabled, these messages will be converted to server message format and sent to server. The script will receive a single response after each message and ignore it. There is a special configuration variable called `server.skipSecondResponse` that allows skipping a second response after each message if you need it.
+The "test.txt" script file contains lines with JSON-encoded messages. If script is enabled, these messages will be converted to a server message format and sent to the server. The script will receive a single response after each message and ignore it. There is a special configuration variable called `server.skipSecondResponse`, that allows skipping a second response after each message if you need it.
 
 Script example:
 ```
 {"messageType":"user.login","name":"$name","networkid":"$networkid","password":"","lang":"en"}}
 ```
-Note the `$name` and `$networkid`. These are special variables defined in the configuration file. They contain the same thing: user name prefix + user ID.
+Note the the codes, `$name` and `$networkid`. These are special variables defined in the configuration file. They contain the same thing: user name prefix + user ID.
 
