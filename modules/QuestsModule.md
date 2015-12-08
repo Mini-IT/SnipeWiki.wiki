@@ -2,7 +2,7 @@
 
 ## Overview
 
-The quests module in Snipe server core has a fairly large set of features. Parts of these are moved into the user quests and chains subclasses (all of the actual logic for quest progress and completion). This article describes the basics of quests structure and manipulation. In the editor the quests block is located in the center menu on the right. It has three items - quests, quest counter types and quest condition types. The quests link actually leads to the quest chains list page.
+The quests module in Snipe server core has a fairly large set of features. Parts of these are moved into the user quests and chains sub-classes (all of the actual logic for quest progress and completion). This article describes the basics of quests structure and manipulation. In the editor the quests block is located in the center menu on the right. It has three items - quests, quest counter types and quest condition types. The quests link actually leads to the quest chains list page.
 
 Each quest in the project has to be in a quest chain. Quest chain is a linear chain of quests with a starting quest and finishing quest. Player progress in a quest chain is stored in user quests block, as well as current quest state. There is no limit to the amount of quests in a chain or chains on a server. When the player completes the finishing quest the chain is also completed.
 
@@ -135,21 +135,21 @@ You cannot define any new quest variable types directly but that is not needed. 
 
 #### User attributes and user variables
 
-These variables have initial value taken from the appropriate user attribute or user variable. There are no automatic triggers on user attribute or variable changes, and for that reason their usage is undesirable unless you will track the quest completion on the client and will have a separate client request to complete the quest. The quest completion can have a check for difference between the initial and current value of this variable.
+These variables have initial value taken from the appropriate user attribute or user variable. There are no automatic triggers on user attribute or variable changes, and for that reason, their usage is undesirable unless you track the quest completion on the client and will have a separate client request to complete the quest. The quest completion can have a check for the difference between the initial and current value of this variable.
 
 #### Counters
 
 Quest counter variables are integer counters that have a starting value of zero and can be increased through the triggers. Each counter has a type that has to be defined earlier on a separate "Quest counter types" page. The quest trigger handler (`snipe.slave.data.UserQuestsCore.trigger()`) has to be given the string ID of the quest counter type. It will increase or set the counter value and then check for quest completion.
 
-Let's say you've added the number of battles counter type, made a quest that has a counter for player battles, and made a completion check that checks for that counter to equal to three battles. You will need to put this line into the method that handles battle finish:
+Let's say you've added the number of battles counter type, made a quest that has a counter for player battles, and made a completion check that checks for that counter, equal to three battles. You will need to put this line into the method that handles battle finish:
 ```
 c.user.quests.trigger("counter", { name: "user.battles" });
 ```
-Each time the player will finish a battle, the trigger will run increasing the counter value. When the counter will equal three, the quest will complete.
+Each time the player finishes a battle, the trigger will run increasing the counter value. When the counter comes to three, the quest will be completed.
 
 #### Conditional counters
 
-The conditional counter behaves like a usual counter except it has a condition attached to it. The counter will only be increased if the given value fulfills the condition. Like the counter types, the condition types have to be created beforehand on a "Quest condition types" page. Conditional counters also have to be registered in the editor to properly edit them and display their values as strings if needed. The registration is done with the `snipe.edit.modules.QuestsEditCore.registerCondCounter()` method.
+The conditional counter behaves like the usual counter except it has a condition attached to it. The counter will only be increased if the given value fulfills the condition. Like the counter types, the condition types have to be created beforehand on a "Quest condition types" page. Conditional counters also have to be registered in the editor to properly edit them and display their values as strings if needed. The registration is done with the `snipe.edit.modules.QuestsEditCore.registerCondCounter()` method.
 
 Let's see the example:
 ```
@@ -173,9 +173,9 @@ server.coreQuestsModule.registerCondCounter(
   }
   );
 ```
-This example allows selecting the condition value from dropdown list of values instead of inputting the number.
+This example allows the selection of the condition value from the drop-down list of values instead of inputting the number.
 
-When triggering conditional counter on a server, you will have to supply the value to be checked:
+When triggering the conditional counter on a server, you will have to supply the value to be checked:
 ```
 c.user.quests.trigger("condCounter",
   { name: "slots.prize", val: prizeID });
@@ -183,7 +183,7 @@ c.user.quests.trigger("condCounter",
 
 #### Client variables
 
-The client variables do not differ that much in behavior from counters, except they can be modified directly by the client. They're intended to be used in tutorials and such. Technically you can use counters in the exact same fashion providing the client with a handler to change a value for specific variable types but that variant is more prone to errors. You don't have to define a client variable beforehand, just input the string ID of it in the form.
+The client variables do not differ that much in behavior from counters, with the exception that they can be modified directly by the client. They're intended to be used in tutorials and different things. Technically you can use counters in the exact same fashion providing the client with a handler to change a value for specific variable types but that variant is more prone to errors. You don't have to define a client variable beforehand, just input the string ID of it in the form.
 
 Usage example:
 ```
@@ -203,11 +203,11 @@ Usage example:
     }
 ```
 
-Note that there is nothing preventing malicious client to send that message more times than intended so the usage of client variables should be very limited.
+Note that there is nothing preventing a malicious client from sending that message more times than intended so the usage of client variables should be very limited.
 
 ### Completion checks
 
-The completion checks group contains various conditions that need to met before the quest can be completed. Each time the server executes a trigger, the quests that accepted it successfully will be automatically checked for completion. The core contains multiple defined condition types that can be put into a quest. You can define more using editor API and server hooks.
+The completion checks group contains various conditions that need to met before the quest can be completed. Each time the server executes a trigger, the quests that accepted it successfully will be automatically checked for completion. The core contains multiply defined condition types that can be put into a quest. You can define more, using editor API and server hooks.
 
 This is the list of core condition types:
  * User attributes and variables condition types check for specific values of these. Note that modifying the current values by the server code will not make an automatic quest trigger. This type is suited for using in cases when the client makes a request to complete the quest that will execute all checks.
