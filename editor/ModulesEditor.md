@@ -4,7 +4,7 @@
 
 Most of the code written for the editor (like for the server) is inside of the editor modules. Modules have access to all of the editor low-level functionality like sending notifications to server or making SQL queries into database.
 
-The module functionality description lies in its exports. Exports, are structures describing handlers for client requests based on the request type (called editor action). An export, is a structure that can either hold some webpage blocks to render, has a link to an SQL-based query like INSERT or UPDATE or contains a link to a method handler.
+The module functionality description lies in its exports. Exports, are structures describing handlers for client requests based on the request type (called editor action). An export can hold some webpage blocks to render, a link to an SQL-based query like INSERT or UPDATE or a link to a method handler.
 
 ## Creating a module
 
