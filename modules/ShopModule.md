@@ -1,12 +1,12 @@
 # Shop
 
-The Snipe server ingame shop module is based on the items module. Through the editor you can put items in a shop, limit their amount, set auto-refill flag and disable their sale. And on the server side you can make calls to get, buy or sell items. The shop contents are synchronized on the cache server so every request will be routed to there.
+The Snipe server ingame shop module is based on the items module. Through the editor you can put items in a shop, limit their amount, set auto-refill flag and disable their sale. On the server side you can make calls to get, buy or sell items. The shop contents are synchronized on the cache server so every request will be routed to there.
 
 Using the editor is straightforward, the link to the shop is located in the top menu. The only thing that is necessary to mention here is that the editor does not edit the `Shops` database table directly. Instead it makes calls to cache server. When the shop contents are changed, the server saves the shop by itself. This also means that you cannot edit shop contents when the server is offline.
 
-On the slave server side it is recommended to make `snipe.slave.modules.ShopModuleCore.getDiff()` calls before sending the shop contents to the client to update the local cache.
+On the slave server side, it is recommended to make `snipe.slave.modules.ShopModuleCore.getDiff()` calls before sending the shop contents to the client to update the local cache.
 
-The cache server shop module contains a stats-gathering mechanism in it. The item buying stats are gathered in a `snipe.lib.LocalStats` instance. The key is item ID and the value is the amount of items bought since the server start. At the start of each new day the stats are reset. By default, at the start of new day the stats are also automatically saved into the `Stats` database table in the format that is compatible with the stats-gathering tool. This statistics is available in the stats section of the editor accessed through the top menu. You can disable this behavior through the `CacheServer.coreModuleParams.shop.saveStats` variable. You can also read about statistics collection in detail [[here|StatsLibrary]].
+The cache server shop module contains a stats-gathering mechanism in it. The item buying stats are gathered in a `snipe.lib.LocalStats` instance. The key is item ID and the value is the amount of items bought since the server start. At the start of each new day the stats are reset. By default, at the start of new day the stats are also automatically saved into the `Stats` database table in the format that is compatible with the stats-gathering tool. This statistic is available in the stats section of the editor accessed through the top menu. You can disable this behavior through the `CacheServer.coreModuleParams.shop.saveStats` variable. You can also read about the statistics collection in detail [[here|StatsLibrary]].
 
 Here is the full API list of `snipe.slave.modules.ShopModuleCore`:
  * `buy()` - Sends request to cache server to buy item from shop. If the item has a limited amount, this method will check if it is still available and modify its amount.
@@ -15,7 +15,7 @@ Here is the full API list of `snipe.slave.modules.ShopModuleCore`:
  * `iterator()` - Returns shop items iterator.
  * `sell()` - Notifies cache server about user selling item.
 
-And here is the rough sketch of ingame shop module:
+Here is the rough sketch of ingame shop module:
 ```
 class ShopModule extends snipe.slave.Module<Client, ServerTest>
 {
