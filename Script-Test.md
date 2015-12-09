@@ -72,7 +72,7 @@ You can put commentaries in the script with `//` in front.
 
 ### Including other scripts
 
-`@include <file name>` control token will execute a different script as part of this one. The variables declared in included script will still be available after it finishes execution.
+`@include <file name>` Is a control token will execute a different script as part of this one. The variables declared in the included script will still be available after it finishes execution.
 
 Usage example:
 ```
@@ -89,7 +89,7 @@ $type = FB
 $amount = 100
 ```
 
-The right side of the assignment supports executing Haxe script. Haxe script is a simplified subset of Haxe language for scripting purposes.
+The right side of the assignment supports executing a "Haxe" script. The "Haxe" script is a simplified subset of "Haxe" language for scripting purposes.
 
 Usage example:
 ```
@@ -98,13 +98,13 @@ $name = { 'Auto ' + Std.random(100000000) + ' [$scriptName]'; }
 // "name" variable will hold something like "Auto 356920 [login.txt]"
 ```
 
-At the moment, only `Std`, `Reflect` and `haxe.crypto.Md5` (as `Md5`) classes are available inside the script. Note also there is a variable inside. "scriptName" is a special variable that is always defined. It holds the current name of executed script file.
+At the moment, only `Std`, `Reflect` and `haxe.crypto.Md5` (as `Md5`) classes are available inside the script. Note also there is a variable inside. The "scriptName" is a special variable that is always defined. It holds the current name of the executed script file.
 
 ### Sending messages to servers
 
-Sending the message is done with `@send.<server type> <message type>` control token. Note that the message will not be sent immediately, only the state "sending message" will be set. The message will not be sent until the next control token. Lines after the send token should hold message parameters.
+Sending the message is done with the `@send.<server type> <message type>` control token. Note that the message will not be sent immediately, only the state "sending message" will be set. The message will not be sent until the next control token. The lines after the send token should hold message parameters.
 
-In case of sending message to cache server, use `@send.cache` token.
+When sending message to cache server, use `@send.cache` token.
 
 Usage example:
 ```
@@ -117,7 +117,7 @@ test = false
 ```
 Note the variable usage. The message parameters will be set to variable values with proper types.
 
-By default, all parameters are strings. There are two special cases supported: `true` and `false`. In these cases the parameter will be a boolean type. Since the server handles integer parameters with `Params.getInt()` call, if the parameter will actually be a string, it will be converted without problems to integer type.
+By default, all parameters are strings. There are two special cases supported: `true` and `false`. In these cases the parameter will be a "boolean" type. Since the server handles integer parameters with `Params.getInt()` call, if the parameter will actually be a string, it will be converted without problems to integer type.
 
 The message parameter assignment also supports Haxe script with the same limitations. More usage examples:
 ```
@@ -175,9 +175,9 @@ blockParams = { var a = { params: { vars: {} } }; Reflect.setField(a.params.vars
 @recv.cache cache.block
 errorCode = ok
 ```
-This message works exactly like `EditServer.updateBlock()` method. Keep in mind that this is also subject to the same limitations: this message will fail if the block is currently locked.
+This message works exactly like the `EditServer.updateBlock()` method. Keep in mind that this is also subject to the same limitations: this message will fail if the block is currently locked.
 
-This example sends a message to reload calendar events:
+This example sends a message to the reload calendar events:
 ```
 // reload calendar events
 @send.cache core/edit.reload
@@ -190,16 +190,16 @@ This message works exactly like `EditServer.reload()` method.
 
 ### Receiving messages from servers
 
-Receiving message is done with `@recv.<server type> <message type>` control token. Just like the send token, extended token is supported for multiple connections: `@recv.<server type>.<connection id> <message type>`. The message will also not be received until the next control token. In this case, however, lines after the receive token act as checks, whether the received message parameter actually has that value.
+Receiving message is done with the `@recv.<server type> <message type>` control token. Just like the send token, the extended token is supported for multiple connections: `@recv.<server type>.<connection id> <message type>`. The message will also not be received until the next control token. In this case, however, lines after the receive token act as checks, whether the received message parameter actually has that value.
 
-There is also simplified token without the message type. In that case the script assumes the message is of the same type as the last one sent and will return an error if it is not so.
+There is also a simplified token without the message type. In that case the script assumes the message is of the same type as the last one sent and will return an error if it is not so.
 
 Usage example:
 ```
 @recv.game
 errorCode = ok
 ```
-When the message is received, the tool will check for message type and for "errorCode" parameter to equal "ok".
+When the message is received, the tool will check for message type and for the "errorCode" parameter to equal "ok".
 
 After receiving the message you can save its parameters as variables. This is done with inline control token `@save <variable name>`.
 
@@ -212,7 +212,7 @@ id = @save id
 
 ### Disconnecting
 
-You can disconnect immediately from any server with `dc.<server type>` or `dc.<server type>.<connection id>` control token.
+You can disconnect immediately from any server with the `dc.<server type>` or `dc.<server type>.<connection id>` control token.
 
 Usage example:
 ```
@@ -222,7 +222,7 @@ Usage example:
 
 ### Database queries
 
-You can make SQL queries into database with `@db <query>` control token. If it is a SELECT query, you can check the results for validity like when receiving messages. 
+You can make SQL queries into database with the `@db <query>` control token. If it is a SELECT query, you can check the results for validity like when receiving messages. 
 
 Usage example:
 ```
@@ -234,18 +234,18 @@ Note that SQL queries also support script variables. Each variable will be quote
 
 ### Pausing execution
 
-Pausing the script execution is done with `@pause <seconds>` token.
+Pausing the script execution is done with the `@pause <seconds>` token.
 
 Usage example:
 ```
 @pause 5
 ```
 
-This is usually needed when dealing with pending SQL queries.
+This is usually needed when dealing with the pending SQL queries.
 
 ### Embedding Haxe code
 
-There comes a time when you need to use some conditional expressions, control flow statements or some other things you would expect from a modern programming language. For this the scripting language has implemented Haxe code embedding. Putting the "\`" symbol at the line start will tell the script interpreter that the following lines need to be treated as Haxe script code. Since the tool will compile the script into Haxe script before execution these lines will go into it as is. Which means you can input any Haxe code with the usual Haxe script limitations (described [here](https://github.com/HaxeFoundation/hscript#limitations)).
+There comes a time when you need to use some conditional expressions, control flow statements or some other things you would expect from a modern programming language. For this, the scripting language has implemented Haxe code embedding. Putting the "\`" symbol at the line start will tell the script interpreter that the following lines need to be treated as Haxe script code. Since the tool will compile the script into Haxe script before execution these lines will go into it as is. Which means you can input any Haxe code with the usual Haxe script limitations (described [here](https://github.com/HaxeFoundation/hscript#limitations)).
 
 Let's take a look at the example:
 
@@ -312,8 +312,8 @@ Note the usage of `Std` class. At the moment the following standard Haxe classes
 
 Also note the usage of "_script" variable. This is one of a few global script variables available for usage. It is a link to the script interpreter itself. You can use the following methods from it (technically you can use any other methods but this is unintentional and may not work as intended):
 
- * `_script.getVar(String)` - returns the script variable value. Returns null if the variable is not found.
- * `_script.setVar(String, Dynamic)` - sets the script variable to a given value.
+ * `_script.getVar(String)` : Returns the script variable value. Returns null if the variable is not found.
+ * `_script.setVar(String, Dynamic)` : Sets the script variable to a given value.
 
 
 If you want to take a look at the compiled script for any reason, you can do that by setting the "test.showScript" configuration variable to 1.
