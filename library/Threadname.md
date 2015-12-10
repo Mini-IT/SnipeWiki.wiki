@@ -2,7 +2,7 @@
 
 ## Overview
 
-The "tools/threadname/" directory contains a small library for setting thread names. Naming the threads is useful when you see the "top" or "htop" utility output and want to see what threads eat the most CPU in your project. The first place will be taken by the game logic and slave client threads but usually what's interesting is what is on the second place. And you can correlate the CPU core usage percentage with the number of active clients. All of the threads in the Snipe server core are named using this library but you might create some more threads in your project (or make some multi-threaded tool) and would like to properly name them.
+The "tools/threadname/" directory contains a small library for setting thread names. Naming the threads is useful when you see the "top" or "htop" utility output and want to see what threads eat the most CPU in your project. The first place will be taken by the game logic and slave client threads but usually what's interesting is what is on the second place. You can correlate the CPU core usage percentage with the number of active clients. All of the threads in the Snipe server core are named using this library but you might create some more threads in your project (or make some multi-threaded tool). We would like to properly name them.
 
 ## List of Snipe server thread names
 
@@ -18,11 +18,11 @@ cache init | Cache | Initialization thread (uniserver mode).
 cache read | Slave | Cache server connection reading thread.
 cache write | Slave | Cache server connection reading thread.
 database write | Cache | Data blocks cache writer thread.
-timer cache | Cache | Timer thread. Described in [[Timers|Timers]] article.
-timer \<server type\> | Slave | Timer thread. Described in [[Timers|Timers]] article.
-logger: cache | Cache | Logger thread. Described in [[Logger|Logger]] article.
-logger: \<server type\> | Slave | Logger thread. Described in [[Logger|Logger]] article.
-logger: \<name\> | Cache or slave | Custom logger thread. Described in [[Logger|Logger]] article.
+timer cache | Cache | Timer thread. Described in the [[Timers|Timers]] article.
+timer \<server type\> | Slave | Timer thread. Described in the [[Timers|Timers]] article.
+logger: cache | Cache | Logger thread. Described in the [[Logger|Logger]] article.
+logger: \<server type\> | Slave | Logger thread. Described in the [[Logger|Logger]] article.
+logger: \<name\> | Cache or slave | Custom logger thread. Described in the [[Logger|Logger]] article.
 sender | Slave | Client responses sender.
 serializer: \<letter\>.\<number\> | Slave | Client responses serializer thread. The letter is the first letter of server type, the number is the thread number in pool.
 slave \<server type\> init | Slave | Initialization thread (uniserver mode).
@@ -30,7 +30,7 @@ socket pool | Slave | Client connections socket pool.
 old worker | Cache | Haxe `ThreadServer` worker thread. Used only by `ThreadServer` internals.
 timer | Slave | Haxe `ThreadServer` timer thread. Used to disconnect clients that are inactive for 3 minutes.
 url: \<letter\>.\<number\>:\<number\> | Slave | HTTP requests handler (`snipe.slave.URLRequester` class). The letter is the first letter of server type, the first number is the main worker thread number in meta-server pool, the second number is handler thread number in pool.
-worker cache | Cache | Vacant slave client thread. Will be renamed to server name when the slave server logs in. Might also be used by the editor or some local script that connects to cache server.
+worker cache | Cache | Vacant slave client thread. Will be renamed to server name when the slave server logs in. Might also be used by the editor, or some local script that connects to cache server.
 worker: \<letter\>.\<number\> | Slave | Slave server logic thread. The letter is the first letter of server type, the number is the thread number in pool.
 worker: main | Slave | Haxe `ThreadServer` main thread. Used by the `ThreadServer` internals. 
 
