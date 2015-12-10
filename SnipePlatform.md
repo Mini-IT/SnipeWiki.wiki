@@ -2,11 +2,11 @@
 
 The Snipe server platform is a collection of source code and utilities for the creation of the MMO game server. It is written in [Haxe](http://www.haxe.org/) programming language, and requires a Linux operating system and [PostgreSQL](http://www.postgresql.org/) database to run. The web editor component will require a configured web server such as [Apache](http://httpd.apache.org/) with [Neko](http://nekovm.org/) VM support enabled.
 
-The platform consists of logical subdivisions called servers and the web editor. There is a single cache server that acts as a master server and has a connection to the database. There is at least one game type slave server plus, there can be more slave servers of different types. All clients connect to the slave servers, send game logic requests, and receive responses. There should always be at least one game server. This server type holds the core game logic - users, shops, items, inventory, etc.
+The platform consists of logical subdivisions called servers and the web editor. There is a single cache server that acts as a master server and has a connection to the database. There is at least one game type slave server plus there can be more slave servers of different types. All clients connect to the slave servers, send game logic requests, and receive responses. There should always be at least one game server. This server type holds the core game logic - users, shops, items, inventory, etc.
 
 The web editor operates on a webserver. It can make database and cache server requests to read and modify the data and it can output webpages with this data and controls to change it.
 
-There are two modes that the server can be compiled and operate in. In the normal mode, the slave, and cache servers are a separate application that can be operated on different physical machines and communicate through TCP/IP connections. In uniserver, mode all servers are glued together into a single application to run more efficiently on a single machine. In that case all cross-server communication is done through thread messaging which is significantly faster. You don't have to change any project code to do that.
+There are two modes that the server can be compiled and operate in. In the normal mode, each of the slave and cache servers is a separate application that can be operated on different physical machines and communicate through TCP/IP connections. In uniserver mode, all servers are glued together into a single application to run more efficiently on a single machine. In that case all cross-server communication is done through thread messaging which is significantly faster. You don't have to change any project code to do that.
 
 ![Modes of operation](img/modes_of_operation.png)
 
@@ -25,5 +25,5 @@ The platform provides various core modules which are the meat of it. There are t
     * **Inventory** system.
     * Generic user **attributes** and **variables**.
 
-Everything stored in user records is contained in a data block. The data blocks abstraction, and allows easy access with modification of dynamic data. The user data block is set up in such a way that you can simply read or modify its parameters through the API and forget about the rest. The system will handle the loading, caching and periodical saving to the database. The data blocks API is also extendable with new project-specific data block types.
+Everything stored in user records is contained in a data block. The data blocks abstraction allows easy access with modification of dynamic data. The user data block is set up in such a way that you can simply read or modify its parameters through the API and forget about the rest. The system will handle the loading, caching and periodical saving to the database. The data blocks API is also extendable with new project-specific data block types.
 
