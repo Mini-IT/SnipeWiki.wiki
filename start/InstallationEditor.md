@@ -2,7 +2,7 @@
 
 ## Overview
 
-This article assumes that you have already compiled and have a running Snipe server. Since compiling the editor will also produce a Neko interpreter file, you will need a configured the Apache webserver with Neko support enabled either through mod_neko or mod_tora.
+This article assumes that you have already compiled and have a running Snipe server. Since compiling the editor will also produce a Neko interpreter file, you will need a configured Apache webserver with Neko support enabled either through mod_neko or mod_tora.
 
 ## Compiling the editor
 
