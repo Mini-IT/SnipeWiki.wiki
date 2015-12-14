@@ -11,7 +11,7 @@ The test project is located in the "examples/testProject/" directory. We can use
 ```
 haxe uniserver.hxml
 ```
-This command will compile the project uniserver. Take a look inside the "uniserver.hxml" to check to see if the paths are right. If everything is fine, the "uniserver.n" file will be produced. Before running the server you will need to initialize the database.
+This command will compile the project uniserver. Take a look inside the "uniserver.hxml" and check if the paths are right. If everything is fine, the "uniserver.n" file will be produced. Before running the server you will need to initialize the database.
 
 ## Initializing database
 
