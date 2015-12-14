@@ -2,7 +2,7 @@
 
 ## Overview
 
-This module allows the creation of, and modifying ingame events that are activated and deactivated automatically on the given date and time. The events can have multiple stages with different parameters. The editor provides the means to create and edit the events and event stage parameters, the API server grants the ability to check whether the event is currently active or the list of events by given type. 
+This module allows the creation and modifying of ingame events that are activated and deactivated automatically on the given date and time. The events can have multiple stages with different parameters. The editor provides the means to create and edit the events and event stage parameters, the server API grants the ability to check whether the event is currently active or the list of events by given type. 
 
 ## Editor
 
