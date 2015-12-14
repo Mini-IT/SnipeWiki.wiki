@@ -30,7 +30,7 @@ For example, let's suppose the login request sends name "$FB$" and password "123
 
 In another example, the login request sends name "Joe" and password "123", Since `socialNetworks` array does not have the "oe" element, the SQL query will try to find a record with the name "Joe" and the password "123".
 
-Keep in mind, that you should always calculate a hash of passwords entered by user before sending it to the server (if the user is even allowed to enter the password, and it is not stored in SNS variables).
+Keep in mind, that you should always calculate a hash of password entered by user before sending it to the server (if the user is even allowed to enter the password himself, and it is not stored in SNS variables).
 
 The response will always have a string field "errorCode" that contains the operation result. User login client request must have a type "user.login" and have the following fields:
 
@@ -45,9 +45,9 @@ User login request can return the following error codes:
  * "ok": Operation successful.
  * "userNotFound": User not found in database.
  * "userBanned": User banned.
- * "userDisconnecting": User is already logged in to another game server and will be disconnected. If the client receives this error code, it should wait for a small amount of time (3-5 seconds) and try to login again.
+ * "userDisconnecting": User is already logged in to another game server and will be disconnected. If the client receives this error code, it should wait for a short amount of time (3-5 seconds) and try to login again.
 
 After the user logs in successfully and receives "user.login" response with error code "ok", by default, the server will also send "user.join" response to all clients including this one notifying them that a new client was logged in. This response will have a field "name" containing the name of the new client. You can disable that behavior by overriding the `Server.onJoinNotify()` method.
 
-By default, when user tries to login to one of the other slave servers, the operation will always be a success if no "user.loginPre" event hooks are subscribed to by the project that can modify that behavior. You can read about module subscriptions in [[Module Subscriptions|SubscriptionsServer]] article.
+By default, when user tries to login to one of the non-game slave servers, the operation will always be a success if no "user.loginPre" event hooks are subscribed to by the project that can modify that behavior. You can read about module subscriptions in [[Module Subscriptions|SubscriptionsServer]] article.
 
