@@ -39,7 +39,7 @@ sns.KGapiKey | | | Kongregate API key. Needed only if you intend to login to Kon
 
 The cache server uses a separate configuration file named "cacheserver.cfg".
 
-Note that you should never open a cache server to external connections!
+Note that you should never open the cache server to external connections!
 
 Configuration variable | Default value | Recommended Value | Description
 ---|---|---|---
