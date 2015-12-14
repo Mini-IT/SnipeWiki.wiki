@@ -72,7 +72,7 @@ You can put commentaries in the script with `//` in front.
 
 ### Including other scripts
 
-`@include <file name>` Is a control token will execute a different script as part of this one. The variables declared in the included script will still be available after it finishes execution.
+`@include <file name>` control token will execute a different script as part of this one. The variables declared in the included script will still be available after it finishes execution.
 
 Usage example:
 ```
@@ -89,7 +89,7 @@ $type = FB
 $amount = 100
 ```
 
-The right side of the assignment supports executing a "Haxe" script. The "Haxe" script is a simplified subset of "Haxe" language for scripting purposes.
+The right side of the assignment supports executing a Haxe script (also called hscript). The Haxe script is a simplified subset of Haxe language for scripting purposes.
 
 Usage example:
 ```
@@ -117,7 +117,7 @@ test = false
 ```
 Note the variable usage. The message parameters will be set to variable values with proper types.
 
-By default, all parameters are strings. There are two special cases supported: `true` and `false`. In these cases the parameter will be a "boolean" type. Since the server handles integer parameters with `Params.getInt()` call, if the parameter will actually be a string, it will be converted without problems to integer type.
+By default, all parameters are strings. There are two special cases supported: `true` and `false`. In these cases the parameter will be a boolean type. Since the server handles integer parameters with `Params.getInt()` call, if the parameter will actually be a string, it will be converted without problems to integer type.
 
 The message parameter assignment also supports Haxe script with the same limitations. More usage examples:
 ```
@@ -177,7 +177,7 @@ errorCode = ok
 ```
 This message works exactly like the `EditServer.updateBlock()` method. Keep in mind that this is also subject to the same limitations: this message will fail if the block is currently locked.
 
-This example sends a message to the reload calendar events:
+This example sends a message to reload calendar events:
 ```
 // reload calendar events
 @send.cache core/edit.reload
@@ -222,7 +222,7 @@ Usage example:
 
 ### Database queries
 
-You can make SQL queries into database with the `@db <query>` control token. If it is a SELECT query, you can check the results for validity like when receiving messages. 
+You can make SQL queries into database with the `@db <query>` control token. If it is a SELECT query, you can check the results for validity like when receiving messages.
 
 Usage example:
 ```
@@ -312,8 +312,8 @@ Note the usage of `Std` class. At the moment the following standard Haxe classes
 
 Also note the usage of "_script" variable. This is one of a few global script variables available for usage. It is a link to the script interpreter itself. You can use the following methods from it (technically you can use any other methods but this is unintentional and may not work as intended):
 
- * `_script.getVar(String)` : Returns the script variable value. Returns null if the variable is not found.
- * `_script.setVar(String, Dynamic)` : Sets the script variable to a given value.
+ * `_script.getVar(String)`: returns the script variable value. Returns null if the variable is not found.
+ * `_script.setVar(String, Dynamic)`: sets the script variable to a given value.
 
 
 If you want to take a look at the compiled script for any reason, you can do that by setting the "test.showScript" configuration variable to 1.
