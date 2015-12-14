@@ -52,5 +52,5 @@ Script example:
 ```
 {"messageType":"user.login","name":"$name","networkid":"$networkid","password":"","lang":"en"}}
 ```
-Note the the codes, `$name` and `$networkid`. These are special variables defined in the configuration file. They contain the same thing: user name prefix + user ID.
+Note the strings `$name` and `$networkid`. These are special variables defined in the configuration file. They contain the same thing: user name prefix + user ID.
 
