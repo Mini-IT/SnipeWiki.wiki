@@ -2,7 +2,7 @@
 
 The cache server has a single asynchronous worker thread. The slave server has that functionality expanded. The `snipe.slave.Worker` class allows the creation of multiple asynchronous workers that each have their own thread. The thread waits until the message queue has some tasks to run. The API closely resembles the `snipe.cache.AsyncWorker` class.
 
-Let's take a look at full example. The module in the example has a `calculate()` The API method that receives some parameters, passes them to the worker thread, does the work there, and returns them to the main thread. 
+Let's take a look at full example. The module in the example has a `calculate()` API method that receives some parameters, passes them to the worker thread, does the work there, and returns them to the main thread. 
 
 ```
 import snipe.slave.Worker;
