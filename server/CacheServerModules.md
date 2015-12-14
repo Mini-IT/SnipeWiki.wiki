@@ -24,7 +24,7 @@ class TestModuleCache extends ModuleCache<TestSlaveClient, CacheServerTest>
     }
 }
 ```
-The most important thing here is the module name. All external module requests are routed using module the name, more on that below in the `call()` section.
+The most important thing here is the module name. All external module requests are routed using the module name, more on that below in the `call()` section.
 
 Now we need to add a call to load the module into the server during initialization. This is done in `initModules()` method with this call:
 ```
@@ -59,7 +59,7 @@ If your module requires the loading of some external data like database tables, 
 
 ## Additional initialization with `initPost()`
 
-The `loadTables()` method is called in the constructor for `ModuleCache` class. If you want to have a module that does some initialization that depends on the data loaded in another module, you cannot do this in `loadTables()` because the other modules may not be loaded at that point. For that you can use the `initPost()` hook.
+The `loadTables()` method is called in the constructor for `ModuleCache` class. If you want to have a module that does some initialization that depends on the data loaded in another module, you cannot do this in `loadTables()` since the other modules may not be loaded at that point. For that you can use the `initPost()` hook.
 
 ```
   public override function initPost()
@@ -161,7 +161,7 @@ You can note that `CacheServer` class has a couple of links to core modules that
 
 Since all cache server modules code can be ran concurrently by different slave server threads, you need to account for that in cases with shared module data and the like. To do that, the `ModuleCache` class provides two methods: `_acquire()` and `_release()`. These methods acquire and release module-wide mutex. If the method handler generates an exception, the lock will be released automatically.
 
-An example of usage:
+Usage example:
 ```
   public override function call(client: TestSlaveClient, type: String, params: Params): Dynamic
     {
