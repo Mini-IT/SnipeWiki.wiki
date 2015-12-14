@@ -4,7 +4,7 @@
 
 This article is a short tutorial intended to familiarize you with the basics of project development on the Snipe server. Parts of it are explained more fully in other articles dedicated to these components and concepts. All of the code in this article is available in the "examples/firstSteps/" directory.
 
-The basic Snipe server instance consists of a uni-server gluing together the game server, and the cache server into one. This article will make a simple example game based on that. Here's the description of it: users can register, login into the game and start a new turn-based battle with a monster. The battle consists of hitting the monster until it's dead. The monster hits back every time. Upon winning the battle, the player receives some money as a reward that is stored in his record in database. If the player loses, the player receives less money. If the player disconnects during the battle, he loses automatically. To simplify the tutorial, we will restore the player's life to maximum on each battle start. We will also make an automated script that does all mentioned to test the game functionality.
+The basic Snipe server instance consists of a uniserver glueing together the game server, and the cache server into one. This article will make a simple example game based on that. Here's the description of it: users can register, login into the game and start a new turn-based battle with a monster. The battle consists of hitting the monster until it's dead. The monster hits back every time. Upon winning the battle, the player receives some money as a reward that is stored in his record in database. If the player loses, he receives less money. If the player disconnects during the battle, he loses automatically. To simplify the tutorial, we will restore the player's life to maximum on each battle start. We will also make an automated script that does all mentioned to test the game functionality.
 
 Since the default user registration and login will do fine for this tutorial, we will use them. You can read about user registration and login in detail in [[User Registration and Login|RegistrationAndLogin]] article.
 
@@ -354,7 +354,7 @@ Now on to setting up the core. This is done through three classes: `ServerClass`
 ```
 typedef ServerClass = ServerTest;
 ```
-This type definition is used by the core in all core types that require the game server type as a parameter. It permits the ability to use the project server class in all these places, so when you extend these classes, the "server" property will have the class that you create here. This helps immensely when you have some properties in your game server class, for example, the game module links. You can simply write something like `server.myModule.apiCall()` without having to cast the type directly or use the `untyped` keyword.
+This type definition is used by the core in all core types that require the game server type as a parameter. It permits the ability to use the project server class in all these places, so when you extend these classes, the "server" property will have the class that you supply here. This helps immensely when you have some properties in your game server class, for example, the game module links. You can simply write something like `server.myModule.apiCall()` without having to cast the type directly or use the `untyped` keyword.
 
 `ItemProtoClass.hx` contains the following line:
 ```
@@ -374,7 +374,7 @@ typedef UserClass = UserCore<UserAttributesCore,
   EffectsCore,
   BadgesCore>
 ```
-It does exactly the same thing for user sub-classes: quests, inventory, effects, etc. If you decide to extend the core user functionality, you will need to change not only the user class definition but also the contents of this file, supplying the names of new classes that your project uses. It's bit of a hassle, but in return you will receive some beneficial core module methods and properties in using your project classes. It simplifies the code while retaining all the type correctness checks. 
+It does exactly the same thing for user subclasses: quests, inventory, effects, etc. If you decide to extend the core user functionality, you will need to change not only the user class definition but also the contents of this file, supplying the names of new classes that your project uses. It's bit of a hassle, but in return you will receive the great benefit of core module methods and properties using your project classes. It simplifies the code while retaining all the type correctness checks. 
 
 Compiling the game server is done with this command:
 ```
@@ -388,7 +388,7 @@ The last thing that remains is to make a uniserver class for your project. The n
 
 While you can compile the game server and cache server as separate applications using the compilation commands shown earlier and run them separately, chances are you won't need this until much later in your project life. The better way is to glue them together into a single application through the uniserver.
 
-To compile the uniserver properly must have access to the code of both the cache server and game server. In the case of this example we create the `UniServerTest` class right in the "examples/firstSteps/" directory and put the paths for game and cache server code into the "uniserver.hxml". You might do it in some other way. The contents of uniserver class are also pretty skeletal:
+To compile the uniserver properly it must have access to the code of both the cache server and game server. In the case of this example we create the `UniServerTest` class right in the "examples/firstSteps/" directory and put the paths for game and cache server code into the "uniserver.hxml". You might do it in some other way. The contents of uniserver class are also pretty skeletal:
 ```
 import snipe.cache.UniServer;
 
@@ -462,7 +462,7 @@ After you've finished implementing the game logic for battles, you need to test 
 
 The tool can connect to the game server and act as a game client (it can do more but that is the only thing we currently need). Using the script written in a special scripting language, the tool can send messages to the server and check the responses for validity. 
 
-The basic script that we need should register a new user, login into the game server, start a new battle, do some turns until the user wins then receives a message about battle finish. Here's the script that does that:
+The basic script that we need should register a new user, login into the game server, start a new battle, do some turns until the user wins then receive a message about battle finish. Here's the script that does that:
 ```
 @include include/login.txt
 
