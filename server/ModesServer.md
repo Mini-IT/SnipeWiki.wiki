@@ -184,7 +184,7 @@ Sets the cache server class. The minimal class is provided above in the normal m
         },
         ];
 ```
-This sets the data required to run slave servers. The data is the type name, client and server classes. In this example one metaserver will be created - game server. The minimal classes for clients and slave servers, are provided in the normal mode section above.
+This sets the data required to run slave servers. The data is the type name, client and server classes. In this example one metaserver will be created - game server. The minimal classes for clients and slave servers are provided in the normal mode section above.
 
 ```
       u.init();
