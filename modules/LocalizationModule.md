@@ -2,11 +2,11 @@
 
 ## Overview
 
-The localization support in the Snipe server is built around the database tables. You can define the structure in the editor that adds a specific table from your project, to the list of tables that need to have some fields localized. That structure also holds the list of localized fields. All localized strings are stored in a separate database table. You can download a generated .CSV file that contains all the base strings, localized strings in languages supported by your project, table row IDs and field names. The localization team can input the string translations into that .CSV and upload it again into the editor.
+The localization support in the Snipe server is built around the database tables. You can define the structure in the editor that adds a specific table from your project to the list of tables that need to have some fields localized. That structure also holds the list of localized fields. All localized strings are stored in a separate database table. You can download a generated .CSV file that contains all the base strings, localized strings in languages supported by your project, table row IDs and field names. The localization team can input the string translations into that .CSV and upload it again into the editor.
 
 This table is then loaded into all slave servers at the server start, and can be reloaded by the trigger. The slave server has API to access it so you can send localized strings to the client. The client is expected to give a two-letter language ID during the login. This language ID will be used to return the appropriate strings.
 
-When using the API to add table to the list of localized tables you can also set the flag to load the localization for it during the editor initialization. That way you will have access to the ingame localization in the editor if you need to have full editor localization for some purpose. Localizing the editor strings themselves, is described in [[Editor Localization|LocalizationEditor]] article.
+When using the API to add table to the list of localized tables you can also set the flag to load the localization for it during the editor initialization. That way you will have access to the ingame localization in the editor if you need to have full editor localization for some purpose. Localizing the editor strings themselves is described in [[Editor Localization|LocalizationEditor]] article.
 
 ## Editor
 
