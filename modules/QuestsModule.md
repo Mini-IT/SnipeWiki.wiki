@@ -2,7 +2,7 @@
 
 ## Overview
 
-The quests module in Snipe server core has a fairly large set of features. Parts of these are moved into the user quests and chains sub-classes (all of the actual logic for quest progress and completion). This article describes the basics of quests structure and manipulation. In the editor the quests block is located in the center menu on the right. It has three items - quests, quest counter types and quest condition types. The quests link actually leads to the quest chains list page.
+The quests module in Snipe server core has a fairly large set of features. Parts of these are moved into the user quests and chains subclasses (all of the actual logic for quest progress and completion). This article describes the basics of quests structure and manipulation. In the editor the quests block is located in the center menu on the right. It has three items - quests, quest counter types and quest condition types. The quests link actually leads to the quest chains list page.
 
 Each quest in the project has to be in a quest chain. Quest chain is a linear chain of quests with a starting quest and finishing quest. Player progress in a quest chain is stored in user quests block, as well as current quest state. There is no limit to the amount of quests in a chain or chains on a server. When the player completes the finishing quest the chain is also completed.
 
@@ -131,7 +131,7 @@ class UserQuestsTest extends UserQuestsCore
 
 ### Variables
 
-You cannot define any new quest variable types directly this is not needed. The variables can be one of the following types: user attribute based, user variable based, counter, conditional counter and client variable. Each time the server runs a trigger, it might change the quest variable value. If the value is changed, the code checks for quest completion. The variable values are initialized when the user receives the quest.
+You cannot define any new quest variable types directly but this is not needed. The variables can be one of the following types: user attribute based, user variable based, counter, conditional counter and client variable. Each time the server runs a trigger, it might change the quest variable value. If the value is changed, the code checks for quest completion. The variable values are initialized when the user receives the quest.
 
 #### User attributes and user variables
 
@@ -141,7 +141,7 @@ These variables have initial value taken from the appropriate user attribute or 
 
 Quest counter variables are integer counters that have a starting value of zero and can be increased through the triggers. Each counter has a type that has to be defined earlier on a separate "Quest counter types" page. The quest trigger handler (`snipe.slave.data.UserQuestsCore.trigger()`) has to be given the string ID of the quest counter type. It will increase or set the counter value and then check for quest completion.
 
-Let's say you've added the number of battles counter type, made a quest that has a counter for player battles, and made a completion check that checks for that counter which would be equal to three battles. You will need to put this line into the method that handles the battle finish:
+Let's say you've added the number of battles counter type, made a quest that has a counter for player battles, and made a completion check that checks for that counter to be equal to three battles. You will need to put this line into the method that handles the battle finish:
 ```
 c.user.quests.trigger("counter", { name: "user.battles" });
 ```
@@ -183,7 +183,7 @@ c.user.quests.trigger("condCounter",
 
 #### Client variables
 
-The client variables do not differ that much in behavior from counters with the exception that they can be modified directly by the client. They're intended to be used in tutorials and different things. Technically you can use counters in the exact same fashion providing the client with a handler to change a value for a specific variable types but that variant is more prone to errors. You don't have to define a client variable beforehand, just input the string ID of it in the form.
+The client variables do not differ that much in behavior from counters with the exception that they can be modified directly by the client. They're intended to be used in tutorials and things like that. Technically you can use counters in the exact same fashion providing the client with a handler to change a value for a specific variable types but that variant is more prone to errors. You don't have to define a client variable beforehand, just input the string ID of it in the form.
 
 Usage example:
 ```
@@ -207,7 +207,7 @@ Note that there is nothing preventing a malicious client from sending that messa
 
 ### Completion checks
 
-The completion checks groups that contain various conditions which need to met before the quest can be completed. Each time the server executes a trigger, the quests that accepted it successfully will be automatically checked for completion. The core contains multiply defined condition types that can be put into a quest. You can define more, using editor API, and server hooks.
+The completion checks group contains various conditions which need to met before the quest can be completed. Each time the server executes a trigger, the quests that accepted it successfully will be automatically checked for completion. The core contains multiple defined condition types that can be put into a quest. You can define more, using editor API, and server hooks.
 
 This is the list of core condition types:
  * User attributes and variables condition types check for specific values of these. Note that modifying the current values by the server code will not make an automatic quest trigger. This type is suited for using in cases when the client makes a request to complete the quest that will execute all checks.
@@ -216,7 +216,7 @@ This is the list of core condition types:
  * Conditional counter value checks for the value of conditional quest counter.
  * Client variable checks for the value of client variable.
 
-Note that there are no automatic triggers in the core for user attribute, and variable changes for performance reasons. That means that if you make a quest only with completion checks of this type the client will not be able to complete it automatically. As a workaround you can put a `UserQuestsCore.trigger()` call for a specific attribute in your server code. Keep in mind that each trigger call will loop through all user quests each time it is called.
+Note that there are no automatic triggers in the core for user attribute and variable changes for performance reasons. That means that if you make a quest only with completion checks of this type the client will not be able to complete it automatically. As a workaround you can put a `UserQuestsCore.trigger()` call for a specific attribute in your server code. Keep in mind that each trigger call will loop through all user quests each time it is called.
 
 For example:
 ```
@@ -305,12 +305,12 @@ The trigger hook sets the special quest variable to 1. The completion check hook
 ### Results
 
 The quest results are rewards given to the player on completion and other actions performed on his or her record. The core defines the following result types:
- * "Give item" - puts an item into user inventory. You will have to mark some shop item groups as containing inventory items in the item groups editor or the list of available items will be empty.
- * "Increase user attribute/variable": Increases user attribute or variable.
+ * "Give item": puts an item into user inventory. You will have to mark some shop item groups as containing inventory items in the item groups editor or the list of available items will be empty.
+ * "Increase user attribute/variable": increases user attribute or variable.
  * "Give quest": Makes the user receive a new quest.
- * "Make quest available": Sets the current quest of the chain containing this quest to it. When the server calls `UserChainsCore.receiveNext()` for this chain, the user will attempt this quest. This, and the previous result types, are used to move the user progress along the quest chain.
- * "Give badge": Gives badge X with level Y to user.
- * "Give effect": Puts the given effect on user.
+ * "Make quest available": sets the current quest of the chain containing this quest to it. When the server calls `UserChainsCore.receiveNext()` for this chain, the user will attempt this quest. This, and the previous result types, are used to move the user progress along the quest chain.
+ * "Give badge": gives badge X with level Y to user.
+ * "Give effect": puts the given effect on user.
 
 #### Implementing project-specific results 
 
@@ -337,7 +337,7 @@ server.coreQuestsModule.registerParam({
   });
 ```
 
-On the slave server side, you need to implement this result hook (`snipe.slave.data.UserQuestsCore` class, method `resultHook()`):
+On the slave server side you need to implement this result hook (`snipe.slave.data.UserQuestsCore` class, method `resultHook()`):
 ```
 class UserQuestsTest extends UserQuestsCore
 {
@@ -365,21 +365,21 @@ There are some more slave server API methods that deserve a mention here.
 
 #### snipe.slave.data.UserChainsCore
 
- * `canReceiveNext()` Returns true, if the user can attains the next quest from that chain.
- * `receiveNext()`  Attains next quest from that chain without any checks.
+ * `canReceiveNext()`: returns true, if the user can attains the next quest from that chain.
+ * `receiveNext()`:  gives next quest from that chain to user without any checks.
 
 These two methods are the main ways to start or advance the quest chain progress.
 
 #### snipe.slave.data.UserQuestsCore
 
- * `checkHook()` Used to handle additional quest completion requirements. As an alternative you can use `quest.check` method subscription.
- * `complete()` Forces quest completion without any checks.
- * `completePost()` Post-completion hook: Can be used to notify the client that the quest was completed.
- * `dump()` Dumps user quests state into an object to send to client.
- * `dumpCheckHook()`, `dumpRequiresHook()`, `dumpResultHook()` Hooks that are called by `dump()` for every project-specific quest parameter type.
- * `receive()` Makes the user receive a given quest without any checks.
- * `requiresHook()` Used to handle additional project-specific quest requirements. As an alternative you can use `quest.requires` method subscription.
- * `resultHook()` Used to handle additional quest completion results. As an alternative you can use `quest.result` method subscription.
- * `trigger()` Sends a trigger to all quests: Checks if the trigger does something and completes quests that accept it.
- * `triggerHook()` Trigger handler: As an alternative you can use `quest.trigger` method subscription.
+ * `checkHook()`: used to handle additional quest completion requirements. As an alternative you can use `quest.check` method subscription.
+ * `complete()`: forces quest completion without any checks.
+ * `completePost()`: post-completion hook: Can be used to notify the client that the quest was completed.
+ * `dump()`: dumps user quests state into an object to send to client.
+ * `dumpCheckHook()`, `dumpRequiresHook()`, `dumpResultHook()`: hooks that are called by `dump()` for every project-specific quest parameter type.
+ * `receive()`: makes the user receive a given quest without any checks.
+ * `requiresHook()`: used to handle additional project-specific quest requirements. As an alternative you can use `quest.requires` method subscription.
+ * `resultHook()`: used to handle additional quest completion results. As an alternative you can use `quest.result` method subscription.
+ * `trigger()`: sends a trigger to all quests, checks if the trigger does something and completes quests that accept it.
+ * `triggerHook()`: trigger handler. As an alternative you can use `quest.trigger` method subscription.
 
