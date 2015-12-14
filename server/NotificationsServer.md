@@ -63,7 +63,7 @@ The notification handler is described below in [[Notification handling|Notificat
 
 ## Slave server -> game server with specific client
 
-In most multiplayer games, you will need to implement some interaction between two clients. There is a big chance they will be logged in on different game servers. Real-time interaction is usually handled through additional service servers that both clients need to log in to. But something like, for example, sending money to another user or sending a challenge for a duel requires a different mechanism. You can implement interaction of that type using the `Server.notify()` method. The first argument it accepts is the client ID, and the second is message type and parameters. The client ID will be used to route the notification to appropriate game server. 
+In most multiplayer games you will need to implement some interaction between two clients. There is a big chance they will be logged in on different game servers. Real-time interaction is usually handled through additional service servers that both clients need to log in to. But something like, for example, sending money to another user or sending a challenge for a duel requires a different mechanism. You can implement interaction of that type using the `Server.notify()` method. The first argument it accepts is the client ID, and the second is message type and parameters. The client ID will be used to route the notification to appropriate game server. 
 
 Note that if the receiving client is offline (this is determined on the cache server), the notification will be sent to first game server in list.
 
@@ -96,13 +96,13 @@ Notification handler (game server 2):
 
 The other thing you can do is use request validation API. It gives you the ability to separate checks from notification handling, and automatically send success or failure notification back to the calling server.
 
-The validation behavior for request from server 1, to server 2:
+The validation behavior for request from server 1 to server 2:
 * Run validation method on server 2
 * If the validation method fails, run failure handler on server 1 and finish
 * If the validation succeeds, run the notification handler on server 2
 * Run success handler on server 1
 
-This logic will work properly in the case that the second client is currently online on the same game server (if the call was made from a game server). No calls to cache server will be made and the execution will be faster.
+This logic will work properly in case when the second client is currently online on the same game server (if the call was made from a game server). No calls to cache server will be made and the execution will be faster.
 
 The type that contains the validation parameters is called `NotifyValidateParams`. Note that both the success and failure handlers can be null. In that case validation results will not go anywhere.
 
