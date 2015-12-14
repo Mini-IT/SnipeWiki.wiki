@@ -25,4 +25,4 @@ Let's take a look at the example:
       _release();
     }
 ```
-In this example we use `loadTables()` a module hook to load the file "top_users" from the temp directory and store its contents as an array. When the `addTop()` method is called, the new user is pushed into the top users array and then `Temp.save()` is called. If 60 seconds have passed since the last save, the top will be saved into the file.
+In this example we use the `loadTables()` module hook to load the file "top_users" from the temp directory and store its contents as an array. When the `addTop()` method is called, the new user is pushed into the top users array and then `Temp.save()` is called. If 60 seconds have passed since the last save, the top users list will be saved into the file.
