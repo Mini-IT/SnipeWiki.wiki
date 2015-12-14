@@ -2,7 +2,7 @@
 
 ## Overview
 
-Both the slave and cache servers use the same logging facility, the `snipe.lib.Logger` class. The logger runs in a separate thread that waits until the message appears in the queue and writes it into one or multiple files. You can always use the `snipe.cache.CacheServer.log()` or `snipe.slave.Server.log()` methods to add new a message to log but sometimes you will need a separate log for some purpose. In that case the new logger class instance can be created.
+Both the slave and cache servers use the same logging facility, the `snipe.lib.Logger` class. The logger runs in a separate thread that waits until the message appears in the queue and writes it into one or multiple files. You can always use the `snipe.cache.CacheServer.log()` or `snipe.slave.Server.log()` methods to add a new message to log but sometimes you will need a separate log for some purpose. In that case the new logger class instance can be created.
 
 ## Server logs
 
