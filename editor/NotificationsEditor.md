@@ -19,7 +19,7 @@ server.notify('core/profiler.update', { state: 'start' });
 
 ## Editor 
 
-The main idea behind editor-specific calls is that they are routed to special handlers in modules. These modules can do some work, return data, etc. All requests except the one in receiving data are also propagated to all slave servers (this behavior can be disabled). Usually they are used to notify the cache server about changes in the static data in database that needs to be reloaded.
+The main idea behind editor-specific calls is that they are routed to special handlers in modules. These modules can do some work, return data, etc. All requests except the one to receive data are also propagated to all slave servers (this behavior can be disabled). Usually they are used to notify the cache server about changes in the static data in database that needs to be reloaded.
 
 ### Getting data
 
@@ -97,11 +97,11 @@ Game server side ("shop" module):
       else loadTables();
     }
 ```
-Note that the "type" of variable on slave server does not have module name in front.
+Note that the "type" variable on slave server does not have module name in front.
 
 ### Updating data
 
-In general, the updating data is not much different from adding data. Updating data on the cache server is done with `EditServer.update()` call. On the cache server side the `ModuleCache.editUpdate()` handler will be called. The editor will receive the response that it returns.
+In general, updating data is not much different from adding data. Updating data on the cache server is done with `EditServer.update()` call. On the cache server side the `ModuleCache.editUpdate()` handler will be called. The editor will receive the response that it returns.
 
 This notification will be propagated to all slave servers. If they have the module with such name, its `Module.editChangedEvent()` will be called. By default it calls `Module.loadTables()`. If the cache server handler is not used, the notification will still be propagated to slave servers.
 
@@ -229,7 +229,7 @@ Cache server side ("shop" module):
       return response;
     }
 ```
-Note that the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
+Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes. Every cache server module has these calls available to acquire and release module-wide lock.
 
 Game server side ("shop" module):
 ```
@@ -260,7 +260,7 @@ Usage example:
   list.push({ id: itemid, amount: amount });
   server.updateBlock('user', id, { params: { inventory: { list: list } } });
 ```
-This example acquires for the user block contents, adds a new item into inventory and updates user block on cache server. Note that this usage is not recommended in case of user blocks, this is just an example. It is better to update user data with `EditServer.updateUser()`.
+This example receives the user block contents, adds a new item into inventory and updates user block on cache server. Note that this usage is not recommended in case of user blocks, this is just an example. It is better to update user data with `EditServer.updateUser()`.
 
 ## Users
 
