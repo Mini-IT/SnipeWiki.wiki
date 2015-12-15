@@ -36,7 +36,7 @@ pageCount | List page count query.
 query | List or form SQL query.
 queryTrace | If enabled, displays query string before the list.
 
-The extended list of columns allows the possibility to do one of two things: output the "params" row field parameter or output the list field text with a given function.
+The extended list columns allows the possibility to do one of two things: output the "params" row field parameter or output the list field text with a given function.
 
 Basic usage example:
 ```
