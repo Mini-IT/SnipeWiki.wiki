@@ -72,7 +72,33 @@ It will load the data block module into the cache server enabling it for API acc
 
 ## Cache server API
 
-Sometimes you need to read and modify data blocks directly on the cache server. For example, the core uses this during user registration. This section describes the API available and discusses what happens under the hood in some detail. All of the slave server data blocks API is based on these calls. Refer to API documentation for arguments description. 
+Sometimes you need to read and modify data blocks directly on the cache server. For example, the core uses this during user registration. This section describes the API available and discusses what happens under the hood in some detail. All of the slave server data blocks API is based on these calls. Refer to API documentation for arguments description.
+
+### `Block.get()`, `Block.getBool()`, `Block.getFloat()`, `Block.getInt()`, `Block.getString()`
+
+These are the various methods to get one of block attributes of a specific type.
+
+### `Block.getList()`
+
+This method returns the raw `Map` of block contents.
+
+### `Block.getListCopy()`
+
+This method returns a copy of the raw `Map` of block contents. It should be used in case when you intend to send block contents over to one of the slave servers manually in uniserver mode since using `Block.getList()` will get you a link to the internal map.
+
+### `Block.set()`
+
+Sets the block attribute to a given value and increases the version. You will need to call `CacheManager.updated()` to mark the block for saving.
+
+### `Block.setFromRow()`
+
+This method sets the contents of this block from database row. This should only be used in `Cache.load()` in the case of custom block format.
+
+### `Block.updated()`
+
+This method marks this block as updated. It needs to be called if block contents were changed manually. For example, if you have changed some field in an object that you've received through one of "get" methods or if you've called `Block.getList()` and changed values in the resulting `Map` directly.
+
+Note that you will also need to call `CacheManager.updated()` to mark the block for saving into database. That means that changing values in the most direct way will require you to call two different `updated()` methods.
 
 ### `CacheManager.create()`
 
@@ -80,7 +106,7 @@ This API call will insert a new record into database with a given block type and
 
 ### `CacheManager.get()`
 
-Will try to get the data block from the memory cache and lock it. If the data block is not currently in the cache, it will be loaded from database and put into cache. If the data block is currently locked, this method will fail. Only one server can lock the block for modifying at the same time. 
+Will try to get the data block from the memory cache and lock it. If the data block is not currently in the cache, it will be loaded from database and put into cache. If the data block is currently locked, this method will fail. Only one server can lock the block for modifying at the same time.
 
 Each successful `get()` request to the data block will mark it as used. If the block is not used for some time and is not currently locked, it will be removed from memory. The time period before removing the block from cache is controlled by the `cache.remove` configuration variable.
 
@@ -96,13 +122,19 @@ This call will update the block with the given changes, mark it for saving and u
 
 If you use the manual control for some types of blocks, don't forget to call `update()` with the unlock flag set to true for each block when you finish working with it, or it will become a zombie block that is locked indefinitely.
 
+### `CacheManager.updated()`
+
+This method will mark the block as updated and unsaved. Marking the block as unsaved will allow it to be saved into database when enough time has passed since last change. This time period is controlled by the `cache.save` configuration variable.
+
+You should use this method if you've made some changes in the data block with `Block.set()` on the cache server.
+
 ## Slave server API
 
 In general, the slave API server closely resembles the cache API server. You get the same `CacheManager` class with the same `create()`, `get()`, `getUnlocked()` and `update()` functionality with small changes. There is a slight difference in workflow, though. All the blocks that the current slave server received and has locked are put into a local list.  You don't need to call `update()` after each operation, it will be called automatically if any block attributes were changed or marked as updated. Note that the automatic `update()` does not unlock the block.
 
 The `ClientInfo` class also provides an `onFree()` hook that is called on a client disconnect. You can put `update()` calls in it in order to unlock additional user-specific blocks.
 
-### `Block.get()`, `Block.getBool()`, `Block.getFloat()`, `Block.getInt()`, `Block.getString()` 
+### `Block.get()`, `Block.getBool()`, `Block.getFloat()`, `Block.getInt()`, `Block.getString()`
 
 These calls will return block attributes with a specific variable type.
 

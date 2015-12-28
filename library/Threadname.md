@@ -23,6 +23,7 @@ timer \<server type\> | Slave | Timer thread. Described in the [[Timers|Timers]]
 logger: cache | Cache | Logger thread. Described in the [[Logger|Logger]] article.
 logger: \<server type\> | Slave | Logger thread. Described in the [[Logger|Logger]] article.
 logger: \<name\> | Cache or slave | Custom logger thread. Described in the [[Logger|Logger]] article.
+pending | Cache | Cache server pending SQL queries thread.
 sender | Slave | Client responses sender.
 serializer: \<letter\>.\<number\> | Slave | Client responses serializer thread. The letter is the first letter of server type, the number is the thread number in pool.
 slave \<server type\> init | Slave | Initialization thread (uniserver mode).
@@ -32,7 +33,7 @@ timer | Slave | Haxe `ThreadServer` timer thread. Used to disconnect clients tha
 url: \<letter\>.\<number\>:\<number\> | Slave | HTTP requests handler (`snipe.slave.URLRequester` class). The letter is the first letter of server type, the first number is the main worker thread number in meta-server pool, the second number is handler thread number in pool.
 worker cache | Cache | Vacant slave client thread. Will be renamed to server name when the slave server logs in. Might also be used by the editor, or some local script that connects to cache server.
 worker: \<letter\>.\<number\> | Slave | Slave server logic thread. The letter is the first letter of server type, the number is the thread number in pool.
-worker: main | Slave | Haxe `ThreadServer` main thread. Used by the `ThreadServer` internals. 
+worker: main | Slave | Haxe `ThreadServer` main thread. Used by the `ThreadServer` internals.
 
 ## Using the library
 
