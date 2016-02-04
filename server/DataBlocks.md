@@ -132,7 +132,7 @@ You should use this method if you've made some changes in the data block with `B
 
 In general, the slave API server closely resembles the cache API server. You get the same `CacheManager` class with the same `create()`, `get()`, `getUnlocked()` and `update()` functionality with small changes. There is a slight difference in workflow, though. All the blocks that the current slave server received and has locked are put into a local list.  You don't need to call `update()` after each operation, it will be called automatically if any block attributes were changed or marked as updated. Note that the automatic `update()` does not unlock the block.
 
-The `ClientInfo` class also provides an `onFree()` hook that is called on a client disconnect. You can put `update()` calls in it in order to unlock additional user-specific blocks.
+The `ClientInfo` class also provides a `free()` hook that is called on a client disconnect. You can put `update()` calls in it in order to unlock additional user-specific blocks.
 
 ### `Block.get()`, `Block.getBool()`, `Block.getFloat()`, `Block.getInt()`, `Block.getString()`
 
