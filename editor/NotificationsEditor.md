@@ -245,6 +245,22 @@ Game server side ("shop" module):
 ```
 Note that the "type" variable on slave server does not have a module name in front.
 
+## Slave server requests
+
+There is a method to send a request to any slave server directly from the editor. It is called `EditServer.requestSlave()`. It has the same arguments as the `EditServer.request()` except for the host and port arguments.
+
+Note that you should have special considerations when making such requests. Any request to the game server can be potentially done by a malicious client since the game server is open for connections from the Internet. So if you need this for testing purposes, do not forget to disable the handlers on the production game servers.
+
+Usage example:
+```
+var ret = server.requestSlave(
+  server.config.get('game.host'),
+  server.config.getInt('game.port'),
+  'serverStats.get', {});
+
+p('Stats: ' + ret.list);
+```
+
 ## Data blocks
 
 There is an API to get and update generic data cache blocks on the cache server. You can only update the block if it is currently unlocked. You can get the locked block contents, but they may be out of date since the block is currently used by one of slave servers and possibly modified. 
