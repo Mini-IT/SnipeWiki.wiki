@@ -19,17 +19,17 @@ Example:
     }
 ```
 
-These slave server hooks are available in the core:
+These game server hooks are available in the core:
 
+* `quest.requires` is called when the game server checks if the user meets the requirements for receiving a quest. Accepts user instance and full requirement object record as arguments. Returns 1 if the user meets this requirement, 0 if he does not, -1 if this hook does not handle this requirement.
+* `user.dailyLoginPost` is called for each user after first successful game server login of the day. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.modules._HookUserDailyLoginPost](http://api.snipeserver.com/snipe/slave/modules/_HookUserDailyLoginPost.html).
+* `user.freePost` is called on the game server when freeing the client blocks after the `ClientGame.free()` hook. It accepts the client instance as an argument.
 * `user.loginPost` is called after the user successfully logs in to the game server. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#loginPost).
-* `user.logoutPost` is called after the user logs out. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#logoutPost).
-* `user.dailyLoginPost` is called for each user after first successful login of the day. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.modules._HookUserDailyLoginPost](http://api.snipeserver.com/snipe/slave/modules/_HookUserDailyLoginPost.html).
-* `quest.requires` is called when the server checks if the user meets the requirements for receiving a quest. Accepts user and full requirement object record. Returns 1 if the user meets this requirement, 0 if he does not, -1 if this hook does not handle this requirement.
-
+* `user.logoutPost` is called after the user logs out of the game server. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#logoutPost).
 
 The slave server hooks arguments and return types are the same as in the case of module subscriptions.
 
-## Making project-specific subscriptions
+## Making custom subscriptions
 
 You can make custom method subscriptions in your project. They provide the needed flexibility, for example, in a case when you have multiple projects with shared code between them that requires some project-specific tidbits. The method `Server.getSubscribedMethods()` returns the list of the methods that are subscribed to the specified event.
 
