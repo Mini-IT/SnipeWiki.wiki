@@ -41,14 +41,14 @@ class StatsServerTest extends StatsServer
     {
       super();
       moduleClasses = [
-        UserRegsCore, 
+        UserRegsCore,
         UserRetentionCore,
         ];
     }
 
 
   static var inst: StatsServerTest;
-  static function main() 
+  static function main()
     {
       inst = new StatsServerTest();
       inst.init();
@@ -72,7 +72,7 @@ class UserAccounts extends ModuleStats
     }
 
 
-  public override function run(server: StatsServer): _ModuleReturn 
+  public override function run(server: StatsServer): _ModuleReturn
     {
       var cnt = server.getCount(
         "SELECT count(*) AS cnt FROM Users");
@@ -120,10 +120,19 @@ If you need more advanced stats display, you can add function link to the parame
           "WHERE Key = 'user.accounts' " +
           "ORDER BY ID DESC LIMIT 50",
         fields: [ 'date', 'value' ]
-      }, vars); 
+      }, vars);
     }
 ```
 In this example the function draws a list of statistics values.
+
+### User sub-permissions
+
+There can be a need to limit editor user access to some of the statistics pages available in the editor. This can be done through the use of user sub-permissions. Give the permission to look at the stats list and stats page themselves with "core/stats.list,core/stats.page" string. After that you can specify the stats pages the user has access to using "core/stats.page/<id>" strings. For example, if you want to give user access to the stats defined in the previous section of this article, use the following permissions string in the user record:
+```
+core/stats.list,core/stats.page,core/stats.page/user.accounts
+```
+
+Note that if the permissions string contains any stats sub-permissions, then all the stats pages that are not in the string will be disabled for this user.
 
 ## Database table
 

@@ -1,4 +1,4 @@
-# User Authentication 
+# User Authentication
 
 This article describes how the default editor user authentication works. It also shows how to replace it if needed with something of your own. By default, the user authentication is done through the HTTP basic access authentication mechanism. Keep in mind that this sends the login and password in plain text so it's strongly recommended to run it through the HTTPS connection. The MD5 checksum is calculated from the received password and is compared to the checksum stored in the database for that login. If everything is fine, the editor action executes.
 
@@ -31,6 +31,8 @@ core/user,core/effect.list,core/locale
 This example allows the editor user to use everything from the core user and localization modules. It also allows him to see a list of user effect types.
 
 The main editor page has lots of links to various parts of editor functionality. If the user does not have permissions to execute the action attached to a link, that link will not be displayed. If you see the main page with lots of links missing, that means you don't have enough permissions. There is also a special permission key for main editor page. It is called "core/main.serverInfo" and it controls the visibility of the server information block on the main page. If you want users to view the main page itself, but do not want to display the server information, add "core/main.index" to the permissions string without adding the "core/main.serverInfo". For example, adding the string "core/main" will allow both the main page and server information block access, since both of them belong to that module.
+
+The editor stats module uses user sub-permissions for controlling user access to specific stats pages. You can read about it in detail in [[Stats|StatsLibrary]] article.
 
 ## Default editor actions
 
