@@ -38,8 +38,8 @@ For example:
 ```
   server.asyncQuery(c.connectionID,
     "SELECT ID, NetworkType, NetworkID FROM Users WHERE ID IN (" +
-      array.join(",") + ")",
-    function (client, res: List<Dynamic>)
+      array.join(",") + ")", { test: 1 },
+    function (client, res: List<Dynamic>, params: Dynamic)
       {
         if (client == null)
           return;
@@ -48,12 +48,12 @@ For example:
           res = new List();
 
         client.response('user.getFriends',
-          { errorCode: 'ok', list: res });
+          { errorCode: 'ok', list: res, test: params.test });
       }
     );
 ```
 
-In this example we pass the list of user IDs into the query that is ran in the asynchronous worker on the cache server. The results of the query will be passed back to the slave server into the given callback as an argument. We also supply the client connection ID to the API. That will allow the callback to use the client instance.
+In this example we pass the list of user IDs into the query that is ran in the asynchronous worker on the cache server. The results of the query will be passed back to the slave server into the given callback as an argument. We also supply the client connection ID to the API. That will allow the callback to use the client instance. We can also pass additional parameters object to the callback.
 
 Note the check for client variable to be null. During the time that passes from the initial call to the response the client might have been disconnected.
 
