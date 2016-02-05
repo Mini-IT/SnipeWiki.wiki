@@ -31,9 +31,9 @@ To send notification from cache server to one of the slave servers, use the `Sla
 Usage example (cache server):
 ```
   var gameServer = server.getRandomClient('game');
-  gameServer.notify({ 
+  gameServer.notify({
     _type: 'test.testEvent',
-    value: 10 
+    value: 10
     });
 ```
 
@@ -55,7 +55,7 @@ Usage example:
 ```
   server.notifyAll('game', {
     _type: 'test.testEvent',
-    amount: 10 
+    amount: 10
     });
 ```
 
@@ -63,7 +63,7 @@ The notification handler is described below in [[Notification handling|Notificat
 
 ## Slave server -> game server with specific client
 
-In most multiplayer games you will need to implement some interaction between two clients. There is a big chance they will be logged in on different game servers. Real-time interaction is usually handled through additional service servers that both clients need to log in to. But something like, for example, sending money to another user or sending a challenge for a duel requires a different mechanism. You can implement interaction of that type using the `Server.notify()` method. The first argument it accepts is the client ID, and the second is message type and parameters. The client ID will be used to route the notification to appropriate game server. 
+In most multiplayer games you will need to implement some interaction between two clients. There is a big chance they will be logged in on different game servers. Real-time interaction is usually handled through additional service servers that both clients need to log in to. But something like, for example, sending money to another user or sending a challenge for a duel requires a different mechanism. You can implement interaction of that type using the `Server.notify()` method. The first argument it accepts is the client ID, and the second is message type and parameters. The client ID will be used to route the notification to appropriate game server.
 
 Note that if the receiving client is offline (this is determined on the cache server), the notification will be sent to first game server in list.
 
@@ -78,7 +78,7 @@ One thing you can do is set the client ID that will be used to find the client i
 
 Usage example (slave server 1):
 ```
-  server.notify(id, { 
+  server.notify(id, {
     _type: 'test.testEvent',
     _id: id,
     amount: 10
@@ -132,15 +132,15 @@ Usage example (full implementation of giving money from one user to another):
       c.money -= amount;
 
       // send notification
-      server.notify(id2, { 
+      server.notify(id2, {
         _type: 'user.giveMoney2',
         _id: id2,
         _validate: {
-          func: 'user.giveMoneyValidate', 
+          func: 'user.giveMoneyValidate',
           onSuccess: 'user.giveMoney3',
           onFail: 'user.giveMoneyFail',
           id: c.id },
-        from: c.id, 
+        from: c.id,
         fromNetworkID: c.user.networkid,
         amount: amount });
 
@@ -150,7 +150,7 @@ Usage example (full implementation of giving money from one user to another):
 
 
   // give money to another user (validation)
-  function giveMoneyValidate(c2: Client, msg: 
+  function giveMoneyValidate(c2: Client, msg:
     { from: Int, fromNetworkID: String, amount: Int }): Dynamic
     {
       // checks for user 2 go here
@@ -164,7 +164,7 @@ Usage example (full implementation of giving money from one user to another):
 
 
   // give money to another user (2)
-  function giveMoney2(c2: Client, msg: 
+  function giveMoney2(c2: Client, msg:
     { from: Int, fromNetworkID: String, amount: Int })
     {
       c2.money += msg.amount;
@@ -186,14 +186,14 @@ Usage example (full implementation of giving money from one user to another):
 
 
   // give money to another user (3)
-  function giveMoney3(c: Client, msg: 
+  function giveMoney3(c: Client, msg:
     { from: Int, fromNetworkID: String, amount: Int, moneyReceived: Int })
     {
       c.response('user.giveMoney', { errorCode: 'ok' });
     }
 ```
 
-## Slave server -> client 
+## Slave server -> client
 
 If you need to send a notification from a slave server to a client but do not want to make a full response out of it, there is a mechanism available for that in `ClientInfo.notify()` method. When calling it with the message parameters object as an argument, the message will be added to a queue. The next time this server sends a response to a client request, the notifications in the queue will be added to it in `serverNotify` parameter. If the server does not send any responses to the client for 3 seconds, it will make a response with `server.notify` type automatically.
 

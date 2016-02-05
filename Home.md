@@ -41,6 +41,7 @@ Library
   * [[Timers|Timers]] - Various timers for running tasks on cache or slave servers.
   * [[Thread Names|Threadname]] - Library for naming threads.
   * [[Worker|WorkerLibrary]] - Slave server asynchronous worker.
+  * [[Server-side Scripts|ScriptBase]] - Server-side scripts base class.
 
 Tools
 
