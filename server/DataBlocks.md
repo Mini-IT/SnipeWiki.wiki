@@ -6,6 +6,8 @@ As part of core functionality the Snipe server provides access to so-called data
 
 Each data block has a unique ID (unique in the underlying database table) and contents object. There is an API available on both the cache and slave servers to get, lock/unlock, modify and save data blocks to database. The data blocks operations are partly automated and easy to setup by default but the "manual" control is also available.
 
+If you're building classes on top of data blocks, take a look at the [[Generic Containers|Containers]] article.
+
 ## Defining new data block type
 
 The first thing you will need to do is create a new database table for storing block data. The table needs to contain at least a single field: `ID`. The `ID` field stores block ID and acts as a unique key. You can have other fields in the table named arbitrarily with the exception of `Params` field. If the `Params` field exists and the data class marks it as existing, it will contain serialized block data.

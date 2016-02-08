@@ -8,13 +8,15 @@ The editor can be used to search for the user record and edit it in real-time if
 
 If you want to directly operate on another user in the game server (whether on a different server, or simply a user different from the one that is bound to current client), you will need to use server notifications mechanism described in the [[Server Notifications|NotificationsServer]] article.
 
+If you're extending the user functionality with more sub-classes, take a look at the [[Generic Containers|Containers]] article.
+
 ## Registration and login
 
 The basics of user registration and the login process is described in the [[User Registration and Login|RegistrationAndLogin]] article. This section is focused on extending the basic mechanism.
 
 By default the user record contains nothing, no attributes, no variables and no inventory. To modify the initial contents of user record you can use the editor "Proto-user" link located in the bottom menu of the main page. It leads to the same user edit page as in the case of any real user, but the contents that you put into the proto-user will be copied over on the user registration to the new record.
 
-Extending the registration and login is done through various cache server and slave server subscriptions. The relevant cache server subscriptions (provided by the `snipe.cache.ModuleCache` class) are: 
+Extending the registration and login is done through various cache server and slave server subscriptions. The relevant cache server subscriptions (provided by the `snipe.cache.ModuleCache` class) are:
  * `user.registerModify` enables the modifying of new user parameters on user registration.
  * `user.registerPost` is called after the user registration, and can be used to do some work on cache server.
  * `user.loginPost` is called after the user successfully logs in to game server.
@@ -31,7 +33,7 @@ Server subscriptions are described in detail in the [[Module Subscriptions|Subsc
 The core includes support for users logging into the Kongregate network. If the client wants to login into the Kongregate network, it will need to send "kongregate_game_auth_token" string parameter with the "user.login" login message. The game server configuration file will need to have "sns.KGapiKey" variable set to the API key for your project. The core will use server-side JSON API to login the client into Kongregate using the authentication token and Kongregate user ID.
 
 <!---
-This implementation may be used as an example case of delayed user login (look in `snipe.slave.modules.UserModuleCore`). In this case the `loginPre()` hook returns false (actually the `loginPreInternal()` but that's not important), stopping the login process. It also sends an HTTP request that waits for response and if it is successful runs success handler. The success handler (look into `KGloginFinishWrapper()` method) calls the core login method (undocumented `snipe.slave.modules.UserModuleCore.login()`), then the `Server.loginSuccess()` method notifying the server that this client is now logged in. 
+This implementation may be used as an example case of delayed user login (look in `snipe.slave.modules.UserModuleCore`). In this case the `loginPre()` hook returns false (actually the `loginPreInternal()` but that's not important), stopping the login process. It also sends an HTTP request that waits for response and if it is successful runs success handler. The success handler (look into `KGloginFinishWrapper()` method) calls the core login method (undocumented `snipe.slave.modules.UserModuleCore.login()`), then the `Server.loginSuccess()` method notifying the server that this client is now logged in.
 -->
 
 ## Attributes
@@ -136,7 +138,7 @@ The user inventory is a container for in-game items. Each inventory item has a n
 
 ## Badges
 
-The badge (also called achievement) is a structure representing some goal that the player can accomplish in your game. You can use the editor to create and modify badges (the link is in the bottom menu of the main page). The intended flow here is that the player tracks the badge progress through the use of special quests that each give out a badge level when completed. The quest chain is marked as containing badges on creation, the player receives all quests from this chain at some point and when the quest completes, he receives the specified level of the badge. You can, however, ignore that flow and use the low-level `snipe.slave.data.BadgesCore.set()` method to give badges to players in some other way. 
+The badge (also called achievement) is a structure representing some goal that the player can accomplish in your game. You can use the editor to create and modify badges (the link is in the bottom menu of the main page). The intended flow here is that the player tracks the badge progress through the use of special quests that each give out a badge level when completed. The quest chain is marked as containing badges on creation, the player receives all quests from this chain at some point and when the quest completes, he receives the specified level of the badge. You can, however, ignore that flow and use the low-level `snipe.slave.data.BadgesCore.set()` method to give badges to players in some other way.
 
 ## Effects
 
