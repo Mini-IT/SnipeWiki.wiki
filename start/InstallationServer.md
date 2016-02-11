@@ -4,6 +4,19 @@
 
 After unpacking the archive with the latest version of the Snipe server, you will see the directories containing the source code and various utilities. This article is designed to show you how to compile the server in the uniserver mode using the test project as an example, how to initialize the database and how to run the server.
 
+## Updating Haxe to the latest stable version
+
+At the moment of writing this article the latest available Haxe version is 3.2.1. The minimum Haxe version supported by the Snipe server is 3.1.3. Unfortunately, some Linux distributions (notably Ubuntu <16.04, which will be out in April 2016) have an earlier version of Haxe package. You will have to install Haxe using the binaries provided on [Haxe](http://www.haxe.org/) website.
+
+In case of Ubuntu the proper way to go is to enable the PPA repository with fresh Haxe builds provided by the community and update the default Haxe package. This can be done with the following commands:
+```
+sudo add-apt-repository ppa:eyecreate/haxe
+sudo apt-get update
+sudo apt-get install haxe
+```
+
+Also do not forget to check your Neko version, it should be at least 2.0. Thankfully, there is a very small chance of your Linux distribution having an earlier version.
+
 ## Compiling the project
 
 The test project is located in the "examples/testProject/" directory. We can use it as an example of an actual project. The game server source code is located in "game/" directory, the cache server source code in "cache/" directory. The uniserver class is in the top-level directory of the project. You don't have to do it that way but compiling the uniserver will require classes from both the slave and cache servers of the project.
