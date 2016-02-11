@@ -24,7 +24,7 @@ The response will always have a string field "errorCode" that contains the opera
 
 ## User Login
 
-There are two ways to login to Snipe server. The first one is used when symbols two and three of "name" parameter are a valid SNS type defined in `Server.coreModuleParams.user.socialNetworks` array. In this case SNS type / password pair will be used for logging in. The other case is when this SNS type is undefined. In that case "name" and "password" parameters are used to get the user record. 
+There are two ways to login to Snipe server. The first one is used when symbols two and three of "name" parameter are a valid SNS type defined in `Server.coreModuleParams.user.socialNetworks` array. In this case SNS type / password pair will be used for logging in. The other case is when this SNS type is undefined. In that case "name" and "password" parameters are used to get the user record.
 
 For example, let's suppose the login request sends name "$FB$" and password "123". The `socialNetworks` array has "FB" element. The SQL query will try to find a record with password "123" and SNS type "FB".
 
@@ -51,3 +51,6 @@ After the user logs in successfully and receives "user.login" response with erro
 
 By default, when user tries to login to one of the non-game slave servers, the operation will always be a success if no "user.loginPre" event hooks are subscribed to by the project that can modify that behavior. You can read about module subscriptions in [[Module Subscriptions|SubscriptionsServer]] article.
 
+This article marks the end of "Getting started" section of the Snipe server documentation. If you wish to learn more, proceed to the documentation home page.
+
+**Next: [[Home|Home]]**

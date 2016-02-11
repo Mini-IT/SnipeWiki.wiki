@@ -54,3 +54,5 @@ The second library is called "npostgres.ndll" and is a Postgresql database bindi
 
 After you start the server you will see a lot of log messages given by the server initialization. By default the log messages are both written to logfiles and printed to stdout. You can change this in the configuration files.
 
+**Next: [[Editor Installation|InstallationEditor]]**
+

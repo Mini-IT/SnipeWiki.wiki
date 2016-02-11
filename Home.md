@@ -2,13 +2,9 @@
 
 This article describes what the Snipe server documentation has to offer:
 
-Overview
-
- * [[Documentation|Home]] - This article.
- * [[Snipe Platform|SnipePlatform]] - Platform description.
-
 Getting started
 
+  * [[Snipe Platform|SnipePlatform]] - Platform description.
   * [[Server Installation|InstallationServer]] - Describes how to install, compile and run the server.
   * [[Editor Installation|InstallationEditor]] - Shows how to compile and run the editor.
   * [[First Steps|FirstSteps]] - Describes how to create the base server classes and modules, how to compile the servers, what to expect when running them and how to test the code.

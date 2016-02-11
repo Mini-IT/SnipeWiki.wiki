@@ -4,7 +4,7 @@
 
 This article is a short tutorial intended to familiarize you with the basics of project development on the Snipe server. Parts of it are explained more fully in other articles dedicated to these components and concepts. All of the code in this article is available in the "examples/firstSteps/" directory.
 
-The basic Snipe server instance consists of a uniserver glueing together the game server, and the cache server into one. This article will make a simple example game based on that. Here's the description of it: users can register, login into the game and start a new turn-based battle with a monster. The battle consists of hitting the monster until it's dead. The monster hits back every time. Upon winning the battle, the player receives some money as a reward that is stored in his record in database. If the player loses, he receives less money. If the player disconnects during the battle, he loses automatically. To simplify the tutorial, we will restore the player's life to maximum on each battle start. We will also make an automated script that does all mentioned to test the game functionality.
+The basic Snipe server instance consists of a uniserver glueing together the game server, and the cache server into one. This article will make a simple example game based on that. Here's the description of the game: users can register, login into the game and start a new turn-based battle with a monster. The battle consists of hitting the monster until it's dead. The monster hits back every time. Upon winning the battle, the player receives some money as a reward that is stored in his record in database. If the player loses, he receives less money. If the player disconnects during the battle, he loses automatically. To simplify the tutorial, we will restore the player's life to maximum on each battle start. We will also make an automated script that does all mentioned to test the game functionality.
 
 Since the default user registration and login will do fine for this tutorial, we will use them. You can read about user registration and login in detail in [[User Registration and Login|RegistrationAndLogin]] article.
 
@@ -41,7 +41,7 @@ haxe cacheserver.hxml
 Note that you will have to provide correct paths inside.
 
 ## Creating game server client class
- 
+
 Before we start implementing the game logic, we will need the client class. The client class should extend `ClientGame` class. For the purpose of this example we will add some additional properties to make life easier.
 
 Here's the client class skeleton:
@@ -115,8 +115,8 @@ Note the usage of getters and setters. Both "life" and "money" are properties th
 
 People love counters, so let's add the counters for battles won and battles lost:
 ```
-  public var battlesLost(get, set): Int; // battles lost 
-  public var battlesWon(get, set): Int; // battles won 
+  public var battlesLost(get, set): Int; // battles lost
+  public var battlesWon(get, set): Int; // battles won
 
   function get_battlesLost(): Int
     {
@@ -201,11 +201,11 @@ And we make the `start()` method:
         return { errorCode: 'notIdle' };
 
       c.state = 'battle';
-      c.battle = { monster: { 
-        name: 'Goblin', 
-        life: 10, 
+      c.battle = { monster: {
+        name: 'Goblin',
+        life: 10,
         maxLife: 10,
-        damage: 2 
+        damage: 2
         } }
       c.life = 100;
 
@@ -242,12 +242,12 @@ And we will create the methods that handle the request:
       if (type != 0 && type != 1)
         type = 0;
 
-      // user not in battle 
+      // user not in battle
       if (c.state != 'battle')
         return { errorCode: 'notInBattle' };
 
       var battleFinished = false;
-      
+
       // player hits
       var playerDamage = (type == 0 ? 2 : 4);
       c.battle.monster.life -= playerDamage;
@@ -261,8 +261,8 @@ And we will create the methods that handle the request:
 
       if (c.life <= 0)
         battleFinished = true;
-   
-      // send response by hand so in case of finished battle 
+
+      // send response by hand so in case of finished battle
       // the client would receive it before the battle finish
       c.response('battle.turn', {
         errorCode: 'ok',
@@ -332,7 +332,7 @@ class ServerTest extends ServerGame
     }
 
 
-  override function initModulesGame() 
+  override function initModulesGame()
     {
       loadModules([ modules.BattleModule ]);
     }
@@ -374,7 +374,7 @@ typedef UserClass = UserCore<UserAttributesCore,
   EffectsCore,
   BadgesCore>
 ```
-It does exactly the same thing for user subclasses: quests, inventory, effects, etc. If you decide to extend the core user functionality, you will need to change not only the user class definition but also the contents of this file, supplying the names of new classes that your project uses. It's bit of a hassle, but in return you will receive the great benefit of core module methods and properties using your project classes. It simplifies the code while retaining all the type correctness checks. 
+It does exactly the same thing for user subclasses: quests, inventory, effects, etc. If you decide to extend the core user functionality, you will need to change not only the user class definition but also the contents of this file, supplying the names of new classes that your project uses. It's bit of a hassle, but in return you will receive the great benefit of core module methods and properties using your project classes. It simplifies the code while retaining all the type correctness checks.
 
 Compiling the game server is done with this command:
 ```
@@ -405,7 +405,7 @@ class UniServerTest extends UniServer
   static function main()
     {
       u = new UniServerTest();
-      u.print("UniServerTest " + 
+      u.print("UniServerTest " +
         snipe.lib.MacroBuild.getBuildBranch() + "-" +
         snipe.lib.MacroBuild.getBuildDate());
       u.print("Snipe Core " +
@@ -456,11 +456,11 @@ When you first start the server, the following directories and files will be cre
 
 Now that the server is up and running with game logic done, one last thing remains. Strictly speaking it's optional but it will be useful to you during the development or bug-fixing. This thing is discussed in the next section.
 
-## Creating script for testing
+## Creating a script for testing
 
 After you've finished implementing the game logic for battles, you need to test it to see if it works properly. Unfortunately, at this point in the development process, the client functionality may not be ready yet. Instead of waiting until the client is ready, you can use the script-based testing tool provided in the Snipe server package. The main article that describes it is [[Script-based Testing|ScriptTest]] but we can show the short version here.
 
-The tool can connect to the game server and act as a game client (it can do more but that is the only thing we currently need). Using the script written in a special scripting language, the tool can send messages to the server and check the responses for validity. 
+The tool can connect to the game server and act as a game client (it can do more but that is the only thing we currently need). Using the script written in a special scripting language, the tool can send messages to the server and check the responses for validity.
 
 The basic script that we need should register a new user, login into the game server, start a new battle, do some turns until the user wins then receive a message about battle finish. Here's the script that does that:
 ```
@@ -475,31 +475,33 @@ errorCode = ok
 @recv.game
 errorCode = notIdle
 
-@send.game battle.turn 
+@send.game battle.turn
 type = 0
 @recv.game
-errorCode = ok 
+errorCode = ok
 
-@send.game battle.turn 
+@send.game battle.turn
 type = 0
 @recv.game
-errorCode = ok 
+errorCode = ok
 
-@send.game battle.turn 
+@send.game battle.turn
 type = 1
 @recv.game
-errorCode = ok 
+errorCode = ok
 
-@send.game battle.turn 
+@send.game battle.turn
 type = 1
 @recv.game
-errorCode = ok 
+errorCode = ok
 
 @recv.game battle.finish
-errorCode = ok 
+errorCode = ok
 battlesWon = 1
 ```
 The first line of the script includes the basic script for registering a new user and logging in. It is a copy of script located in "tools/scriptTest/include/". After that we send some "battle.turn" messages until the battle should finish and check for correctness receiving "battle.finish".
 
 This tutorial should be enough to get you going in developing your project based on the Snipe server. The only thing that is missing from the usual workflow is the editor. The editor skeleton is provided in the "edit/" directory. You can read about creating the editor modules in the [[Editor Modules|ModulesEditor]] article.
+
+**Next: [[User Registration and Login|RegistrationAndLogin]]**
 
