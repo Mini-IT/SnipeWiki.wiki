@@ -25,7 +25,7 @@ There are two modes that the server can be compiled and operate in. In the norma
 
 ## Core modules
 
-The platform provides various core modules which are the meat of it. There are the following modules available:
+The platform provides various core modules which are the meat of it. The following modules are available:
 
   * **Calendar events**. This module enables the creation of different events that are active in the given period of calendar time. You define the event types, write game logic handling them, add events through the editor and its done. For example, they can be used to make timed shop prices discounts, display the information page on client login or lock buying of specific items in the shop until the release date.
   * **Game Variables**. This module is used to store game-related server-wide variables in database, read them on server start and update their values on all servers if any changes happen.
