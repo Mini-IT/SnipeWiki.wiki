@@ -27,3 +27,4 @@ The platform provides various core modules which are the meat of it. There are t
 
 Everything stored in user records is contained in a data block. The data blocks abstraction allows easy access with modification of dynamic data. The user data block is set up in such a way that you can simply read or modify its parameters through the API and forget about the rest. The system will handle the loading, caching and periodical saving to the database. The data blocks API is also extendable with new project-specific data block types.
 
+**Next: [[Server Installation|InstallationServer]]**
