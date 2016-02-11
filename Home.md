@@ -4,6 +4,8 @@ This article describes what the Snipe server documentation has to offer:
 
 Getting started
 
+This section contains the articles describing the Snipe server platform and basic steps needed to get it running and operational. It also contains the tutorial to make a bare-bones game project.
+
   * [[Snipe Platform|SnipePlatform]] - Platform description.
   * [[Server Installation|InstallationServer]] - Describes how to install, compile and run the server.
   * [[Editor Installation|InstallationEditor]] - Shows how to compile and run the editor.
@@ -11,6 +13,8 @@ Getting started
   * [[User Registration and Login|RegistrationAndLogin]] - Simplified description of user registration and login.
 
 Server
+
+This section contains articles that describe low-level Snipe server mechanisms and APIs in depth.
 
   * [[Server Structure|Structure]] - Describes the logical structure of Snipe server.
   * [[Server Modes of Operation|ModesServer]] - Shows how to use different modes of operation.
@@ -25,6 +29,8 @@ Server
   * [[Logging|Logging]] - Describes the logging mechanisms.
 
 Library
+
+This section describes useful APIs and mechanisms that provide additional Snipe server functionality.
 
   * [[Asynchronous Worker|AsyncWorker]] - Cache server asynchronous worker thread.
   * [[Autosave Manager|Autosave]] - Cache server data autosaving.
@@ -42,10 +48,14 @@ Library
 
 Tools
 
+This section contains the articles describing the tools that are supplied in the Snipe server package.
+
   * [[Performance and Stress Testing|PerfTest]] - Describes the Snipe server performance testing tool.
   * [[Script-based Testing|ScriptTest]] - Describes the tool used for script-based server functionality testing and the used script language.
 
 Modules
+
+This section has articles about all core Snipe server modules describing their APIs and functionality.
 
   * [[Calendar Events|CalendarEventsModule]] - Describes the calendar events module.
   * [[Game Variables|GameVariablesModule]] - Describes the game variables module.
@@ -56,6 +66,8 @@ Modules
   * [[Users|UsersModule]] - Describes the users-related functions and classes.
 
 Editor
+
+This section has everything you need to know about the web editor, from basic configuration to extension APIs to server profiling support.
 
   * [[Configuration|ConfigurationEditor]] - Describes the editor configuration variables.
   * [[User Authentication|AuthenticationEditor]] - Describes the editor authentication mechanism.
