@@ -78,4 +78,5 @@ This section has everything you need to know about the web editor, from basic co
   * [[Subscriptions|SubscriptionsEditor]] - Shows how the editor modules can subscribe to events produced by the core modules.
   * [[Localization|LocalizationEditor]] - Shows the editor localization mechanism.
   * [[Profiler|ProfilerEditor]] - Describes the internal server profiler and what information it can provide.
+  * [[Troubleshooting|TroubleshootingEditor]] - Describes the common problems that can happen with the editor.
 
