@@ -28,7 +28,7 @@ Let's see the contents of worker and response methods:
     {}
 ```
 
-### `snipe.slave.Server.asyncQuery()`
+### `snipe.slave.CacheConnection.asyncQuery()`
 
 This method deserves a special mention. It sends a SQL query to the cache server for asynchronous execution and immediately returns. After the query was completed its results are returned to this slave server into the callback given as an argument.
 
@@ -36,7 +36,7 @@ This method is intended to be used as a shortcut for potentially slow SQL querie
 
 For example:
 ```
-  server.asyncQuery(c.connectionID,
+  server.cacheConnection.asyncQuery(c.connectionID,
     "SELECT ID, NetworkType, NetworkID FROM Users WHERE ID IN (" +
       array.join(",") + ")", { test: 1 },
     function (client, res: List<Dynamic>, params: Dynamic)

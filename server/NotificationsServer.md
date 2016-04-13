@@ -6,11 +6,11 @@ This page describes various mechanisms for asynchronous server and client notifi
 
 ## Slave server -> cache server notification
 
-To send notification from one of the slave servers to cache server, use the `Server.cacheNotify()` call. The notification message will be added to a queue and sent to the cache server with the next request. The cache server will handle that request and all received notifications in a loop after that. Using the `_type` parameter of each notification the cache server will call the module methods directly.
+To send notification from one of the slave servers to cache server, use the `CacheConnection.notify()` call. The notification message will be added to a queue and sent to the cache server with the next request. The cache server will handle that request and all received notifications in a loop after that. Using the `_type` parameter of each notification the cache server will call the module methods directly.
 
 Usage example (slave server code):
 ```
-  server.cacheNotify({
+  server.cacheConnection.notify({
     _type: 'test.testEvent',
     amount: 10
     });
