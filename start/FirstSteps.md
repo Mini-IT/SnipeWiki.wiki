@@ -302,7 +302,7 @@ Everything is straightforward here except that we return `null` in the handler m
 
 Now the battle is working, the only problem is that if tricky player disconnects the client from the game during the battle, he will not receive any money (we decided not to punish the player for defeat). That means that we need to call battle defeat method automatically on player disconnect. Here is how it's done. We subscribe the module to player logout event with this line in the module constructor:
 ```
-      server.subscribeModule("user.logoutPost", this);
+      server.subscribeModule("core/user.logoutPost", this);
 ```
 
 And we make the actual event handler contents:

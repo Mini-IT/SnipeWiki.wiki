@@ -13,18 +13,18 @@ class BundlesEditCore extends ModuleEdit<EditServer>
     {
       // ...
 
-      manager.subscribeModule('item.getAttrName', this);
+      manager.subscribeModule("core/item.getAttrName", this);
     }
 
 
   public function itemGetAttrName(type: String, val: Dynamic): String
     {
-      if (type == 'bundleID')
+      if (type == "bundleID")
         {
           var res = server.query("SELECT * FROM Bundles WHERE ID = " + val);
           var row = res.next();
           if (row == null)
-            row = { name: '??? NULL ???' };
+            row = { name: "??? NULL ???" };
 
           return row.name;
         }
@@ -45,13 +45,13 @@ class BundlesEditCore extends ModuleEdit<EditServer>
     {
       // ...
 
-      manager.subscribeModule('item.getAttrInput', this);
+      manager.subscribeModule("core/item.getAttrInput", this);
     }
 
 
-  public function itemGetAttrInput(type: String, val: Dynamic): _BlockFormInput 
+  public function itemGetAttrInput(type: String, val: Dynamic): _BlockFormInput
     {
-      if (type == 'bundleID')
+      if (type == "bundleID")
         return { title: "Bundle", name: "value", type: INPUT_SELECT,
           query: "SELECT ID AS Value, Name " +
             "FROM Bundles ORDER BY Name",

@@ -11,7 +11,7 @@ Example:
       super(s);
       name = "user";
 
-      server.subscribeMethod("user.logoutPost",
+      server.subscribeMethod("core/user.logoutPost",
         function (c: ClientGame)
           {
             // logic
@@ -21,11 +21,11 @@ Example:
 
 These game server hooks are available in the core:
 
-* `quest.requires` is called when the game server checks if the user meets the requirements for receiving a quest. Accepts user instance and full requirement object record as arguments. Returns 1 if the user meets this requirement, 0 if he does not, -1 if this hook does not handle this requirement.
-* `user.dailyLoginPost` is called for each user after first successful game server login of the day. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.modules._HookUserDailyLoginPost](http://api.snipeserver.com/snipe/slave/modules/_HookUserDailyLoginPost.html).
-* `user.freePost` is called on the game server when freeing the client blocks after the `ClientGame.free()` hook. It accepts the client instance as an argument.
-* `user.loginPost` is called after the user successfully logs in to the game server. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#loginPost).
-* `user.logoutPost` is called after the user logs out of the game server. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#logoutPost).
+* `core/quest.requires` is called when the game server checks if the user meets the requirements for receiving a quest. Accepts user instance and full requirement object record as arguments. Returns 1 if the user meets this requirement, 0 if he does not, -1 if this hook does not handle this requirement.
+* `core/user.dailyLoginPost` is called for each user after first successful game server login of the day. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.modules._HookUserDailyLoginPost](http://api.snipeserver.com/snipe/slave/modules/_HookUserDailyLoginPost.html).
+* `core/user.freePost` is called on the game server when freeing the client blocks after the `ClientGame.free()` hook. It accepts the client instance as an argument.
+* `core/user.loginPost` is called after the user successfully logs in to the game server. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#loginPost).
+* `core/user.logoutPost` is called after the user logs out of the game server. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#logoutPost).
 
 The slave server hooks arguments and return types are the same as in the case of module subscriptions.
 
@@ -44,7 +44,7 @@ class InviteModule extends snipe.slave.Module<ClientGame, ServerGame>
       super(srv);
       name = "invite";
 
-      server.subscribeModule("user.loginPost", this);
+      server.subscribeModule("core/user.loginPost", this);
     }
 
   public override function loginPost(c: ClientGame, params: Params, ret: Dynamic, response: Dynamic)

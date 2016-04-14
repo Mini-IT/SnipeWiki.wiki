@@ -11,7 +11,7 @@ Example:
       super(s);
       name = 'user';
 
-      server.subscribeModule("user.loginPost", this);
+      server.subscribeModule("core/user.loginPost", this);
     }
 
   override function loginPost(c: TestSlaveClient, params: Params, response: { errorCode: String })
@@ -26,20 +26,20 @@ This article contains a shortened list of the available module subscriptions. Th
 
 The `snipe.cache.ModuleCache` class provides four event hooks.
 
-* `user.registerModify` allows modifying new user parameters on user registration.
-* `user.registerPost` is called after the user registration, and can be used to do some work on cache server.
-* `user.loginPost` is called after the user successfully logs in to game server.
-* `user.logoutPost` is called after the user logs out.
+* `core/user.registerModify` allows modifying new user parameters on user registration.
+* `core/user.registerPost` is called after the user registration, and can be used to do some work on cache server.
+* `core/user.loginPost` is called after the user successfully logs in to game server.
+* `core/user.logoutPost` is called after the user logs out.
 
 ## Slave server subscriptions
 
 `snipe.slave.Module` class provides five hooks.
 
-* `user.registerPre` can be used to disallow user registration in specific cases.
-* `user.register` is called after all user registration checks before the actual user registration logic.
-* `user.loginPre` is called before the user logs in to game server and can be used to disallow user login.
-* `user.loginPost` is called after the user successfully logs in to game server.
-* `user.logoutPost` is called after the user logs out.
+* `core/user.registerPre` can be used to disallow user registration in specific cases.
+* `core/user.register` is called after all user registration checks before the actual user registration logic.
+* `core/user.loginPre` is called before the user logs in to game server and can be used to disallow user login.
+* `core/user.loginPost` is called after the user successfully logs in to game server.
+* `core/user.logoutPost` is called after the user logs out.
 
 There are interfaces that define additional hooks.
 
