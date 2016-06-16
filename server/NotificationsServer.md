@@ -47,13 +47,27 @@ Slave server "test" module contents:
 
 The notification handler is described below in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
 
-## Cache server -> all slave servers of given type
+## Cache server -> all slave servers of a given type
 
-If you need to send notifications from the cache server to all slave servers of a single type, use the `CacheServer.notifyAll()` method.
+If you need to send a notification from the cache server to all slave servers of a single type, use the `CacheServer.broadcast()` method.
 
 Usage example:
 ```
-  server.notifyAll('game', {
+  server.broadcast('game', {
+    _type: 'test.testEvent',
+    amount: 10
+    });
+```
+
+The notification handler is described below in [[Notification handling|NotificationsServer#game-server-notification-handling]] section.
+
+## Slave server -> all slave servers of a given type
+
+If you need to send a notification from the slave server to all slave servers of a single type, use the `CacheConnection.broadcast()` method.
+
+Usage example:
+```
+  server.cacheConnection.broadcast('chat', {
     _type: 'test.testEvent',
     amount: 10
     });

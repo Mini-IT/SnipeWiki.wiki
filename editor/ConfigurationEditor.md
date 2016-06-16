@@ -6,6 +6,8 @@ This page describes the editor configuration variables loaded from the configura
 
 Note that the configuration file access should be disabled from the outside.
 
+Enabling the variables means setting its value to 1. By default all integer variables have a zero value.
+
 ## Configuration file
 
 Configuration variable | Description
@@ -17,6 +19,7 @@ database.password | Database password.
 database.port | Database port.
 database.user | Database user.
 files.location | Location of static web files, images, etc. All `snipe.edit.HTML` class methods will use that to generate web page.
+page.fileTemplatesEnabled | If enabled, the block templates will be read from external files located in "tpl/" directory. If disabled, they need to be compiled in as Haxe resources.
 project | Project name. Will be displayed on top of the web page.
 server.host | Cache server host.
 server.isProduction | If enabled, the editor will be marked as being on the production server, disabling parts of functionality. Server status is displayed on top of the web page.
