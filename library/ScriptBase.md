@@ -14,11 +14,14 @@ database.name | Database name.
 database.password | Database password.
 database.port | Database port.
 database.user | Database user.
+log.extended | (0/1) If enabled, the script will have a separate thread for logging that will save logs into hourly-rotated files in "logs/" directory.
 log.query | (0/1) If enabled, the script will log all SQL queries to the logfile.
 log.url | (0/1) If enabled, the script will log all HTTP requests and responses to the logfile.
 server.enabled | (0/1) If enabled, the script will establish the socket connection to the given server. Disabled by default.
 server.host | Server host IP address.
 server.port | Server port.
+server.printLog | (0/1) If enabled, log will be printed out to stdout.
+server.writeLog | (0/1) If enabled, log will be written to "log.txt" logfile.
 
 Example script:
 ```
