@@ -21,7 +21,15 @@ Example:
 
 These game server hooks are available in the core:
 
+Quest Module:
+
+* `core/quest.check` is called to handle additional quest completion requirements. Returns 1 if this quest meets this requirement, 0 if he does not, -1 if this hook does not handle this requirement.
 * `core/quest.requires` is called when the game server checks if the user meets the requirements for receiving a quest. Accepts user instance and full requirement object record as arguments. Returns 1 if the user meets this requirement, 0 if he does not, -1 if this hook does not handle this requirement.
+* `core/quest.result` is used to handle additional quest completion results. Returns an integer value which is currently unused.
+* `core/quest.trigger` is a trigger handler. Returns 1 if the trigger was accepted and completed by this handler, 0 if the trigger was accepted by this handler but the trigger parameters were not met, -1 if this handler does not handle this trigger.
+
+User Module:
+
 * `core/user.dailyLoginPost` is called for each user after first successful game server login of the day. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.modules._HookUserDailyLoginPost](http://api.snipeserver.com/snipe/slave/modules/_HookUserDailyLoginPost.html).
 * `core/user.freePost` is called on the game server when freeing the client blocks after the `ClientGame.free()` hook. It accepts the client instance as an argument.
 * `core/user.loginPost` is called after the user successfully logs in to the game server. Accepts the same arguments and returns the same value as the module subscription hook described at [snipe.slave.Module](http://api.snipeserver.com/snipe/slave/Module.html#loginPost).

@@ -18,7 +18,7 @@ The second flag that can only be set on creation is "tutorial" flag. This is cur
 
 The third flag is called "Gives badge" and is used to mark the chain as the chain that gives some level of a badge to user. The quests in the chains marked with this flag will be added to the badges structures on the server. The idea here is to use texts from these quests as badge descriptions and quest state as badge progress.
 
-The fourth flag can be changed later and it sets the quest chain as repeatable. You can set the repeat timeout in the chain parameters. 
+The fourth flag can be changed later and it sets the quest chain as repeatable. You can set the repeat timeout in the chain parameters.
 
 Another thing worth mentioning is chain parent. You can set it in chain parameters and setting it will require the user to complete the parent chain before he or she can start this chain.
 
@@ -34,7 +34,7 @@ server.coreChainsModule.registerParamsDaily([
   ],
   [ "minLevel", "maxLevel" ]);
 ```
-This example adds minimal and maximal user levels to receive quests from this daily quests chain. In the slave server code you can get access to the values of these parameters. The following example uses the `getDailyChainID()` hook of the `snipe.slave.data.UserQuestsCore` to limit the daily quests by user level: 
+This example adds minimal and maximal user levels to receive quests from this daily quests chain. In the slave server code you can get access to the values of these parameters. The following example uses the `getDailyChainID()` hook of the `snipe.slave.data.UserQuestsCore` to limit the daily quests by user level:
 ```
 class UserQuestsTest extends UserQuestsCore
 {
@@ -68,7 +68,7 @@ When the slave server selects the quest chain ID for this user on his first logi
 
 ## Quests
 
-Each quest has a number of parameters that are grouped into four blocks titled requires, vars, checks and results. The first group lists the quest requirements - what conditions need to be met before player can receive that quest. It can be a specific user attribute, user variable value or an item in user inventory. The second group called vars lists local quest variables. They are initialized with a specified value and can be modified with quest triggers. The third group is called checks and contains a list of things that need to checked for successful quest completion, such as quest variable values, user attributes, etc. The fourth group contains the quest completion results - different rewards, user changes and opening new quests up. 
+Each quest has a number of parameters that are grouped into four blocks titled requires, vars, checks and results. The first group lists the quest requirements - what conditions need to be met before player can receive that quest. It can be a specific user attribute, user variable value or an item in user inventory. The second group called vars lists local quest variables. They are initialized with a specified value and can be modified with quest triggers. The third group is called checks and contains a list of things that need to checked for successful quest completion, such as quest variable values, user attributes, etc. The fourth group contains the quest completion results - different rewards, user changes and opening new quests up.
 
 The sub-sections for parameter groups show how they can be customized with new parameter types through the editor and slave server API.
 
@@ -161,12 +161,12 @@ server.coreQuestsModule.registerCondCounter(
         row.condValue);
       if (res.length > 0)
         p(res.next().name);
-      else p("??? BUG ???"); 
+      else p("??? BUG ???");
       },
     inputs: function(condType, p: Dynamic): Array<_BlockFormInput> {
       return [
         { title: condType.condname, name: "condValue", value: p.condValue,
-          type: INPUT_SELECT, 
+          type: INPUT_SELECT,
           query: "SELECT ID AS Value, Name FROM SlotsPrizeTypes ORDER BY Name" },
         ];
       },
@@ -223,7 +223,7 @@ For example:
   client.user.quests.trigger('attr', { name: 'reputation' });
 ```
 
-#### Implementing project-specific completion checks 
+#### Implementing project-specific completion checks
 
 The first part of implementing additional completion checks consists of using the same editor API as in other cases - the method `registerParam()` of the class `snipe.edit.modules.QuestsEditCore`. Let's take a look at the example:
 ```
@@ -312,7 +312,7 @@ The quest results are rewards given to the player on completion and other action
  * "Give badge": gives badge X with level Y to user.
  * "Give effect": puts the given effect on user.
 
-#### Implementing project-specific results 
+#### Implementing project-specific results
 
 If you want to implement an additional result type, this process will be close to the implementation of other types in quest parameter groups. First you will have to use the method `registerParam()` of the class `snipe.edit.modules.QuestsEditCore`. Let's take a look at the example:
 ```
@@ -372,14 +372,14 @@ These two methods are the main ways to start or advance the quest chain progress
 
 #### snipe.slave.data.UserQuestsCore
 
- * `checkHook()`: used to handle additional quest completion requirements. As an alternative you can use `quest.check` method subscription.
+ * `checkHook()`: used to handle additional quest completion requirements. As an alternative you can use `core/quest.check` method subscription.
  * `complete()`: forces quest completion without any checks.
  * `completePost()`: post-completion hook: Can be used to notify the client that the quest was completed.
  * `dump()`: dumps user quests state into an object to send to client.
  * `dumpCheckHook()`, `dumpRequiresHook()`, `dumpResultHook()`: hooks that are called by `dump()` for every project-specific quest parameter type.
  * `receive()`: makes the user receive a given quest without any checks.
- * `requiresHook()`: used to handle additional project-specific quest requirements. As an alternative you can use `quest.requires` method subscription.
- * `resultHook()`: used to handle additional quest completion results. As an alternative you can use `quest.result` method subscription.
+ * `requiresHook()`: used to handle additional project-specific quest requirements. As an alternative you can use `core/quest.requires` method subscription.
+ * `resultHook()`: used to handle additional quest completion results. As an alternative you can use `core/quest.result` method subscription.
  * `trigger()`: sends a trigger to all quests, checks if the trigger does something and completes quests that accept it.
- * `triggerHook()`: trigger handler. As an alternative you can use `quest.trigger` method subscription.
+ * `triggerHook()`: trigger handler. As an alternative you can use `core/quest.trigger` method subscription.
 
