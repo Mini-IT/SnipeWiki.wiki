@@ -409,6 +409,7 @@ class UniServerTest extends UniServer
         snipe.lib.MacroBuild.getBuildBranch() + "-" +
         snipe.lib.MacroBuild.getBuildDate());
       u.print("Snipe Core " +
+        snipe.lib.MacroBuild.getCoreVersion('../..') + "-" +
         snipe.lib.MacroBuild.getCoreBranch('../..') + "-" +
         snipe.lib.MacroBuild.getCoreDate('../..'));
       u.cacheClass = CacheServerTest;
