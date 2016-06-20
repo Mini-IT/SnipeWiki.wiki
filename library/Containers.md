@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Snipe server library provides two generic ways to group data inside of a block. The first one is a key-value map, the other one is a parametric list of items that have a given type. Both of these are only available on slave servers. The core users these classes for accessing the data stored in user blocks. For example, user effects are built on top of the generic list and user attributes are stored in the generic map.
+The Snipe server library provides two generic ways to group data inside of a block. The first one is a key-value map, the other one is a parametric list of items that have a given type. Both of these are only available on slave servers. The core uses these classes for accessing the data stored in user blocks. For example, user effects are built on top of the generic list and user attributes are stored in the generic map.
 
 ## Generic key-value map
 
