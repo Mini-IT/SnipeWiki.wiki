@@ -65,6 +65,12 @@ This section has articles about all core Snipe server modules describing their A
   * [[Shop|ShopModule]] - Describes the ingame shop support.
   * [[Users|UsersModule]] - Describes the users-related functions and classes.
 
+Packages
+
+This section has links to the descriptions of the additional packages that come bundled witn Snipe server.
+
+  * [[Kongregate|KongregatePackage]] - Allows server login into Kongregate SNS.
+
 Editor
 
 This section has everything you need to know about the web editor, from basic configuration to extension APIs to server profiling support.
