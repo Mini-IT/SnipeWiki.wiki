@@ -15,14 +15,14 @@ On top of the main page you can see the links to profiler controls (start/stop a
  * Network traffic statistics: this only concerns server to server or server to editor traffic.
  * Database statistics: each SQL query made into the database is stripped of unique identifiers and the like and the time spent executing it is measured. Though the cache server has a pool of database connections, they are considered one connection for the purpose of statistics gathering. There are also separate connections for the data blocks cache manager and the asynchronous worker. These are counted separately.
 
-Note the last field in all of the tables: "--- the rest ---". Each potential table row that takes less than one percent of  the total is summed into this row. 
+Note the last field in all of the tables: "--- the rest ---". Each potential table row that takes less than one percent of  the total is summed into this row.
 
 ## Slave server page
 
 When you click a link to the specific slave server on the main page, you will go to a page that has statistics collected on that server. That information includes:
 
  * The table of network threads is for receiving client messages with the amount of open sockets on each of them. Below is the amount of these threads and total amount of sockets.
- * Client response sender information: this includes the number of messages to send in the queue, total amount of messages added to the queue, the amount of unsent messages (due to client disconnecting or network problems), the amount of attempts to send messages.
+ * Client response senders information: for each sender thread this includes the total amount of messages added to the queue and the amount of unsent messages (due to client disconnecting or network problems).
  * Server configuration file contents.
  * Main thread profiler information: each row in the table corresponds to a client message handled in the main thread. That also includes server notifications handling (with "onCacheNotify" prefix).
  * Time spent sending and receiving cache server requests: since all of these are synchronized and ran in main thread, the time spent will be a subset of the previous table.

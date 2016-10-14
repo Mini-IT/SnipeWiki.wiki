@@ -13,6 +13,7 @@ Name | Logical server type | Description
 \<server name\> | Cache | Connected and logged in slave client thread. All requests from that slave server will be handled in that thread. The server name is taken from server configuration file.
 async worker | Cache | Asynchronous worker thread. Described in [[Asynchronous Worker|AsyncWorker]] article.
 async: \<X\> | Slave | Asynchronous worker thread. Described in [[Worker|WorkerLibrary]] article.
+asyncDB \<X\> | Cache | Asynchronous database manager thread. Described in [[Asynchronous Database Manager|AsyncDatabaseManager]] article.
 autosave | Cache | Autosave manager thread. Described in [[Autosave Manager|Autosave]] article.
 cache init | Cache | Initialization thread (uniserver mode).
 cache read | Slave | Cache server connection reading thread.
@@ -24,8 +25,7 @@ logger: cache | Cache | Logger thread. Described in the [[Logger|Logger]] articl
 logger: \<server type\> | Slave | Logger thread. Described in the [[Logger|Logger]] article.
 logger: \<name\> | Cache or slave | Custom logger thread. Described in the [[Logger|Logger]] article.
 pending | Cache | Cache server pending SQL queries thread.
-sender | Slave | Client responses sender.
-serializer: \<letter\>.\<number\> | Slave | Client responses serializer thread. The letter is the first letter of server type, the number is the thread number in pool.
+serializer: \<letter\>.\<number\> | Slave | Client responses serializer and sender thread. The letter is the first letter of server type, the number is the thread number in pool.
 slave \<server type\> init | Slave | Initialization thread (uniserver mode).
 socket pool | Slave | Client connections socket pool.
 old worker | Cache | Haxe `ThreadServer` worker thread. Used only by `ThreadServer` internals.

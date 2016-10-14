@@ -2,11 +2,11 @@
 
 ## Overview
 
-This page describes server configuration variables that are loaded from the configuration files. All of the slave server types have their own configuration files (named "hserver.\<type\>.cfg"). There is a separate configuration file for the cache server ("cacheserver.cfg") and there is another one for the uniserver mode ("uniserver.cfg"). 
+This page describes server configuration variables that are loaded from the configuration files. All of the slave server types have their own configuration files (named "hserver.\<type\>.cfg"). There is a separate configuration file for the cache server ("cacheserver.cfg") and there is another one for the uniserver mode ("uniserver.cfg").
 
 ## Slave server configuration file
 
-The Snipe server uses a separate configuration file for each defined type of slave servers available. There should always be a game server with type "game" and its configuration will be stored in the "hserver.game.cfg" file in the server runtime folder. 
+The Snipe server uses a separate configuration file for each defined type of slave servers available. There should always be a game server with type "game" and its configuration will be stored in the "hserver.game.cfg" file in the server runtime folder.
 
 Note that the default values are set for development purposes. The production server will need to use at least the recommended value to handle the load but the values will change depending on the amount of available resources.
 
@@ -30,7 +30,7 @@ server.name | Empty string | - | Server name.
 server.port | 2010 | - | Server port. Will be used in [[server list|ServerListLibrary]] if external port is not defined.
 server.printLog | 1 | 0 | Enables printing log to stdout.
 server.receiveThreads | 1 | 3 | Number of network threads per metaserver.
-server.serializeThreads | 1 | 6 | Amount of threads used to serialize and compress messages to clients. That amount is per metaserver.
+server.serializeThreads | 1 | 6 | Amount of threads used to serialize, compress and send messages to clients. This amount is counted per metaserver.
 server.urlThreads | 1 | 16 | Amount of `URLRequester` threads. Each main server thread has a separate instance of URL requester. This limits the amount of simultaneosly handled HTTP requests to **server.urlThreads** * **meta.servers**.
 server.writeLog | 1 | 1 | Enables writing log to log files.
 sns.KGapiKey | | | Kongregate API key. Needed only if you intend to login to Kongregate SNS.
@@ -43,7 +43,10 @@ Note that you should never open the cache server to external connections!
 
 Configuration variable | Default value | Recommended Value | Description
 ---|---|---|---
-cache.remove | 60 | 120 | Delay in seconds until the unchanged and unlocked data block is removed from memory. This number should be greater than `cache.save`. 
+asyncWorker.threads | 1 | 8 | The amount of asynchronous worker threads.
+asyncDatabase.threads | 1 | 4 | The amount of asynchronous database manager threads.
+asyncDatabase.connectionsPerThread | 1 | 8 | The amount of asynchronous database manager connections per thread.
+cache.remove | 60 | 120 | Delay in seconds until the unchanged and unlocked data block is removed from memory. This number should be greater than `cache.save`.
 cache.save | 5 | 60 | Delay in seconds until the changes in block are saved to database.
 database.host | localhost | localhost | Database connection host address string.
 database.name | Empty string | - | Database name.

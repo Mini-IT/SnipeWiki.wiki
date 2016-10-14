@@ -32,7 +32,8 @@ Library
 
 This section describes useful APIs and mechanisms that provide additional Snipe server functionality.
 
-  * [[Asynchronous Worker|AsyncWorker]] - Cache server asynchronous worker thread.
+  * [[Asynchronous Database Manager|AsyncDatabaseManager]] - Cache server asynchronous database connection manager.
+  * [[Asynchronous Worker|AsyncWorker]] - Cache server asynchronous worker thread manager.
   * [[Autosave Manager|Autosave]] - Cache server data autosaving.
   * [[FODS Parser|FODSParser]] - .FODS OpenOffice format parser.
   * [[Generic Containers|Containers]] - Generic map and list classes based on data blocks.
