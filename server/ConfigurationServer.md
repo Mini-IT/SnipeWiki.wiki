@@ -20,6 +20,7 @@ cacheserver.port | 2000 | - | Cache server port.
 meta.servers | 1 | 4 | Amount of separate servers to start on this metaserver.
 server.compression | 0 | 1 |  Enables Gzip message compression.
 server.compressionLevel | 0 | 3 | 1-9. Sets message compression level.
+server.compressionMinSize | 512 | 512 | Minimal serialized message size in bytes to enable compression. All messages smaller than this will not be compressed.
 server.externalHost | Empty string | - | External server host IP address. Will be displayed in [[server list|ServerListLibrary]].
 server.externalPort | 0 | - | External server port. Will be displayed in [[server list|ServerListLibrary]].
 server.host | 127.0.0.1 | - | Server host IP address. Will be used in [[server list|ServerListLibrary]] if external IP is not defined.

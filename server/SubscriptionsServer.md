@@ -40,6 +40,7 @@ The `snipe.cache.ModuleCache` class provides four event hooks.
 * `core/user.loginPre` is called before the user logs in to game server and can be used to disallow user login.
 * `core/user.loginPost` is called after the user successfully logs in to game server.
 * `core/user.logoutPost` is called after the user logs out.
+* `core/user.freePost` [game server only!] is called on freeing the user data.
 
 There are interfaces that define additional hooks.
 

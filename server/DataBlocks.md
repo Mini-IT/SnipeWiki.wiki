@@ -78,7 +78,7 @@ Sometimes you need to read and modify data blocks directly on the cache server. 
 
 ### `Block.get()`, `Block.getBool()`, `Block.getFloat()`, `Block.getInt()`, `Block.getString()`
 
-These are the various methods to get one of block attributes of a specific type.
+These are the various methods to get one of the block attributes of a specific type.
 
 ### `Block.getList()`
 
@@ -100,11 +100,11 @@ This method sets the contents of this block from database row. This should only 
 
 This method marks this block as updated. It needs to be called if block contents were changed manually. For example, if you have changed some field in an object that you've received through one of "get" methods or if you've called `Block.getList()` and changed values in the resulting `Map` directly.
 
-Note that you will also need to call `CacheManager.updated()` to mark the block for saving into database. That means that changing values in the most direct way will require you to call two different `updated()` methods.
+Note that you will also need to call `CacheManager.updated()` to mark the block for saving into the database. That means that changing values in the most direct way will require you to call two different `updated()` methods.
 
 ### `CacheManager.create()`
 
-This API call will insert a new record into database with a given block type and ID.
+This API call will insert a new record into the database with a given block type and ID.
 
 ### `CacheManager.get()`
 
@@ -120,13 +120,13 @@ This call should be used when you want to receive the block contents without loc
 
 ### `CacheManager.update()`
 
-This call will update the block with the given changes, mark it for saving and unlock it if needed. Marking the block as unsaved will allow it to be saved into database when enough time has passed since last change. This time period is controlled by the `cache.save` configuration variable.
+This call will update the block with the given changes, mark it for saving and unlock it if needed. Marking the block as unsaved will allow it to be saved into the database when enough time has passed since last change. This time period is controlled by the `cache.save` configuration variable.
 
 If you use the manual control for some types of blocks, don't forget to call `update()` with the unlock flag set to true for each block when you finish working with it, or it will become a zombie block that is locked indefinitely.
 
 ### `CacheManager.updated()`
 
-This method will mark the block as updated and unsaved. Marking the block as unsaved will allow it to be saved into database when enough time has passed since last change. This time period is controlled by the `cache.save` configuration variable.
+This method will mark the block as updated and unsaved. Marking the block as unsaved will allow it to be saved into the database when enough time has passed since last change. This time period is controlled by the `cache.save` configuration variable.
 
 You should use this method if you've made some changes in the data block with `Block.set()` on the cache server.
 
@@ -134,7 +134,7 @@ You should use this method if you've made some changes in the data block with `B
 
 In general, the slave API server closely resembles the cache API server. You get the same `CacheManager` class with the same `create()`, `get()`, `getUnlocked()` and `update()` functionality with small changes. There is a slight difference in workflow, though. All the blocks that the current slave server received and has locked are put into a local list.  You don't need to call `update()` after each operation, it will be called automatically if any block attributes were changed or marked as updated. Note that the automatic `update()` does not unlock the block.
 
-The `ClientInfo` class also provides a `free()` hook that is called on a client disconnect. You can put `update()` calls in it in order to unlock additional user-specific blocks.
+The `ClientInfo` class also provides a `free()` hook that is called on a client disconnect. You can put `update()` calls in it in order to unlock additional user-specific blocks. Another place to do that is when using the `core/user.freePost` game server method subscription.
 
 ### `Block.get()`, `Block.getBool()`, `Block.getFloat()`, `Block.getInt()`, `Block.getString()`
 
@@ -147,3 +147,36 @@ Sets the block attribute to a given value. By default it will also mark the attr
 ### `Block.updated()`
 
 Separate call for marking the block attribute as updated. This is useful when you do some changes in bulk or modify some internal object property manually.
+
+### `CacheManager.create()`
+
+This API call will insert a new record into the database with a given block type and ID.
+
+### `CacheManager.get()`
+
+Will try to get the data block from the cache server memory cache and lock it. If the data block is not currently in the cache, it will be loaded from database and put into cache. If the data block is currently locked, this method will fail. Only one slave server can lock the block for modifying at the same time.
+
+Each successful `get()` request to the data block will mark it as used. If the block is not used for some time and is not currently locked, it will be removed from memory. The time period before removing the block from cache is controlled by the cache server `cache.remove` configuration variable.
+
+This method takes the current block version as an argument. In case when the block version is the same as the block stored currently in memory cache, this operation will return `sameVersion` error code.
+
+After the successful operation the block is also put into the local slave server block cache for automatic management by the core. The core will periodically check for local block changes (the delay is controlled by the `cache.update` configuration variable) and if there are unsaved changes and enough time has passed since the last change (at least `cache.update` seconds), the core will send an update message to the cache server.
+
+### `CacheManager.getUnlocked()`
+
+This is a wrapper on top of its cache server counterpart. It returns the latest version of the block stored in the cache server.
+
+### `CacheManager.update()`
+
+Normally, all blocks that you `get()` from the cache server are added to the local list and are updated automatically. However, you might want to free the block manually from the server. In this case you will need to call `update()` directly.
+
+The other time when you need to call this method is in a `ClientInfo.free()` method or in a `core/user.freePost` game server hook to unlock the block after the client disconnects.
+
+### `CacheManager.unlock()`
+
+This method will unlock the block without sending any local changes. It is mainly used to handle the situation when the client login fails after getting the user blocks.
+
+### `CacheManager.isLocked()`
+
+This method checks the local block cache if it has the given block locked. Used when blocks are lazily initialized in projects.
+
