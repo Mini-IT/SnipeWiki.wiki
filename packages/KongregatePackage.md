@@ -1,4 +1,4 @@
-# Kongregate SNS login
+# Kongregate SNS Login
 
 Location: snipe/packages/kongregate/
 

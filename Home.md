@@ -71,6 +71,7 @@ Packages
 This section has links to the descriptions of the additional packages that come bundled witn Snipe server.
 
   * [[Kongregate|KongregatePackage]] - Allows server login into Kongregate SNS.
+  * [[User Session Length|UserSessionLength]] - Allows collection and display of average user session length stats.
 
 Editor
 
