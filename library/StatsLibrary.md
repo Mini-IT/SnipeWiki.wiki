@@ -127,12 +127,22 @@ In this example the function draws a list of statistics values.
 
 ### User sub-permissions
 
-There can be a need to limit editor user access to some of the statistics pages available in the editor. This can be done through the use of user sub-permissions. Give the permission to look at the stats list and stats page themselves with "core/stats.list,core/stats.page" string. After that you can specify the stats pages the user has access to using "core/stats.page/<id>" strings. For example, if you want to give user access to the stats defined in the previous section of this article, use the following permissions string in the user record:
+There can be a need to limit editor user access to some of the statistics pages available in the editor. This can be done through the use of user sub-permissions. Give the permission to look at the stats list and stats page themselves with "core/stats.list,core/stats.page" string. After that you can specify the stats pages the user has access to using "core/stats.page/<id>" strings. For example, if you want to give the user access to the stats defined in the previous section of this article, use the following permissions string in the user record:
 ```
 core/stats.list,core/stats.page,core/stats.page/user.accounts
 ```
 
 Note that if the permissions string contains any stats sub-permissions, then all the stats pages that are not in the string will be disabled for this user.
+
+### Dashboard
+
+Statistics list editor page displays a list of dashboard blocks on top of the full stats list. This dashboard is completely customizable with the use of the following `snipe.edit.StatsEditCore` API:
+
+  * `registerDashboardChartBasic(id, title)` - basic single-line dashboard chart.
+  * `registerDashboardChart(title, chart)` - customizable dashboard chart with chart options as an argument.
+  * `registerDashboardFunc(id, title, func)` - dashboard block that is rendered with a given function.
+
+All given dashboard block IDs (and in the case of `registerDashboardChart()` chart ID) are also checked through the permission system as described in the previous section before display.
 
 ## Database table
 
