@@ -98,3 +98,7 @@ This example uses the generic list to hold ingame gifts received by the user. No
 
 Keep in mind that if you change the item contents manually or remove the list item without using the `removeItem()` method, you will have to notify the list about the changes by using the `updated()` method. It accepts a single optional argument - the ID of an item. If this argument is not set, the whole list is marked as updated. In case when you remove an item from the list, always mark the whole list as updated.
 
+## Using containters in non-user blocks
+
+Both generic map and list accept block as an argument. Though both examples used user blocks and sub-classes, this does not need to be so. You can use generic containers with any block type provided you do the block management yourself. You will need to get the block from the cache server at some point before using it and you will need to make the final block update with unlock after you're done with it. The intermediate updates will be handled automatically by the core.
+
