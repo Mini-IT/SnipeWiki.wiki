@@ -57,7 +57,7 @@ database.user | Empty string | - | Database user.
 server.compression | 0 | 0 | If enabled, will use Gzip compression on server to server traffic. Unused in uniserver mode.
 server.compressionLevel | 0 | 0 | 1-9. Compression level.
 server.host | 127.0.0.1 | 127.0.0.1 | Cache server IP address.
-server.logTime | 1 | 0 | Enables logging of time spent handling slave server requests.
+server.logTime | 0 | 0 | Enables logging of time spent handling slave server requests.
 server.port | 2000 | - | Server port.
 server.printLog | 1 | 0 | Enables printing log to stdout.
 server.receiveThreads | 4 | 64 | Total number of slave server handling threads. Should be greater than total number of slave server connections + some connections for the editor, website or scripts.

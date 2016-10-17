@@ -24,5 +24,6 @@ project | Project name. Will be displayed on top of the web page.
 server.host | Cache server host.
 server.isProduction | If enabled, the editor will be marked as being on the production server, disabling parts of functionality. Server status is displayed on top of the web page.
 server.port | Cache server port.
+sns.types | Comma-separated list of SNS types supported by the project. Used only during the common stats display.
 
 The `database.lang` configuration variable is described fully in [[Editor Localization |LocalizationEditor]] article.
