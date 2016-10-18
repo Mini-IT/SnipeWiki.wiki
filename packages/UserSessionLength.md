@@ -1,6 +1,6 @@
 # User Session Length
 
-Location: snipe/packages/userSessionLength/
+Location: **snipe/packages/userSessionLength/**
 
 This package includes support for collecting and displaying mean and median average user session length stats.
 

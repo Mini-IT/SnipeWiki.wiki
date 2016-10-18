@@ -27,6 +27,7 @@ This section contains articles that describe low-level Snipe server mechanisms a
   * [[Method Subscriptions|MethodSubscriptionsServer]] - Describes the method subscriptions mechanism.
   * [[Stopping the Server|StoppingServer]] - Shows how to properly stop the server.
   * [[Logging|Logging]] - Describes the logging mechanisms.
+  * [[Debug Compilation Flags|DebugCompilationFlags]] - Describes the available debug compilation flags.
 
 Library
 
@@ -70,7 +71,8 @@ Packages
 
 This section has links to the descriptions of the additional packages that come bundled witn Snipe server.
 
-  * [[Kongregate|KongregatePackage]] - Allows server login into Kongregate SNS.
+  * [[Kongregate|KongregatePackage]] - Allows server to login the client into Kongregate SNS.
+  * [[Test Messages|TestPackage]] - Defines various test messages.
   * [[User Session Length|UserSessionLength]] - Allows collection and display of average user session length stats.
 
 Editor
