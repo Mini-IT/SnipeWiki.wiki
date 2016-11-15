@@ -46,9 +46,9 @@ There are interfaces that define additional hooks.
 
 Interface class | Event name | Description
 ---|---|---
-HookCalendarLoadTablesPost | calendar.loadTablesPost | Called after core calendar events module loads calendar events from database.
-HookItemLoadTablesPost | item.loadTablesPost | Called after core items module loads item tables from database.
-HookUserDaily | user.daily | Called for each user once at start of new day.
-HookUserDailyLoginPost | user.dailyLoginPost | Called for each user after first successful login of the day.
-HookUserEvery24hr | user.every24hr | Called for each user every 24 hours.
-HookUserLoadPost | user.loadPost | Called after loading user from database.
+HookCalendarLoadTablesPost | core/calendar.loadTablesPost | Called after core calendar events module loads calendar events from database.
+HookItemLoadTablesPost | core/item.loadTablesPost | Called after core items module loads item tables from database.
+HookUserDaily | core/user.daily | Called for each user once at start of new day.
+HookUserDailyLoginPost | core/user.dailyLoginPost | Called for each user after first successful login of the day.
+HookUserEvery24hr | core/user.every24hr | Called for each user every 24 hours.
+HookUserLoadPost | core/user.loadPost | Called after loading user from database.
