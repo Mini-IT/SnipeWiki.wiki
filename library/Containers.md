@@ -32,8 +32,8 @@ And here is the user class code:
 ```
 import snipe.slave.data.*;
 
-class UserTest extends UserCore&lt;UserAttributesCore, UserVariablesCore,
-  UserQuestsCore, UserChainsCore, InventoryCore, EffectsCore, BadgesCore&gt;
+class UserTest extends UserCore<UserAttributesCore, UserVariablesCore,
+  UserQuestsCore, UserChainsCore, InventoryCore, EffectsCore, BadgesCore>
 {
   public var skills(default, null): UserSkills;
 

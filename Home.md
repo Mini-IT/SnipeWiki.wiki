@@ -29,6 +29,12 @@ This section contains articles that describe low-level Snipe server mechanisms a
   * [[Logging|Logging]] - Describes the logging mechanisms.
   * [[Debug Compilation Flags|DebugCompilationFlags]] - Describes the available debug compilation flags.
 
+Client
+
+This section contains tutorials to write basic client applications for connecting to the Snipe server.
+
+  * [Unity3D](https://github.com/Mini-IT/SnipeClient/wiki/Basic-client-application:-Unity) - Unity3D client application.
+
 Library
 
 This section describes useful APIs and mechanisms that provide additional Snipe server functionality.
