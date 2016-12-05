@@ -154,7 +154,7 @@ type = core/user.block
 id = $id
 group = attrs
 key = isModerator
-// you have to use Haxe script to have the parameter of integer value
+// you have to use Haxe script to have the parameter of integer type
 val = { 1; }
 
 @recv.cache core/user.block
