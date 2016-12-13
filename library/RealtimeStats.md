@@ -10,7 +10,7 @@ import snipe.lib.RealtimeStats;
 
 private class RTStats extends RealtimeStats<{
   requestCalls: Float,
-  requestTime: Float 
+  requestTime: Float
   }>
 {
   public function new(logf: String -> Void)
@@ -22,14 +22,14 @@ private class RTStats extends RealtimeStats<{
   override function init()
     {
       return {
-        requestCalls: 0.0, 
+        requestCalls: 0.0,
         requestTime: 0.0
         };
     }
 
   override function update()
     {
-      log(info.requestCalls + ' calls, total ' + 
+      log(info.requestCalls + ' calls, total ' +
         info.requestTime + ' sec spent, avg ' +
         Util.round((info.requestTime / info.requestCalls) * 1000.0, 2) + ' ms');
     }

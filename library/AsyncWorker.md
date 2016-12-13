@@ -16,7 +16,8 @@ Note that each asynchronous worker thread has its own connection to the database
 
 Let's see the contents of worker method:
 ```
-  function registerWorker(async: AsyncWorkerThread, serverID: Int, params: { id: Int, name: String, password: String })
+  function registerWorker(async: AsyncWorkerThread, serverID: Int,
+      params: { id: Int, name: String, password: String })
     {
       async.query(
         "INSERT INTO Users (ID, Name, Password) " +
