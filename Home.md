@@ -34,7 +34,7 @@ Client
 This section contains tutorials to write basic client applications for connecting to the Snipe server.
 
   * [Unity3D](https://github.com/Mini-IT/SnipeClient/wiki/Basic-client-application:-Unity) - Unity3D client application.
-  * [Flash (ActionScript 3)]("https://github.com/Mini-IT/SnipeClient/wiki/Basic-client-application:-Flash-(ActionScript-3)") - Flash (ActionScript 3) client application.
+  * [Flash (ActionScript 3)](https://github.com/Mini-IT/SnipeClient/wiki/Basic-client-application:-Flash-(ActionScript-3\)) - Flash (ActionScript 3) client application.
 
 Library
 
