@@ -79,8 +79,9 @@ Packages
 This section has links to the descriptions of the additional packages that come bundled witn Snipe server.
 
   * [[Kongregate|KongregatePackage]] - Allows server to login the client into Kongregate SNS.
+  * [[Room Manager|RoomPackage]] - Adds client rooms and API for creating and managing them.
   * [[Test Messages|TestPackage]] - Defines various test messages.
-  * [[User Session Length|UserSessionLength]] - Allows collection and display of average user session length stats.
+  * [[User Session Length|UserSessionLength]] - Allows the collection and display of average user session length stats.
 
 Editor
 
