@@ -2,7 +2,7 @@
 
 Location: **snipe/packages/room/**
 
-This package adds client room manager to the slave servers. If needed, rooms can be persistent and store/restore data in data blocks. The rooms also can run a "tick" method periodically that can be used for server-side quasi real-time logic.
+This package adds client room manager to the slave servers. If needed, rooms can be persistent and store/restore data in data blocks. The room instances can also run a "tick" method periodically that can be used for server-side quasi real-time logic.
 
 You can include this package into any slave server with:
 ```
