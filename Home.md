@@ -78,6 +78,7 @@ Packages
 
 This section has links to the descriptions of the additional packages that come bundled witn Snipe server.
 
+  * [[Basic matchmaking|MatchmakingPackage]] - Implements 1v1 server-side user matchmaking.
   * [[Kongregate|KongregatePackage]] - Allows server to login the client into Kongregate SNS.
   * [[Leaderboads|LeaderboardPackage]] - Manages the real-time leaderboads.
   * [[Room Manager|RoomPackage]] - Adds client rooms and API for creating and managing them.

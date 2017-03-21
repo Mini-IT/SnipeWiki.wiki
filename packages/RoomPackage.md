@@ -21,9 +21,13 @@ You can include this package into the cache server with:
         ]);
 ```
 
-The Snipe server core includes a full example for a room-based tic-tac-toe game. It is located in "examples/tictactoeRoom/". In this example users will be put into a game through the matchmaking queue (using the basic matchmaking package).
+Slave server configuration variables:
 
-You will need to register the room type on the slave server. Let"s see the code from the example:
+  * "packages/room.logEnabled" - (0/1) Enables optional package logs. Disabled by default.
+
+The Snipe server core includes a full example for a room-based tic-tac-toe game. It is located in "examples/tictactoeRoom/" directory. In this example users will be put into a game through the matchmaking queue (using the basic matchmaking package).
+
+You will need to register the room type on the slave server. Let's see the code from the example:
 
 ```
 
@@ -188,7 +192,7 @@ If you take a closer look at the example, you will also notice that clients can 
 
 ## Persistent Rooms
 
-Let"s suppose we want to store the room state when both clients leave the server and automatically reload it when they return, in other words we want the rooms to be persistent. The room manager package supports this by using data blocks to store room state and load it when the room instance is created with the same ID.
+Let's suppose we want to store the room state when both clients leave the server and automatically reload it when they return, in other words we want the rooms to be persistent. The room manager package supports this by using data blocks to store room state and load it when the room instance is created with the same ID.
 
 First we will need to register the room cache data block type on the cache server:
 ```
