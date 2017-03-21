@@ -28,6 +28,7 @@ This section contains articles that describe low-level Snipe server mechanisms a
   * [[Stopping the Server|StoppingServer]] - Shows how to properly stop the server.
   * [[Logging|Logging]] - Describes the logging mechanisms.
   * [[Debug Compilation Flags|DebugCompilationFlags]] - Describes the available debug compilation flags.
+  * [[Client Migration|ClientMigration]] - Explains how to migrate the clients between different game server threads.
 
 Client
 
@@ -79,6 +80,7 @@ Packages
 This section has links to the descriptions of the additional packages that come bundled witn Snipe server.
 
   * [[Basic matchmaking|MatchmakingPackage]] - Implements 1v1 server-side user matchmaking.
+  * [[Extended matchmaking|MatchmakingExtPackage]] - Customizable server-side user matchmaking that supports any number of users matched.
   * [[Kongregate|KongregatePackage]] - Allows server to login the client into Kongregate SNS.
   * [[Leaderboads|LeaderboardPackage]] - Manages the real-time leaderboads.
   * [[Room Manager|RoomPackage]] - Adds client rooms and API for creating and managing them.

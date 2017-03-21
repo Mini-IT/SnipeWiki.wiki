@@ -25,15 +25,15 @@ Cache server configuration variables:
 
   * "packages/matchmaking.time" - Timer delay in seconds between matchmaking checks. Equals 1 by default.
 
-The Snipe core contains a full example of a tic-tac-toe game with games started through the user matchmaking. The example is located in "examples/tictactoe/" directory. Note that this example only supports matchmaking on a single game server thread. If you want meta-server wide matchmaking, you will need to take a look into the "examples/tictactoeRoom/" example instead. Also, in some cases after the users are matched you can communicate the game state changes through the server-to-server notifications if that is feasible. That will most certainly not work for real-time games because of the amount of produced server-to-server traffic.
+The Snipe core contains a full example of a tic-tac-toe game with games started through the user matchmaking. The example is located in "examples/tictactoe/" directory. Note that this example only supports matchmaking on a single game server thread. If you want meta-server wide matchmaking explained, you will need to take a look into the "examples/tictactoeRoom/" example instead. Also, in some cases after the users are matched you can communicate the game state changes through the server-to-server notifications if that is feasible. That will most certainly not work for real-time games because of the amount of produced server-to-server traffic.
 
-Let's take a closer look at the provided matchmaking example. The first thing we need to do is to define the matchmaking user class. The package expects the "MatchmakingUserClass" class available, just like "ItemProtoClass" and "UserClass" used elsewhere in the core. The contents of the file are simple enough:
+Let's take a closer look at the provided matchmaking example. The first thing we need to do is to declare the matchmaking user class. The package expects the "MatchmakingUserClass" class available, just like "ItemProtoClass" and "UserClass" used elsewhere in the core. The contents of the file are simple enough:
 
 ```
 typedef MatchmakingUserClass = MatchmakingUser;
 ```
 
-And the "MatchmakingUser.hx" contains the following definition:
+And the "MatchmakingUser.hx" contains the following declaration:
 
 ```
 class MatchmakingUser
@@ -53,7 +53,7 @@ class MatchmakingUser
 }
 ```
 
-The package requires only the "id" and "__addedTime" fields. The rest will be needed for your custom check and success handling functions. These class and type definitions will need to be accessible by both the cache server and game server parts so you will have to put them into the project root directory or make a symbolic link where needed.
+The package requires only the "id" and "__addedTime" fields. The rest will be needed for your custom check and success handling functions. These class and type declarations will need to be accessible by both the cache server and game server parts so you will have to put them into the project root directory or make a symbolic link where needed.
 
 The next thing to do is to register the matchmaking queue type in the cache server module:
 

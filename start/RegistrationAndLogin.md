@@ -39,6 +39,7 @@ Parameter name | Description
 name | User name or SNS type identifier.
 password | User password. Can be empty.
 lang | Two-symbol user language identifier. Will be used for string localization. If it is an empty string or is not set, "en" will be used.
+migrateServerID | (optional) Only used for the automatic [[Client Migration|ClientMigration]] process.
 
 User login request can return the following error codes:
 
