@@ -23,7 +23,7 @@ You can include this package into the cache server with:
 
 The Snipe server core includes a full example for a room-based tic-tac-toe game. It is located in "examples/tictactoeRoom/". In this example users will be put into a game through the matchmaking queue (using the basic matchmaking package).
 
-You will need to register the room type on the slave server. Let's see the code from the example:
+You will need to register the room type on the slave server. Let"s see the code from the example:
 
 ```
 
@@ -61,7 +61,7 @@ class TicTacToeRoom extends Room
 
   var lastMoveTS: Array<Float>;
   var field: Array<Array<Int>>; // 0 - empty, 1 - player 1, 2 - player 2
-  var userID1isX: Bool; // who's X
+  var userID1isX: Bool; // who"s X
   var turn: Bool; // false - player 1 turn, true - player 2 turn
 
   public function new(s, t, vid)
@@ -103,8 +103,8 @@ class TicTacToeRoom extends Room
       // [contents omitted for brevity]
 
       // send updated field to both clients
-      updated('field');
-      updated('turn');
+      updated("field");
+      updated("turn");
       replicate();
 
       return null;
@@ -137,7 +137,7 @@ class GameModule extends Module<TestClient, ServerTest>
 // NOTIFY: start a new game
   function start(msg: { ids: Array<Int> })
     {
-      server.log('game', 'start, msg: ' + msg);
+      server.log("game", "start, msg: " + msg);
 
       var c1 = server.getClient(msg.ids[0], true);
       var c2 = server.getClient(msg.ids[1], true);
@@ -146,35 +146,35 @@ class GameModule extends Module<TestClient, ServerTest>
         return;
 
       // one of clients is in wrong state
-      if (c1.state != '' || c2.state != '')
-        throw 'game.start(): wrong state';
+      if (c1.state != "" || c2.state != "")
+        throw "game.start(): wrong state";
 
-      var room = server.roomModule.create('tictactoe');
+      var room = server.roomModule.create("tictactoe");
       room.join(c1);
       room.join(c2);
-      c1.state = 'game';
-      c2.state = 'game';
+      c1.state = "game";
+      c2.state = "game";
 
       // notify clients
-      c1.response('game.start', { errorCode: 'ok' });
-      c2.response('game.start', { errorCode: 'ok' });
+      c1.response("game.start", { errorCode: "ok" });
+      c2.response("game.start", { errorCode: "ok" });
     }
 
 
 // CALL: make a move
   function move(c: TestClient, params: Params): Dynamic
     {
-      var x = params.getInt('x');
-      var y = params.getInt('y');
+      var x = params.getInt("x");
+      var y = params.getInt("y");
 
-      if (c.state != 'game')
-        throw 'game.move(): wrong state';
+      if (c.state != "game")
+        throw "game.move(): wrong state";
       if (x < 0 || y < 0 || x > 2 || y > 2)
-        throw 'game.move(): out of field bounds';
+        throw "game.move(): out of field bounds";
 
       var room: TicTacToeRoom = cast server.roomModule.getClientRoom(c);
       if (room == null)
-        throw 'game.move(): no game room';
+        throw "game.move(): no game room";
 
       var ret = room.move(c, x, y);
       return ret;
@@ -188,7 +188,7 @@ If you take a closer look at the example, you will also notice that clients can 
 
 ## Persistent Rooms
 
-Let's suppose we want to store the room state when both clients leave the server and automatically reload it when they return, in other words we want the rooms to be persistent. The room manager package supports this by using data blocks to store room state and load it when the room instance is created with the same ID.
+Let"s suppose we want to store the room state when both clients leave the server and automatically reload it when they return, in other words we want the rooms to be persistent. The room manager package supports this by using data blocks to store room state and load it when the room instance is created with the same ID.
 
 First we will need to register the room cache data block type on the cache server:
 ```
@@ -197,11 +197,11 @@ class GameModuleCache extends ModuleCache<CacheServerTest>
   public function new(s: CacheServerTest)
     {
       super(s);
-      name = 'game';
+      name = "game";
 
       var module: snipe.packages.room.CacheModule =
-        server.getModule('packages/room');
-      module.registerCache('game');
+        server.getModule("packages/room");
+      module.registerCache("game");
     }
 }
 ```
