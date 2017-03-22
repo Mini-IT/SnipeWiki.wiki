@@ -8,6 +8,8 @@ Note that the configuration file access should be disabled from the outside.
 
 Enabling the variables means setting its value to 1. By default all integer variables have a zero value.
 
+Package- and module-specific configuration variables are described in the articles for these packages and modules.
+
 ## Configuration file
 
 Configuration variable | Description

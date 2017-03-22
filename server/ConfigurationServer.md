@@ -4,6 +4,8 @@
 
 This page describes server configuration variables that are loaded from the configuration files. All of the slave server types have their own configuration files (named "hserver.\<type\>.cfg"). There is a separate configuration file for the cache server ("cacheserver.cfg") and there is another one for the uniserver mode ("uniserver.cfg").
 
+Note that package- and module-specific configuration variables are described in the articles for these packages and modules.
+
 ## Slave server configuration file
 
 The Snipe server uses a separate configuration file for each defined type of slave servers available. There should always be a game server with type "game" and its configuration will be stored in the "hserver.game.cfg" file in the server runtime folder.
@@ -34,7 +36,6 @@ server.receiveThreads | 1 | 3 | Number of network threads per metaserver.
 server.serializeThreads | 1 | 6 | Amount of threads used to serialize, compress and send messages to clients. This amount is counted per metaserver.
 server.urlThreads | 1 | 16 | Amount of `URLRequester` threads. Each main server thread has a separate instance of URL requester. This limits the amount of simultaneosly handled HTTP requests to **server.urlThreads** * **meta.servers**.
 server.writeLog | 1 | 1 | Enables writing log to log files.
-sns.KGapiKey | | | Kongregate API key. Needed only if you intend to login to Kongregate SNS.
 
 ## Cache server configuration file
 

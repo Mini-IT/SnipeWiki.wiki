@@ -56,7 +56,7 @@ id = @save id
 ```
 This script registers a new user and logs into the game server.
 
-And here is the script that includes login script: 
+And here is the script that includes login script:
 ```
 @include include/login.txt
 
@@ -81,7 +81,7 @@ Usage example:
 
 ### Declaring variables
 
-You can declare script variables with `$<variable name> = <value>` line. 
+You can declare script variables with `$<variable name> = <value>` line.
 
 Usage examples:
 ```
@@ -136,7 +136,7 @@ Example usage:
 ```
 @send.chat.2 user.login
 id = $id2
-password = 
+password =
 lang = en
 info = no info
 ```
@@ -182,7 +182,7 @@ This example sends a message to reload calendar events:
 // reload calendar events
 @send.cache core/edit.reload
 type = core/calendar.*
-@recv.cache core/edit.reload 
+@recv.cache core/edit.reload
 errorCode = ok
 ```
 This message works exactly like `EditServer.reload()` method.
@@ -208,6 +208,25 @@ Usage example:
 @recv.game user.login
 errorCode = ok
 id = @save id
+```
+
+You can use ANY keyword instead of a specific message type, that will skip the message type check allowing the script to receive any message. For example:
+
+```
+@recv.game ANY
+errorCode = ok
+```
+
+You can go even further by wrapping the generated code for receiving message of any type into a loop, allowing you, for example, to receive state updates from a real-time game (uses Haxe code embedding):
+
+```
+`
+for (i in 0...200)
+  {
+    _state = _script.receiveMessage("ANY", "game", 1);
+    var _val = _script.getNameValue("errorCode = ok", false);
+  }
+`
 ```
 
 ### Disconnecting

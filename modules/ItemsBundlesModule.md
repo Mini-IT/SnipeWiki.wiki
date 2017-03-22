@@ -10,11 +10,20 @@ Shop and inventory modules are based on the items module.
 
 Through the editor you can create and edit the item types, item groups, item slots, item attribute types, the items themselves and item bundles. The main editor page has a menu for these in the center block. Item groups are in the next block that edits the shop since they are primarily used in the shop. Most of these are straightforward, there's no need to describe every page. There are a couple things worth mentioning.
 
-The first one concerns the item image. You can upload a file for it using the upload form on the edit item page. The uploaded file will be put into the "client/items/" directory of the editor (it needs to be created and have proper permissions set) and named "\<item ID\>.swf".
+The first one concerns the item image. You can upload a file for it using the upload form on the edit item page. The uploaded file will be put into the "client/items/" directory of the editor (it needs to be created and have proper permissions set) and named "\<item ID\>.\<extension\>".
 
 The second one allows displaying the item attributes as strings on the edit item page and editing them with the use of dropdown lists. For example, if you have an item attribute that contains an effect ID, you can have the item attribute on a page showing the effect name string instead of the default ID number. If you click on the edit attribute link, you will see a form with the dropdown list of effects instead of a default text field with effect ID. This is done through editor subscriptions and described in detail at the [[Editor Subscriptions|SubscriptionsEditor]] page.
 
 The third one is that changing or creating any items, items slots, etc will trigger a reload on the game servers. It is not advisable to delete the items on a running server since this will break all containers that point to it.
+
+### Editor configuration variables
+
+* "core/item.imageExtension" - Image extension for the uploaded images. Default: png.
+* "core/item.imageWidth" - Image width for uploaded image display in the item page. Default: 100.
+* "core/item.imageHeight" - Image height for uploaded image display in the item page. Default: 100.
+* "core/item.showListImage" - (0/1) If enabled, displays uploaded item image in the item list.
+* "core/item.listImageWidth" - Image width for uploaded image display in the item list. Default: 100.
+* "core/item.listImageHeight" - Image height for uploaded image display in the item list. Default: 100.
 
 ### Special item attributes
 
