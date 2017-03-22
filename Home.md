@@ -47,6 +47,7 @@ This section describes useful APIs and mechanisms that provide additional Snipe 
   * [[FODS Parser|FODSParser]] - .FODS OpenOffice format parser.
   * [[Generic Containers|Containers]] - Generic map and list classes based on data blocks.
   * [[Logger|Logger]] - Logging facility.
+  * [[Macros|Macros]] - Useful macros.
   * [[Real-time Stats|RealtimeStats]] - Real-time statistics.
   * [[Server List|ServerListLibrary]] - Automatic server list.
   * [[Server-side Scripts|ScriptBase]] - Server-side scripts base class.
@@ -73,6 +74,7 @@ This section has articles about all core Snipe server modules describing their A
   * [[Localization Support|LocalizationModule]] - Describes the localization support.
   * [[Quests|QuestsModule]] - Describes the game quests and quest chains.
   * [[Shop|ShopModule]] - Describes the ingame shop support.
+  * [[Static Tables|TableModule]] - Describes the support for editing and loading static database tables.
   * [[Users|UsersModule]] - Describes the users-related functions and classes.
 
 Packages
