@@ -11,6 +11,7 @@ This section contains the articles describing the Snipe server platform and basi
   * [[Editor Installation|InstallationEditor]] - Shows how to compile and run the editor.
   * [[First Steps|FirstSteps]] - Describes how to create the base server classes and modules, how to compile the servers, what to expect when running them and how to test the code.
   * [[User Registration and Login|RegistrationAndLogin]] - Simplified description of user registration and login.
+  * [[Examples|Examples]] - List of available example projects.
 
 Server
 
