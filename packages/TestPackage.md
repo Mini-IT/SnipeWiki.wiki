@@ -11,6 +11,8 @@ All of the test messages have test scripts for script-based tool contained in th
 The included test messages are:
 
   * "packages/test.asyncQuery" - Performs an asynchronous SQL query using the `snipe.slave.CacheConnection.asyncQuery()` API.
+  * "packages/test.count" - Same as "packages/test.ping" with the addition of returning "n" request field (acts as a counter).
+  * "packages/test.migrate" - Migrates the client to a randomly chosen game server.
   * "packages/test.ping" - Pings the slave server and returns. Can be used to measure the raw slave server message handling overhead and minimal server response time.
   * "packages/test.pingAsync" - Transfers the call to the cache server where it runs it through the asynchronous worker `snipe.cache.AsyncWorker.call()` API. No actual work is done. Notifies the client after it is done. Can be used to measure raw asynchronous worker call overhead.
   * "packages/test.pingCache" - Pings the cache server synchronously, receives the response and immediately notifies the client. Can be used to measure the raw cache server call overhead.
