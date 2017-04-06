@@ -86,8 +86,6 @@ Cache server side ("shop" module):
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
 
-Also note the example response with `noSlaves` field set to true. In that case the editor event will not propagate to slave servers.
-
 Game server side ("shop" module):
 ```
   override function editChangedEvent(type: String, params: Dynamic)
@@ -137,8 +135,6 @@ Cache server side ("shop" module):
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
 
-Also note the example response with `noSlaves` field set to true. In that case the editor event will not propagate to slave servers.
-
 Game server side ("shop" module):
 ```
   override function editChangedEvent(type: String, params: Dynamic)
@@ -187,8 +183,6 @@ Cache server side ("shop" module):
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
-
-Also note the example response with `noSlaves` field set to true. In that case the editor event will not propagate to slave servers.
 
 Game server side ("shop" module):
 ```
@@ -240,8 +234,6 @@ Cache server side ("shop" module):
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes. Every cache server module has these calls available to acquire and release module-wide lock.
-
-Also note the example response with `noSlaves` field set to true. In that case the editor event will not propagate to slave servers.
 
 Game server side ("shop" module):
 ```
