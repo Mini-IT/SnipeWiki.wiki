@@ -17,7 +17,7 @@ var ret = server.request("core/profiler.get", {});
 server.notify('core/profiler.update', { state: 'start' });
 ```
 
-## Editor 
+## Editor
 
 The main idea behind editor-specific calls is that they are routed to special handlers in modules. These modules can do some work, return data, etc. All requests except the one to receive data are also propagated to all slave servers (this behavior can be disabled). Usually they are used to notify the cache server about changes in the static data in database that needs to be reloaded.
 
@@ -27,7 +27,7 @@ To get data from the cache server you need to use the `EditServer.get()` call. T
 
 Usage example (editor side):
 ```
-var item: { id: Int, amount: Int } = server.get('shop.item', { id: id }); 
+var item: { id: Int, amount: Int } = server.get('shop.item', { id: id });
 ```
 
 Cache server side ("shop" module):
@@ -40,9 +40,9 @@ Cache server side ("shop" module):
         {
           var id = params.getInt('id');
           var item = get(id);
-          response = { 
+          response = {
             id: id,
-            amount: item.amount, 
+            amount: item.amount,
             };
         }
 
@@ -69,6 +69,7 @@ Cache server side ("shop" module):
 ```
   public override function editAdd(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
+//      var response: Dynamic = { errorCode: 'ok', noSlaves: true };
       var response: Dynamic = { errorCode: 'ok' };
 
       _acquire();
@@ -84,6 +85,8 @@ Cache server side ("shop" module):
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
+
+Also note the example response with `noSlaves` field set to true. In that case the editor event will not propagate to slave servers.
 
 Game server side ("shop" module):
 ```
@@ -117,6 +120,7 @@ Cache server side ("shop" module):
 ```
   public override function editUpdate(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
+//      var response: Dynamic = { errorCode: 'ok', noSlaves: true };
       var response: Dynamic = { errorCode: 'ok' };
 
       _acquire();
@@ -132,6 +136,8 @@ Cache server side ("shop" module):
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
+
+Also note the example response with `noSlaves` field set to true. In that case the editor event will not propagate to slave servers.
 
 Game server side ("shop" module):
 ```
@@ -165,6 +171,7 @@ Cache server side ("shop" module):
 ```
   public override function editDel(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
+//      var response: Dynamic = { errorCode: 'ok', noSlaves: true };
       var response: Dynamic = { errorCode: 'ok' };
 
       _acquire();
@@ -180,6 +187,8 @@ Cache server side ("shop" module):
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes.
+
+Also note the example response with `noSlaves` field set to true. In that case the editor event will not propagate to slave servers.
 
 Game server side ("shop" module):
 ```
@@ -215,6 +224,7 @@ Cache server side ("shop" module):
 ```
   public override function editReload(c: SlaveClientTest, type: String, params: Params): Dynamic
     {
+//      var response: Dynamic = { errorCode: 'ok', noSlaves: true };
       var response: Dynamic = { errorCode: 'ok' };
 
       _acquire();
@@ -230,6 +240,8 @@ Cache server side ("shop" module):
     }
 ```
 Note the use of `_acquire()` and `_release()`. Since the cache server is inherently multi-threaded, we need to acquire the lock on data before changes. Every cache server module has these calls available to acquire and release module-wide lock.
+
+Also note the example response with `noSlaves` field set to true. In that case the editor event will not propagate to slave servers.
 
 Game server side ("shop" module):
 ```
@@ -263,7 +275,7 @@ p('Stats: ' + ret.list);
 
 ## Data blocks
 
-There is an API to get and update generic data cache blocks on the cache server. You can only update the block if it is currently unlocked. You can get the locked block contents, but they may be out of date since the block is currently used by one of slave servers and possibly modified. 
+There is an API to get and update generic data cache blocks on the cache server. You can only update the block if it is currently unlocked. You can get the locked block contents, but they may be out of date since the block is currently used by one of slave servers and possibly modified.
 
 Getting block contents is done with `EditServer.getBlock()` method call. Updating block contents is done with `EditServer.updateBlock()` method call.
 
