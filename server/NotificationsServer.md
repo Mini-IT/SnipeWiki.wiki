@@ -112,8 +112,8 @@ The other thing you can do is use request validation API. It gives you the abili
 
 The validation behavior for request from server 1 to server 2:
 * Run validation method on server 2
-* If the validation method fails, run failure handler on server 1 and finish
-* If the validation succeeds, run the notification handler on server 2
+* If the validation method fails (returns errorCode other than "ok"), run failure handler on server 1 and finish
+* If the validation succeeds (errorCode = "ok"), run the notification handler on server 2
 * Run success handler on server 1
 
 This logic will work properly in case when the second client is currently online on the same game server (if the call was made from a game server). No calls to cache server will be made and the execution will be faster.
