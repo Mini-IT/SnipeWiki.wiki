@@ -105,3 +105,7 @@ This section has everything you need to know about the web editor, from basic co
   * [[Profiler|ProfilerEditor]] - Describes the internal server profiler and what information it can provide.
   * [[Troubleshooting|TroubleshootingEditor]] - Describes the common problems that can happen with the editor.
 
+Miscellaneous
+
+  * [[Budget Examples|BudgetExamplesMisc]] - Budget examples.
+  * [[Player Actions|PlayerActionsKit]] - Describes the player actions functionality.
