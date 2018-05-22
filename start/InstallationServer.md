@@ -6,16 +6,14 @@ After unpacking the archive with the latest version of the Snipe server, you wil
 
 ## Updating Haxe to the latest stable version
 
-At the moment of writing this article the latest available Haxe version is 3.2.1. The minimum Haxe version supported by the Snipe server is 3.1.3. Unfortunately, some Linux distributions (notably Ubuntu <16.04, which will be out in April 2016) have an earlier version of Haxe package. You will have to install Haxe using the binaries provided on [Haxe](http://www.haxe.org/) website.
+At the moment of writing this article the latest available stable Haxe version is 3.4.7. The minimum Haxe version supported by the Snipe server is 3.1.3 and Neko 2.1. Unfortunately, some Linux distributions (notably Ubuntu < 18.04) have an earlier version of Neko package. You will have to install Haxe and Neko using the binaries provided on [Haxe](http://www.haxe.org/) website.
 
-In case of Ubuntu the proper way to go is to enable the PPA repository with fresh Haxe builds provided by the community and update the default Haxe package. This can be done with the following commands:
+In case of Ubuntu the proper way to go is to enable the PPA repository with fresh Haxe builds provided by the Haxe Foundation and update the default Haxe package. This can be done with the following commands:
 ```
-sudo add-apt-repository ppa:eyecreate/haxe
+sudo add-apt-repository ppa:haxe/releases
 sudo apt-get update
-sudo apt-get install haxe
+sudo apt-get install haxe neko
 ```
-
-Also do not forget to check your Neko version, it should be at least 2.0. Thankfully, there is a very small chance of your Linux distribution having an earlier version.
 
 ## Compiling the project
 
