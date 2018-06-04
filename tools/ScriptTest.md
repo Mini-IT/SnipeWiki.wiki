@@ -142,51 +142,6 @@ info = no info
 ```
 The tool will open new connection the first time it sees a send token with new connection ID.
 
-### Useful tricks for sending messages
-
-There are also a couple of handy tricks worth mentioning. Since the editor communicates with cache server using the same connection mechanism and protocol, you can emulate editor messages for various purposes. Some of the most useful are described in this section.
-
-This example directly sets user attribute whether that user is currently online or offline:
-```
-// set moderator flag
-@send.cache core/edit.update
-type = core/user.block
-id = $id
-group = attrs
-key = isModerator
-// you have to use Haxe script to have the parameter of integer type
-val = { 1; }
-
-@recv.cache core/user.block
-errorCode = ok
-```
-This message works exactly like `EditServer.updateUser()` method.
-
-This example does the same thing through the generic block updating mechanism:
-```
-// set duel count
-@send.cache core/edit.update
-type = core/cache.block
-blockType = user
-blockID = $id
-// since we need a "duel.count" object property, we set it through reflection
-blockParams = { var a = { params: { vars: {} } }; Reflect.setField(a.params.vars, "duel.count", 30); return a; }
-
-@recv.cache cache.block
-errorCode = ok
-```
-This message works exactly like the `EditServer.updateBlock()` method. Keep in mind that this is also subject to the same limitations: this message will fail if the block is currently locked.
-
-This example sends a message to reload calendar events:
-```
-// reload calendar events
-@send.cache core/edit.reload
-type = core/calendar.*
-@recv.cache core/edit.reload
-errorCode = ok
-```
-This message works exactly like `EditServer.reload()` method.
-
 
 ### Receiving messages from servers
 
@@ -368,3 +323,69 @@ errorCode = ok
 
 In this example we wrap the message sending and responce in Haxe "for" loop. Since we need the loop variable "i" in a message we set the script variable on each loop iteration.
 
+
+### Modifying user variables and attributes
+
+There's a shortcut API that tries to modify user attributes and variables. The user block has to be unlocked for it to work. The API is accessed through the "_user" script variable.
+
+```
+`
+  _user.setAttr($id, 'testInternal', 10);
+`
+```
+
+This example sets the "testInternal" user attribute to 10 for user "$id" (script variable).
+
+```
+`
+  _user.setVar($id, 'testVariable', 10);
+`
+```
+
+This example sets the "testVariable" user variable to 10 for user "$id" (script variable).
+
+
+### Useful tricks for sending messages
+
+There are also a couple of handy tricks worth mentioning. Since the editor communicates with cache server using the same connection mechanism and protocol, you can emulate editor messages for various purposes. Some of the most useful are described in this section.
+
+This example directly sets user attribute whether that user is currently online or offline:
+```
+// set moderator flag
+@send.cache core/edit.update
+type = core/user.block
+id = $id
+group = attrs
+key = isModerator
+// you have to use Haxe script to have the parameter of integer type
+val = { 1; }
+
+@recv.cache core/user.block
+errorCode = ok
+```
+This message works exactly like `EditServer.updateUser()` and `_user.setAttr()` methods.
+
+This example does the same thing through the generic block updating mechanism:
+```
+// set duel count
+@send.cache core/edit.update
+type = core/cache.block
+blockType = user
+blockID = $id
+// since we need a "duel.count" object property, we set it through reflection
+blockParams = { var a = { params: { vars: {} } }; Reflect.setField(a.params.vars, "duel.count", 30); return a; }
+
+@recv.cache cache.block
+errorCode = ok
+```
+This message works exactly like the `EditServer.updateBlock()` and `_user.setVar()` method. Keep in mind that this is also subject to the same limitations: this message will fail if the block is currently locked.
+
+This example sends a message to reload calendar events:
+```
+// reload calendar events
+@send.cache core/edit.reload
+type = core/calendar.*
+@recv.cache core/edit.reload
+errorCode = ok
+```
+This message works exactly like `EditServer.reload()` method.
