@@ -28,10 +28,13 @@ Debug compilation flags: -D debug_test_package
 ```
 
 The following debug flags are supported:
+   * "debug_http_format" - Each client request is treated as HTTP query and each server response is wrapped in HTTP headers (essentially the server becomes a web server).
    * "debug_extendedProfiler" - Profiles every main worker call in the slave server. Also monitors the main worker queue length and writes that info into the real-time stats log. Does not have any effect on cache server.
    * "debug_logTiming" - Logs timings for all important parts of message handling from receiving it to sending response. Will use separate logger thread to save all gathered data into "debugTiming/" directory in CSV format. Has additional information for each part of user login and user registration message handling. Some serializer and sender-specific aggregate timing data will also be logged into the real-time stats log. Also note that not all of the names in this data will be descriptive enough to understand what they stand for without looking into the core code.
    * "debug_monitorSerializerQueue" - When enabled, monitors serializer queue length every second and puts it into real-time stats log.
+   * "debug_singleThread" - Disables slave worker and serializer thread pools and runs client request handling and serialization work in the client connection threads.
    * "debug_testMessage" - Disables all client message handling and serialization, answering each request with a static response instead.
+   * "debug_testMessage_http_compatible" - Disables all client message handling and serialization, answering each request with a static HTTP response instead. Needs "debug_testMessage" enabled.
    * "debug_test_package" - Will enable test messages package during the compilation. You can read more about it in the [[Test Messages|TestPackage]] article.
    * "debug_websocket" - Outputs various websocket debugging data into console.
 

@@ -25,7 +25,8 @@ logger: cache | Cache | Logger thread. Described in the [[Logger|Logger]] articl
 logger: \<server type\> | Slave | Logger thread. Described in the [[Logger|Logger]] article.
 logger: \<name\> | Cache or slave | Custom logger thread. Described in the [[Logger|Logger]] article.
 pending | Cache | Cache server pending SQL queries thread.
-serializer: \<letter\>.\<number\> | Slave | Client responses serializer and sender thread. The letter is the first letter of server type, the number is the thread number in pool.
+sender: \<letter\>.\<number\> | Slave | Client responses sender thread. The letter is the first letter of server type, the number is the thread number in pool.
+serializer: \<letter\>.\<number\> | Slave | Client responses serializer thread. The letter is the first letter of server type, the number is the thread number in pool.
 slave \<server type\> init | Slave | Initialization thread (uniserver mode).
 socket pool | Slave | Client connections socket pool.
 old worker | Cache | Haxe `ThreadServer` worker thread. Used only by `ThreadServer` internals.
