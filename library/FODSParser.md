@@ -4,7 +4,7 @@
 
 Let's suppose you have the following file contents:
 
-- | a | b | c 
+-- | a | b | c 
 ---|---|---|---
 1 | TABLE | Prizes | 3
 2 | id | name | price
